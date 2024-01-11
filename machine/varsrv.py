@@ -3,12 +3,11 @@ import socket
 
 def datausername():
 
-    if os.environ.get("USER") in ['d0112', 'usijimay']:
-        uname = 'usijimay'   # Default
-        # uname = 'd0112'   # Test
-    else:
+    uname = ''   # describe your user name for data output
+    # uname = 'usijimay'
+    if uname = '':
         sys.exit('set the user name of data directory')
-
+    
     return uname
 
 # def datadirname(private = True):
@@ -37,7 +36,7 @@ def todirname():
 
 def dinclibname():
     if ('asteroid' in socket.gethostname()) or ('artemis' in socket.gethostname()):
-        dinclib='-I/data25/theme-C/asteroid/include -L/data25/theme-C/asteroid/lib -lgrib -lftool -L/usr/lib64 -lnetcdff'
+        dinclib='-I/data38/theme-C/usijimay/config/data25/asteroid/include -L/data38/theme-C/usijimay/config/data25/asteroid/lib -lgrib -lftool -L/usr/lib64 -lnetcdff'
     elif 'glb' in socket.gethostname():
         dinclib='-I/usr/local/include -I/usr/include/ -L/usr/local/lib -lgrib -lftool -L/usr/lib64 -lnetcdff'
 
