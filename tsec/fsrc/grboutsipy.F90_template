@@ -1,0 +1,86 @@
+program grboutptbpy
+  ! ! cd $HOME/anl_esm/anlpy/tsec/fsrc/  
+  ! ! ifort grbout2py.F90 -I/data25/theme-C/asteroid/include -L/data25/theme-C/asteroid/lib -lgrib -lftool -L/usr/lib64 -lnetcdff  
+
+  use grib0
+  use grib
+  use grib2
+
+  implicit none
+  include '/usr/include/netcdf.inc'
+  integer,parameter:: im = @im@, jm = @jm@, nm = @nm@
+  real(4):: dms = @dms@, prec = @prec@
+  real(4):: lon(im), lat(jm)
+  real(4):: var(im,jm,nm)
+  character(len=256):: &
+    flvar='vartmp.nc', &
+    flout='@flout@'
+  integer:: i, j, n
+  integer:: mtout
+  integer:: ncid, status, rhid
+  integer:: access
+  integer:: iflg
+  integer:: iyr = @iyr@, mbgn = @mbgn@, mend = @mend@
+  integer:: idate(6)
+  integer:: kpara = @kpara@
+  real(4):: alon1, alon2, alat1, alat2
+  
+  idate(3)=15
+  idate(4)=0
+  idate(5)=0
+  idate(6)=0
+
+  if (access(flvar, " ") .ne. 0) then
+     write(6,*) flvar, ' is not exist'
+     stop
+  endif
+
+  status = nf_open(flvar, nf_nowrite, ncid) 
+  status = nf_inq_varid(ncid, 'lon', rhid) 
+  status = nf_get_var_real(ncid, rhid, lon) 
+  status = nf_inq_varid(ncid, 'lat', rhid) 
+  status = nf_get_var_real(ncid, rhid, lat) 
+  status = nf_inq_varid(ncid, 'siconc', rhid) 
+  status = nf_get_var_real(ncid, rhid, var) 
+  status = nf_close(ncid)  
+
+  alon1 = lon(1)
+  alon2 = lon(im)
+  alat1 = lat(1)
+  alat2 = lat(jm)
+
+  do n=1,nm
+     do j=1,jm
+        do i=1,im
+           if (abs(var(i,j,n)) > 0.1*dms) var(i,j,n) = dms
+        end do
+     end do
+  enddo
+
+  call grb2open(mtout,flout,'w')
+  do n = 1,nm
+     if (mbgn .eq. 0) then
+        if (n .eq. 1) then
+           idate(1)=iyr-1
+           idate(2)= 12
+        else if (n .eq. 14) then
+           idate(1)=iyr+1
+           idate(2)= 1
+        else
+           idate(1)=iyr
+           idate(2)=n-1
+        endif
+     else
+        idate(1)=iyr
+        idate(2)=n
+     endif
+
+     call grb2write(mtout,idate,var(:,:,n),im,jm, &
+          alon1, alon2, alat1, alat2, 0.0, &
+          KLEVEL=160, KPARA=kpara, DMISS=dms, prec=prec)
+  end do
+  call grbclose(mtout)
+
+
+end program grboutptbpy
+

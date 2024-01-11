@@ -1,0 +1,212 @@
+import os
+import sys
+import numpy as np
+cmdir = os.path.dirname(os.path.abspath(__file__)) + '/'
+sys.path.append(cmdir + "../ANL/filter")
+import lowpass as lp
+sys.path.append(cmdir + "../eof")
+import eof.eofs as eof
+import cmip.cmip_data as cd
+sys.path.append(cmdir + "../io_interface")
+import io_interface.nc_write as ncw
+import cmip1x1_em_em as cem
+
+
+# locale.setlocale(locale.LC_TIME, 'en_US.UTF-8')
+
+# models = np.array(['ACCESS-CM2'])
+# models = ['ACCESS-CM2', 'CanESM5', 'CNRM-CM6-1', 
+#           'EC-Earth3', 'IPSL-CM6A-LR', 'MIROC6', 
+#           'MPI-ESM1-2-LR', 'MRI-ESM2-0', 'UKESM1-0-LL']
+models = ['ACCESS-CM2', 'CanESM5', 'CESM2', 'CNRM-CM6-1', 
+          'IPSL-CM6A-LR', 'MIROC6', 
+          'MPI-ESM1-2-LR', 'MRI-ESM2-0', 'UKESM1-0-LL']
+# models = ['CanESM5']
+models = ['UKESM1-0-LL']
+# scenarios = ['historical']
+# ybgn = 1850; yend = 2014; ycedg = 0
+# ybgn = 1955; yend = 2014; ycedg = 5
+ybgn = 1995; yend = 2100; ycedg = 5
+
+# ybgn = 1950; yend = 2014
+scenarios = ['ssp126', 'ssp245', 'ssp585']
+# ybgn = 2015; yend = 2100
+varnames = ['tos']
+# varnames = ['tos', 'thetao', 'so', 'siconc']
+# ctd = True
+ctd = False
+tdt = 'linear'
+# ctda = True
+ctda = False
+clp = True
+lpt = 'butter'
+order = 1
+coy = 10.
+cann = True
+# cann = False
+cout = True
+
+def main(model, varname, scenario, ybgn, yend, ctd = False, tdt = 'linear', clp = False, lpt = 'butter', order=1, coy = 10., cann = False, cout = False, ycedg = 0, esms = []):
+
+    ybgnr = np.maximum(ybgn-ycedg, 1850)
+    if 'ssp' in scenario:
+        yendr = np.minimum(yend+ycedg, 2100)
+    else:
+        yendr = np.minimum(yend+ycedg, 2014)
+
+    esms, lon, lat, tosM = ReadData(varname, model, scenario, ybgnr, yendr, esms = esms)    
+
+    if clp:
+        tosM = lp.lowpass(tosM, coy, filttyp = lpt)
+
+    if ycedg > 0:
+        if ybgn >= 1850 + ycedg:
+            tosM = tosM[ycedg:]
+        if yend <= 2100 - ycedg:
+            tosM = tosM[:-ycedg]      
+
+    egvm, pcnm, cvnm, tosMM = eof.CalcEofMon2D(lon, lat, tosM, cann = cann)
+
+    if cann:
+        time = 1+np.arange(yend-ybgn+1)
+        time0 = np.arange(1)
+    else:
+        time = 1+np.arange(12*(yend-ybgn+1))
+        time0 = 1+np.arange(12)
+
+    if cout:
+        ofegv, ofscr, ofptn, ofclm = outputfiles(model, varname, scenario, esms, ybgn, yend, ctd = ctd, tdt = tdt, clp = clp, lpt = lpt, order=order, coy = coy, cann = cann, ycedg = ycedg)
+
+        egvm.reshape(-1).astype('<f').tofile(ofegv)
+        pcnm.reshape(-1).astype('<f').tofile(ofscr)
+        ncw.write_woa1x1_3d(ofptn, time, lon, lat,  cvnm.reshape(-1,180,360), varname)       
+        ncw.write_woa1x1_3d(ofclm, time0, lon, lat, tosMM.reshape(-1,180,360), varname)       
+        print(ofegv)
+        print(ofscr)
+        print(ofptn)
+        print(ofclm)
+    else:
+        if cann:
+            return lon, lat, egvm[:,0], pcnm[:,0], cvnm[:,0], tosMM[0]
+        else:
+            return lon, lat, egvm, pcnm, cvnm, tosMM
+
+def outputfiles(model, varname, scenario, esms, ybgn, yend, ctd = False, tdt = 'linear', clp = False, lpt = 'butter', order=1, coy = 10., cann = False, ycedg = 0):
+
+    sys.path.append(os.path.dirname(os.path.abspath(__file__))+"/../machine")
+    import varsrv
+
+    nesm = np.size(esms)
+    yearc = str(ybgn) +'-'+ str(yend)
+
+    fnadd = ''
+    if ctd:
+        fnadd = fnadd+'_'+tdt+'_trend'
+
+    if clp:
+        if order == 1:
+            oth = 'st_'
+        elif order == 2:
+            oth = 'nd_'
+        elif order == 3:
+            oth = 'rd_'
+        else:
+            oth = 'th_'
+        fnadd = fnadd+'_'+str(int(coy))+'ycutoff_'+str(order)+oth+lpt+'_LP'     
+        if ycedg > 0.:
+            fnadd = fnadd + '_' + str(ycedg) + 'edge'
+
+    ofdir = varsrv.datadirname()+'/TSE-C/CMIP_trend/'+model+'/'+scenario+'/'
+    if os.path.isdir(ofdir) == False:
+        os.makedirs(ofdir)
+        
+    if cann:
+        intname = '_Oann_'
+    else:
+        intname = '_Omon_'
+
+    nesm = np.size(esms)
+    esmout = cd.EsmEMout(esms)
+
+    # ofbase = ofdir + varname + '_eofXX' + fnadd
+    ofbase = ofdir + varname + '_eofs' + fnadd
+    ofsuff = intname + model + '_' + scenario + '_' + esmout + '_' + str(nesm).zfill(3)+'EM_1x1_'+yearc
+
+    ofegv = ofbase + '_egv' + ofsuff + '.dat'
+    ofscr = ofbase + '_scr' + ofsuff + '.dat'
+    ofptn = ofbase + '_ptn' + ofsuff + '.nc'
+    ofclm = ofdir + varname + fnadd + ofsuff + '_clm.nc'
+
+    return ofegv, ofscr, ofptn, ofclm
+
+
+def ReadData(varname, model, scenario, ybgn, yend, esms = []):
+    
+    mdir = cd.modeldir(varname, model, scenario, regrid = True)
+    if np.size(esms) == 0:    
+        esms = cd.EnsembleMember(varname, model, scenario, ybgn = ybgn, yend = yend, regrid = True)    
+        # print(esms)
+    nesm = np.size(esms)
+    esmout = cd.EsmEMout(esms)
+
+    # print(os.path.isdir(mdir+'/001-'+str(nesm).zfill(3)+'EM'), mdir+'/001-'+str(nesm).zfill(3)+'EM')
+    # if os.path.isdir(mdir+'/001-'+str(nesm).zfill(3)+'EM') == False:
+    if os.path.isdir(mdir+'/'+esmout+'_'+str(nesm).zfill(3)+'EM') == False:
+        cem.main(model, scenario, varname, esms = esms)
+
+    if ('ssp' in scenario)*(ybgn < 2015):
+        mdir = cd.modeldir(varname, model, 'historical', regrid = True)
+
+        # print(os.path.isdir(mdir+'/001-'+str(nesm).zfill(3)+'EM'), mdir+'/001-'+str(nesm).zfill(3)+'EM')
+
+        # if os.path.isdir(mdir+'/001-'+str(nesm).zfill(3)+'EM') == False:
+        if os.path.isdir(mdir+'/'+esmout+'_'+str(nesm).zfill(3)+'EM') == False:
+            cem.main(model, 'historical', varname, esms = esms)            
+        
+    fnameins = cd.datafiles(varname, model, scenario, ybgn = ybgn, yend = yend, regrid = True, pforcingdir = esmout+'_'+str(nesm).zfill(3)+'EM')
+    lon, lat, time, tosM = cd.ReadData2d(fnameins, varname, ybgn, yend)
+    tosM = tosM.reshape(-1,12,180,360)
+
+    return esms, lon, lat, tosM
+
+
+def ReadFile(ofegv, ofscr, ofptn, ofclm, varname):    
+    import netCDF4
+    ncclm = netCDF4.Dataset(ofclm, 'r')
+    ncptn = netCDF4.Dataset(ofptn, 'r')
+    rlon = ncclm.variables['lon'][:]
+    rlat = ncclm.variables['lat'][:]
+    
+    
+    if '_Omon_' in ofptn:
+        rclmm = ncclm.variables[varname][:].reshape(12,180,360)
+        rcvnm = ncptn.variables[varname][:].reshape(-1,12,180,360)
+        nyear = np.shape(rcvnm)[0]
+        regvm = np.fromfile(ofegv, '<f').reshape(nyear, 12)
+        rpcnm = np.fromfile(ofscr, '<f').reshape(nyear, 12, nyear)
+    else:
+        rclmm = ncclm.variables[varname][0]
+        rcvnm = ncptn.variables[varname][:]
+        nyear = np.shape(rcvnm)[0]
+        regvm = np.fromfile(ofegv, '<f').reshape(nyear)
+        rpcnm = np.fromfile(ofscr, '<f').reshape(nyear, nyear)
+        
+    return rlon, rlat, regvm, rpcnm, rcvnm, rclmm
+
+
+def MultiModel(models, scenarios, varnames, ybgn, yend, ctd = False, tdt = 'linear', clp = False, lpt = 'butter', order=1, coy = 10., cann = False, cout = False, ycedg = 0, esmsem = []):
+    for model in models:
+        esms = esmsem[model]
+        for scenario in scenarios:
+            for varname in varnames:
+                main(model, varname, scenario, ybgn, yend, ctd = ctd, tdt = tdt, clp = clp, lpt = lpt, order=order, coy = coy, cann = cann, cout = cout, ycedg = ycedg, esms = esms)        
+
+
+if __name__ == '__main__':
+    # main()
+    for scenario in scenarios:
+        for varname in varnames:
+            for model in models:                    
+                print(scenario, varname, model)
+                main(model, varname, scenario, ybgn, yend, ctd = ctd, tdt = tdt, clp = clp, lpt = lpt, order=order, coy = coy, cann = cann, cout = cout, ycedg = ycedg)
+            
