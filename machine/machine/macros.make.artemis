@@ -1,0 +1,8 @@
+# module load compiler/latest
+
+FC = ifort
+
+# FFLAGS = -I/data25/theme-C/asteroid/include -L/data25/theme-C/asteroid/lib -lgrib -lftool -L/usr/lib64 -lnetcdff                                                                     
+FFLAGS = -I/data38/theme-C/usijimay/config/data25/asteroid/include -L/data38/theme-C/usijimay/config/data25/asteroid/lib -lgrib -lftool -L/usr/lib64 -lnetcdff
+
+

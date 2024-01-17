@@ -5,10 +5,10 @@ import urllib
 # import glob
 import subprocess
 # import request
-# obsdir = os.path.dirname(os.path.abspath(__file__)) + '/'
+obsdir = os.path.dirname(os.path.abspath(__file__)) + '/../'
 # sys.path.append(obsdir+"../machine")
 # import varsrv
-import dirbaseobs as dbo
+import obs.dirbaseobs as dbo
 
 def COBESST2(ybgn, yend, url = '', fnameo = '', clnk = False, lnkfile = ''):
 

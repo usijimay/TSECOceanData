@@ -16,6 +16,7 @@ import var2d_eof_em_em_out as vout
 import tos_eof_em_em_mm as tem
 import tostrnd2thetaosotrnd as tos23d
 sys.path.append(tsdir+".")
+import tsec.obsg2mrig as o2m
 import trndeof2trndclm_hist as e2ch
 import trndeof2trndclm_ssp as e2cs
 import trndobs2inv_hist as to2i
@@ -39,63 +40,65 @@ def CreateData():
 # hstdir = 'PAST_BIAS/FORA-Proj_6120_5525_dy1'; ybgn = 1962; yend = 2020; ybgnts = 1955; yendts = 2021; ybgns = 1850; yends = 2021; ybgnc = 1961; yendc = 2020; cdlnk = True
 # cbias = True; fbias0 = varsrv.datadirname()+'/TSE-C/BIAS/FORA-Proj/hs_@v@_bias.1982-2016'
 # spndir = 'SPN_BIAS/FORA-Proj_6120_5525'
-def CreadDataObs(dirname, ybgn, yend, ybgnts = 1955, yendts = 2021, ybgns = 1850, yends = 2021, ybgnc = 1961, yendc = 2020, cdlnk = True, ccobe = True, mskfile = ''):
+def CreadDataObs(dirname, ybgn, yend, ybgnts = 1955, yendts = 2021, ybgns = 1850, yends = 2021, ybgnc = 1961, yendc = 2020, cdlnk = True, ccobe = True, cbias = True, fbias0 = '', mskfile = ''):
     sys.path.append(tsdir+"../obs")
     import obs.dirbaseobs as dbo
     import obs.download_datas as dd    
     import obs.grb2nc as g2n
     import obs.ProjT2Pot as r2p
-    import obs.obsg2mrig as o2m
     import obs.read_ts_module as rts
 
 
-    # Data download or link from /data38/theme-c/usijimay/obs/ directory
-    dd.COBESST2(ybgns, yends, clnk = cdlnk)
-    dd.ProjD73(ybgnts, yendts, clnk = cdlnk)
-    # convert data from grib to netCDF or link from /data38/theme-c/usijimay/obs directory
-    g2n.COBESST2(ybgns, yends, clnk = cdlnk)
-    g2n.ProjD73(ybgnts, yendts, clnk = cdlnk)
-    # convert temperature to potential temperature
-    r2p.main(ybgnts, np.minimum(yends, yendts), prjdir = 'ProjDv7.3.1_CLIMSRV', ccobe = ccobe)
-    # link or copy the maskfile for EnKF
-    if mskfile == '':
-        mskfile = dbo.DirbaseDefault() + '/../TSE-C/cnst/grids4enkf-1x1.dat'
-    mskdir = os.path.dirname(mskfile)
-    if os.path.isdir(mskdir) == False:
-        os.makedirs(mskdir)
-    if (os.path.isfile(mskfile) == False) or (os.path.islink(mskfile) == False):
-        os.symlink(mskfile.replace(dbo.DirbaseDefaultDev(), dbo.DirbaseDefault()), mskfile)
-        # subprocess.run('ln -s ' + mskfile.replace(dbo.DirbaseDefaultDev(), dbo.DirbaseDefault()) + ' ' + mskfile, shell=True)        
-        # subprocess.run('cp ' + mskfile.replace(dbo.DirbaseDefaultDev(), dbo.DirbaseDefault()) + ' ' + mskfile, shell=True)        
+    # # Data download or link from /data38/theme-c/usijimay/obs/ directory
+    # dd.COBESST2(ybgns, yends, clnk = cdlnk)
+    # dd.ProjD73(ybgnts, yendts, clnk = cdlnk)
+    # # convert data from grib to netCDF or link from /data38/theme-c/usijimay/obs directory
+    # g2n.COBESST2(ybgns, yends, clnk = cdlnk)
+    # g2n.ProjD73(ybgnts, yendts, clnk = cdlnk)
+    # # convert temperature to potential temperature
+    # r2p.main(ybgnts, np.minimum(yends, yendts), prjdir = 'ProjDv7.3.1_CLIMSRV', ccobe = ccobe)
+    # # link or copy the maskfile for EnKF
+    # if mskfile == '':
+    #     mskfile = dbo.DirbaseDefault() + '/../TSE-C/cnst/grids4enkf-1x1.dat'
+    # mskdir = os.path.dirname(mskfile)
+    # if os.path.isdir(mskdir) == False:
+    #     os.makedirs(mskdir)
+    # if (os.path.isfile(mskfile) == False) or (os.path.islink(mskfile) == False):
+    #     os.symlink(mskfile.replace(dbo.DirbaseDefaultDev(), dbo.DirbaseDefault()), mskfile)
+    #     # subprocess.run('ln -s ' + mskfile.replace(dbo.DirbaseDefaultDev(), dbo.DirbaseDefault()) + ' ' + mskfile, shell=True)        
+    #     # subprocess.run('cp ' + mskfile.replace(dbo.DirbaseDefaultDev(), dbo.DirbaseDefault()) + ' ' + mskfile, shell=True)        
 
-    # convert the data from observed vertical grid to MRI.COM vertical one and fill data for EnKF
-    o2m.ProjD73(ybgnts, np.minimum(yends, yendts))
-    # fill SST & sea ice concerntration data for EnKF 
-    o2m.COBESST2(ybgns, yends)
-    # Create climatological data 
-    for varname in ['thetao', 'so']:
-        lon, lat, depth, var = rts.ReadProjClim(ybgnc, yendc, varname = varname, cptn = True, cmg = True, version=73, cout = True)   
+    # # convert the data from observed vertical grid to MRI.COM vertical one and fill data for EnKF
+    # o2m.ProjD73(ybgnts, np.minimum(yends, yendts))
+    # # fill SST & sea ice concerntration data for EnKF 
+    # o2m.COBESST2(ybgns, yends)
+    # # Create climatological data 
+    # for varname in ['thetao', 'so']:
+    #     lon, lat, depth, var = rts.ReadProjClim(ybgnc, yendc, varname = varname, cptn = True, cmg = True, version=73, cout = True)   
 
-    # create the bias-correction data
-    # ProjDFORA_jpnsea_clim_bias_out
+    # # create the bias-correction data
+    # # ProjDFORA_jpnsea_clim_bias_out
 
-    # link or copy the maskfile for EnKF
-    if ptbfile == '':
-        ptbfile = dbo.DirbaseDefault() + '/../TSE-C/perturb/sst-glb-perturb.*'
-    ptbdir = os.path.dirname(ptbfile)
-    if os.path.isdir(ptbdir) == False:
-        os.makedirs(ptbdir)
-    # if os.path.isfile(ptbfile) == False:
-    if (os.path.isfile(ptbfile) == False) or (os.path.islink(ptbfile) == False):
-        os.symlink(ptbfile.replace(dbo.DirbaseDefaultDev(), dbo.DirbaseDefault()), ptbfile)
-        # subprocess.run('ln -s ' + ptbfile.replace(dbo.DirbaseDefaultDev(), dbo.DirbaseDefault()) + ' ' + ptbdir, shell=True)        
-        # subprocess.run('cp ' + ptbfile.replace(dbo.DirbaseDefaultDev(), dbo.DirbaseDefault()) + ' ' + ptbdir, shell=True)        
+    # # link or copy the maskfile for EnKF
+    # if ptbfile == '':
+    #     ptbfile = dbo.DirbaseDefault() + '/../TSE-C/perturb/sst-glb-perturb.*'
+    # ptbdir = os.path.dirname(ptbfile)
+    # if os.path.isdir(ptbdir) == False:
+    #     os.makedirs(ptbdir)
+    # # if os.path.isfile(ptbfile) == False:
+    # if (os.path.isfile(ptbfile) == False) or (os.path.islink(ptbfile) == False):
+    #     os.symlink(ptbfile.replace(dbo.DirbaseDefaultDev(), dbo.DirbaseDefault()), ptbfile)
+    #     # subprocess.run('ln -s ' + ptbfile.replace(dbo.DirbaseDefaultDev(), dbo.DirbaseDefault()) + ' ' + ptbdir, shell=True)        
+    #     # subprocess.run('cp ' + ptbfile.replace(dbo.DirbaseDefaultDev(), dbo.DirbaseDefault()) + ' ' + ptbdir, shell=True)        
 
-    ihst.hst_ts_cbst(hstdir, ybgn, yend, ybgnc, yendc, cbias = cbias, fbias0 = fbias0)
-    ihst.hst_sss_cbst(hstdir, ybgn, yend, ybgnc, yendc, cbias = cbias, fbias0 = fbias0)
-    ihst.hst_si(hstdir, ybgn, yend)
-    ihst.hst_ptb(hstdir, ybgn, yend)
-    LnkSpn(spndir, hstdir, 1850, 1957, crm = False)
+    # # ihst.hst_ts_cbst(dirname, ybgn, yend, ybgnc, yendc, cbias = cbias, fbias0 = fbias0)
+    # # ihst.hst_sss_cbst(dirname, ybgn, yend, ybgnc, yendc, cbias = cbias, fbias0 = fbias0)
+    # # ihst.hst_si(dirname, ybgn, yend)
+    # # ihst.hst_ptb(dirname, ybgn, yend)
+    ihst.hst_tssiptb_cbst(dirname, ybgn, yend, ybgnc, yendc, cbias = cbias, fbias0 = fbias0)
+    ihst.hst_sss_cbst(dirname, ybgn, yend, ybgnc, yendc, cbias = cbias, fbias0 = fbias0)
+
+    # LnkSpn(spndir, dirname, 1850, 1957, crm = False)
     # pass
 
 
@@ -337,7 +340,9 @@ def EofYearDefaults(tgt):
 
 
 if __name__ == '__main__':
-    # CreateDataObs()
+    # hstdir = 'PAST_BIAS/FORA-Proj_6120_5525_dy1'; ybgn = 1961; yend = 2020; cdlnk = False    
+    hstdir = 'PAST_BIAS/FORA-Proj_6120_5525_dy1_mod'; ybgn = 1961; yend = 2020; cdlnk = False    
+    CreadDataObs(hstdir, ybgn, yend, cdlnk = cdlnk)
     # pass
 
 

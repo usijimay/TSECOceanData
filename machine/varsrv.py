@@ -3,9 +3,10 @@ import socket
 
 def datausername():
 
-    uname = ''   # describe your user name for data output
-    # uname = 'usijimay'
-    if uname = '':
+    # uname = ''   # describe your user name for data output
+    uname = 'usijimay'
+    # uname = 'd0112'
+    if uname == '':
         sys.exit('set the user name of data directory')
     
     return uname

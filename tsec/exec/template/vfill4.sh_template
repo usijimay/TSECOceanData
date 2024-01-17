@@ -1,0 +1,29 @@
+#!/bin/bash
+
+set -e
+
+exe=vfill4.exe
+wkgdir=`pwd`
+exedir=$(cd $(dirname $0) && pwd)
+
+cd ${exedir}
+if [ ! -L ${exe} ]; then
+    ln -sfn ../fsrc/${exe} .
+fi
+./${exe}<<EOF
+&nml_vfill4
+    flvar   = "@flvar@",
+    flmsk   = "@flmsk@",
+    flout   = "@flout@",
+    im      = @im@,
+    jm      = @jm@,
+    km      = @km@,
+    nm      = @nm@,
+    dms     = @dms@,
+/
+EOF
+cd ${wkgdir}
+
+
+exit 0
+

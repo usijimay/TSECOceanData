@@ -4,7 +4,7 @@ import numpy as np
 import dirbaseobs as dbo
 import read_sst_module as rs
 import read_ts_module as rts
-obsdir = os.path.dirname(os.path.abspath(__file__)) + '/'
+obsdir = os.path.dirname(os.path.abspath(__file__)) + '/../'
 sys.path.append(obsdir+"../io_interface")
 import io_interface.nc_write as ncw
 sys.path.append(obsdir+"../potential_temperature")

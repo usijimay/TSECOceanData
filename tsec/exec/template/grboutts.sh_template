@@ -1,0 +1,32 @@
+#!/bin/bash
+
+set -e
+
+exe=grboutts.exe
+wkgdir=`pwd`
+exedir=$(cd $(dirname $0) && pwd)
+
+cd ${exedir}
+if [ ! -L ${exe} ]; then
+    ln -sfn ../fsrc/${exe} .
+fi
+./${exe}<<EOF
+&nml_grboutts
+    fltin   = "@fltin@",
+    flsin   = "@flsin@",
+    flout   = "@flout@",
+    im      = @im@,
+    jm      = @jm@,
+    km      = @km@,
+    nm      = @nm@,
+    iyr     = @iyr@,
+    mbgn    = @mbgn@,
+    mend    = @mend@,
+    dms     = @dms@,
+/
+EOF
+cd ${wkgdir}
+
+
+exit 0
+
