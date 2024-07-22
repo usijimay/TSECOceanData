@@ -10,6 +10,8 @@ cd ${exedir}
 if [ ! -L ${exe} ]; then
     ln -sfn ../fsrc/${exe} .
 fi
+
+
 ./${exe}<<EOF
 &nml_vfill4
     flvar   = "@flvar@",

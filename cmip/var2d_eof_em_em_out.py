@@ -12,39 +12,35 @@ import io_interface.nc_write as ncw
 import cmip1x1_em_em as cem
 
 
-# locale.setlocale(locale.LC_TIME, 'en_US.UTF-8')
+tgt = 'hist'
+# tgt = 'ssps'
+# tgt = 'ssp585'
 
-# models = np.array(['ACCESS-CM2'])
-# models = ['ACCESS-CM2', 'CanESM5', 'CNRM-CM6-1', 
-#           'EC-Earth3', 'IPSL-CM6A-LR', 'MIROC6', 
-#           'MPI-ESM1-2-LR', 'MRI-ESM2-0', 'UKESM1-0-LL']
-models = ['ACCESS-CM2', 'CanESM5', 'CESM2', 'CNRM-CM6-1', 
-          'IPSL-CM6A-LR', 'MIROC6', 
-          'MPI-ESM1-2-LR', 'MRI-ESM2-0', 'UKESM1-0-LL']
-# models = ['CanESM5']
-models = ['UKESM1-0-LL']
-# scenarios = ['historical']
-# ybgn = 1850; yend = 2014; ycedg = 0
-# ybgn = 1955; yend = 2014; ycedg = 5
-ybgn = 1995; yend = 2100; ycedg = 5
 
-# ybgn = 1950; yend = 2014
-scenarios = ['ssp126', 'ssp245', 'ssp585']
-# ybgn = 2015; yend = 2100
-varnames = ['tos']
-# varnames = ['tos', 'thetao', 'so', 'siconc']
-# ctd = True
-ctd = False
-tdt = 'linear'
-# ctda = True
-ctda = False
-clp = True
-lpt = 'butter'
-order = 1
-coy = 10.
-cann = True
-# cann = False
+if 'hist' in tgt:
+    ybgn = 1855; yend = 2025; ycedg = 5
+    scenarios = ['ssp245']
+    models = ['ACCESS-CM2', 'CESM2', 'CNRM-CM6-1', 'CanESM5', 
+              'IPSL-CM6A-LR', 'MIROC6', 
+              'MPI-ESM1-2-LR', 'MRI-ESM2-0', 'UKESM1-0-LL']
+else:
+    ybgn = 1995; yend = 2095; ycedg = 5
+    if '585' in tgt:
+        scenarios = ['ssp585']
+        models = ['ACCESS-CM2', 'CESM2', 'CNRM-CM6-1', 'CanESM5', 
+                  'IPSL-CM6A-LR', 'MIROC6', 
+                  'MPI-ESM1-2-LR', 'MRI-ESM2-0', 'UKESM1-0-LL']
+    else:
+        scenarios = ['ssp126', 'ssp245']        
+        models = ['CESM2', 'CNRM-CM6-1', 'IPSL-CM6A-LR', 
+                  'MIROC6', 'MPI-ESM1-2-LR', 'MRI-ESM2-0']
+
+varnames = 'tos'
+ctd = False; tdt = 'linear'; ctda = False
+clp = True; lpt = 'butter'; order = 1; coy = 10.
+cann = False
 cout = True
+
 
 def main(model, varname, scenario, ybgn, yend, ctd = False, tdt = 'linear', clp = False, lpt = 'butter', order=1, coy = 10., cann = False, cout = False, ycedg = 0, esms = []):
 
@@ -184,12 +180,14 @@ def ReadFile(ofegv, ofscr, ofptn, ofclm, varname):
         nyear = np.shape(rcvnm)[0]
         regvm = np.fromfile(ofegv, '<f').reshape(nyear, 12)
         rpcnm = np.fromfile(ofscr, '<f').reshape(nyear, 12, nyear)
+        # rpcnm = np.fromfile(ofscr, '<f').reshape(nyear, 12, -1)        
     else:
         rclmm = ncclm.variables[varname][0]
         rcvnm = ncptn.variables[varname][:]
         nyear = np.shape(rcvnm)[0]
         regvm = np.fromfile(ofegv, '<f').reshape(nyear)
         rpcnm = np.fromfile(ofscr, '<f').reshape(nyear, nyear)
+        # rpcnm = np.fromfile(ofscr, '<f').reshape(nyear, -1)        
         
     return rlon, rlat, regvm, rpcnm, rcvnm, rclmm
 
@@ -201,12 +199,17 @@ def MultiModel(models, scenarios, varnames, ybgn, yend, ctd = False, tdt = 'line
             for varname in varnames:
                 main(model, varname, scenario, ybgn, yend, ctd = ctd, tdt = tdt, clp = clp, lpt = lpt, order=order, coy = coy, cann = cann, cout = cout, ycedg = ycedg, esms = esms)        
 
+                
+    
+    
+
+                
 
 if __name__ == '__main__':
-    # main()
+    import esms_user as em    
     for scenario in scenarios:
-        for varname in varnames:
-            for model in models:                    
-                print(scenario, varname, model)
-                main(model, varname, scenario, ybgn, yend, ctd = ctd, tdt = tdt, clp = clp, lpt = lpt, order=order, coy = coy, cann = cann, cout = cout, ycedg = ycedg)
+        for model in models:                    
+            print(scenario, varname, model)            
+            esms = em.esms_user(scenario, model, 1850, 2100)    
+            main(model, varname, scenario, ybgn, yend, ctd = ctd, tdt = tdt, clp = clp, lpt = lpt, order=order, coy = coy, cann = cann, cout = cout, ycedg = ycedg, esms = esms)
             

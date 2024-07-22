@@ -1,6 +1,8 @@
 import os
 import sys
 import subprocess
+import random
+import string
 import numpy as np
 tsdir = os.path.dirname(os.path.abspath(__file__)) + '/../'
 sys.path.append(tsdir+"../machine")
@@ -10,7 +12,7 @@ import io_interface.nc_write as ncw
 
 
 
-def grbts(flout, year, lon, lat, depth, t, s):
+def grbts(flout, year, lon, lat, depth, t, s, csh = False):
 
     nm = np.shape(t)[0]
     km = np.shape(t)[1]
@@ -31,7 +33,7 @@ def grbts(flout, year, lon, lat, depth, t, s):
     msks = s.mask
     s = s.data
     s[msks] = 1.e20
-
+    
     ftmpt = os.path.splitext(flout)[0] + '_t.nc'
     ncw.write_woa1x1_4d(ftmpt, np.arange(nm), depth, lon, lat, t, 'thetao')  
     ftmps = os.path.splitext(flout)[0] + '_s.nc'
@@ -43,20 +45,37 @@ def grbts(flout, year, lon, lat, depth, t, s):
         subprocess.run(['make', 'grboutts'])
         os.chdir(wkgdir)
 
-    seds = 'sed -e s%@fltin@%'+ftmpt+'% -e s%@flsin@%'+ftmps+'% -e s%@flout@%'+flout \
-           +'% -e s%@im@%'+str(im)+'% -e s%@jm@%'+str(jm)+'% -e s%@km@%'+str(km)+'% -e s%@nm@%'+str(nm) \
-           +'% -e s%@iyr@%'+str(year)+'% -e s%@mbgn@%'+str(mbgn)+'% -e s%@mend@%'+str(mend)+'% -e s%@dms@%1.e20% ' \
-           +tsdir+'exec/template/grboutts.sh_template > '+tsdir+'exec/grboutts.sh'
-    subprocess.run(seds, shell=True)
-    subprocess.run('chmod a+x '+tsdir+'exec/grboutts.sh', shell=True)
-    subprocess.run(tsdir+'exec/grboutts.sh', shell=True)
-    
+    if csh:
+        seds = 'sed -e s%@fltin@%'+ftmpt+'% -e s%@flsin@%'+ftmps+'% -e s%@flout@%'+flout \
+            +'% -e s%@im@%'+str(im)+'% -e s%@jm@%'+str(jm)+'% -e s%@km@%'+str(km)+'% -e s%@nm@%'+str(nm) \
+            +'% -e s%@iyr@%'+str(year)+'% -e s%@mbgn@%'+str(mbgn)+'% -e s%@mend@%'+str(mend)+'% -e s%@dms@%1.e20% ' \
+            +tsdir+'exec/template/grboutts.sh_template > '+tsdir+'exec/grboutts.sh'
+        subprocess.run(seds, shell=True)
+        subprocess.run('chmod a+x '+tsdir+'exec/grboutts.sh', shell=True)
+        subprocess.run(tsdir+'exec/grboutts.sh', shell=True)
+        subprocess.run('rm '+ tsdir+'exec/grboutts.sh', shell=True)        
+    else:
+        nmlst = \
+            "&nml_grboutts \n " \
+            + "fltin   = \""+ftmpt+"\", \n " \
+            + "flsin   = \""+ftmps+"\", \n " \
+            + "flout   = \""+flout+"\", \n " \
+            + "im      = "+str(im)+", \n " \
+            + "jm      = "+str(jm)+", \n " \
+            + "km      = "+str(km)+", \n " \
+            + "nm      = "+str(nm)+", \n " \
+            + "iyr     = "+str(year)+", \n " \
+            + "mbgn    = "+str(mbgn)+", \n " \
+            + "mend    = "+str(mend)+", \n " \
+            + "dms     = 1.e20, \n" \
+            + "/"
+        subprocess.run('./grboutts.exe', input=nmlst, text=True, cwd = tsdir+'fsrc')        
+                
     subprocess.run('rm '+ ftmpt, shell=True)
     subprocess.run('rm '+ ftmps, shell=True)
-    subprocess.run('rm '+ tsdir+'exec/grboutts.sh', shell=True)
 
 
-def grbsi(flout, year, lon, lat, si, kpara = 91, prec=0.01):
+def grbsi(flout, year, lon, lat, si, kpara = 91, prec=0.01, csh = False):
 
     nm = np.shape(si)[0]
     jm = np.shape(si)[1]
@@ -82,22 +101,39 @@ def grbsi(flout, year, lon, lat, si, kpara = 91, prec=0.01):
         subprocess.run(['make', 'grboutsi'])
         os.chdir(wkgdir)
 
-    seds = 'sed -e s%@flvar@%'+ftmpsi+'% -e s%@flout@%'+flout \
-           +'% -e s%@im@%'+str(im)+'% -e s%@jm@%'+str(jm)+'% -e s%@nm@%'+str(nm) \
-           +'% -e s%@iyr@%'+str(year)+'% -e s%@mbgn@%'+str(mbgn)+'% -e s%@mend@%'+str(mend) \
-           +'% -e s%@kpara@%'+str(kpara)+'% -e s%@prec@%'+str(prec)+'% -e s%@dms@%1.e20% ' \
-           +tsdir+'exec/template/grboutsi.sh_template > '+tsdir+'exec/grboutsi.sh'
-    
-    
-    subprocess.run(seds, shell=True)
-    subprocess.run('chmod a+x '+tsdir+'exec/grboutsi.sh', shell=True)
-    subprocess.run(tsdir+'exec/grboutsi.sh', shell=True)
+    if csh:
+        seds = 'sed -e s%@flvar@%'+ftmpsi+'% -e s%@flout@%'+flout \
+            +'% -e s%@im@%'+str(im)+'% -e s%@jm@%'+str(jm)+'% -e s%@nm@%'+str(nm) \
+            +'% -e s%@iyr@%'+str(year)+'% -e s%@mbgn@%'+str(mbgn)+'% -e s%@mend@%'+str(mend) \
+            +'% -e s%@kpara@%'+str(kpara)+'% -e s%@prec@%'+str(prec)+'% -e s%@dms@%1.e20% ' \
+            +tsdir+'exec/template/grboutsi.sh_template > '+tsdir+'exec/grboutsi.sh'
 
+        subprocess.run(seds, shell=True)
+        subprocess.run('chmod a+x '+tsdir+'exec/grboutsi.sh', shell=True)
+        subprocess.run(tsdir+'exec/grboutsi.sh', shell=True)
+        subprocess.run('rm '+ tsdir+'exec/grboutsi.sh', shell=True)        
+    else:
+        nmlst = \
+            "&nml_grboutsi \n " \
+            + "flvar   = \""+ftmpsi+"\", \n " \
+            + "flout   = \""+flout+"\", \n " \
+            + "im      = "+str(im)+", \n " \
+            + "jm      = "+str(jm)+", \n " \
+            + "nm      = "+str(nm)+", \n " \
+            + "iyr     = "+str(year)+", \n " \
+            + "mbgn    = "+str(mbgn)+", \n " \
+            + "mend    = "+str(mend)+", \n " \
+            + "kpara   = "+str(kpara)+", \n " \
+            + "dms     = 1.e20, \n" \
+            + "prec    = "+str(prec)+", \n " \
+            + "/"
+        subprocess.run('./grboutsi.exe', input=nmlst, text=True, cwd = tsdir+'fsrc')   
+            
     subprocess.run('rm '+ ftmpsi, shell=True)
-    subprocess.run('rm '+ tsdir+'exec/grboutsi.sh', shell=True)
 
 
-def grbptb(flout, year, lon, lat, var0, kpara = 1, prec = 0.001):
+
+def grbptb(flout, year, lon, lat, var0, kpara = 1, prec = 0.001, csh = False):
 
     nm = np.shape(var0)[0]
     km = np.shape(var0)[1]
@@ -125,47 +161,65 @@ def grbptb(flout, year, lon, lat, var0, kpara = 1, prec = 0.001):
         subprocess.run(['make', 'grboutptb'])
         os.chdir(wkgdir)
 
-    seds = 'sed -e s%@flvar@%'+ftmpptb+'% -e s%@flout@%'+flout \
-           +'% -e s%@im@%'+str(im)+'% -e s%@jm@%'+str(jm)+'% -e s%@km@%'+str(km)+'% -e s%@nm@%'+str(nm) \
-           +'% -e s%@iyr@%'+str(year)+'% -e s%@mbgn@%'+str(mbgn)+'% -e s%@mend@%'+str(mend) \
-           +'% -e s%@kpara@%'+str(kpara)+'% -e s%@prec@%'+str(prec)+'% -e s%@dms@%1.e20% ' \
-           +tsdir+'exec/template/grboutptb.sh_template > '+tsdir+'exec/grboutptb.sh'
+    if csh:
+        seds = 'sed -e s%@flvar@%'+ftmpptb+'% -e s%@flout@%'+flout \
+            +'% -e s%@im@%'+str(im)+'% -e s%@jm@%'+str(jm)+'% -e s%@km@%'+str(km)+'% -e s%@nm@%'+str(nm) \
+            +'% -e s%@iyr@%'+str(year)+'% -e s%@mbgn@%'+str(mbgn)+'% -e s%@mend@%'+str(mend) \
+            +'% -e s%@kpara@%'+str(kpara)+'% -e s%@prec@%'+str(prec)+'% -e s%@dms@%1.e20% ' \
+            +tsdir+'exec/template/grboutptb.sh_template > '+tsdir+'exec/grboutptb.sh'
 
-    subprocess.run(seds, shell=True)
-    subprocess.run('chmod a+x '+tsdir+'exec/grboutptb.sh', shell=True)
-    subprocess.run(tsdir+'exec/grboutptb.sh', shell=True)
-
+        subprocess.run(seds, shell=True)
+        subprocess.run('chmod a+x '+tsdir+'exec/grboutptb.sh', shell=True)
+        subprocess.run(tsdir+'exec/grboutptb.sh', shell=True)
+        subprocess.run('rm '+ tsdir+'exec/grboutptb.sh', shell=True)
+    else:
+        nmlst = \
+            "&nml_grboutptb \n " \
+            + "flvar   = \""+ftmpptb+"\", \n " \
+            + "flout   = \""+flout+"\", \n " \
+            + "im      = "+str(im)+", \n " \
+            + "jm      = "+str(jm)+", \n " \
+            + "km      = "+str(km)+", \n " \
+            + "nm      = "+str(nm)+", \n " \
+            + "iyr     = "+str(year)+", \n " \
+            + "mbgn    = "+str(mbgn)+", \n " \
+            + "mend    = "+str(mend)+", \n " \
+            + "kpara   = "+str(kpara)+", \n " \
+            + "dms     = 1.e20, \n" \
+            + "prec    = "+str(prec)+", \n " \
+            + "/"
+        subprocess.run('./grboutptb.exe', input=nmlst, text=True, cwd = tsdir+'fsrc')   
+        
     subprocess.run('rm '+ ftmpptb, shell=True)
-    subprocess.run('rm '+ tsdir+'exec/grboutptb.sh', shell=True)
 
 
 
-def grb4d(var0):
+# def grb4d(var0, csh = False):
 
-    nm = np.shape(var0)[0]
-    km = np.shape(var0)[1]
-    jm = np.shape(var0)[2]
-    im = np.shape(var0)[3]
+#     nm = np.shape(var0)[0]
+#     km = np.shape(var0)[1]
+#     jm = np.shape(var0)[2]
+#     im = np.shape(var0)[3]
 
-    msk0 = var0.mask
-    var0 = var0.data
-    var0[msk0] = 1.e20
+#     msk0 = var0.mask
+#     var0 = var0.data
+#     var0[msk0] = 1.e20
 
-    ncw.write_woa1x1_4d('vartmp.nc', np.arange(nm), np.arange(km), lon, lat, var0, 'var')  
-    subprocess.run('sed -e s/@im@/'+str(im)+'/ -e s/@jm@/'+str(jm)+'/ -e s/@km@/'+str(km)+'/ -e s/@nm@/'+str(nm)+'/ -e s/@dms@/1.e20/ '+tsdir+'fsrc/grbout4py.F90_template > '+tsdir+'fsrc/grbout4py.F90', shell=True)
+#     ncw.write_woa1x1_4d('vartmp.nc', np.arange(nm), np.arange(km), lon, lat, var0, 'var')  
+#     subprocess.run('sed -e s/@im@/'+str(im)+'/ -e s/@jm@/'+str(jm)+'/ -e s/@km@/'+str(km)+'/ -e s/@nm@/'+str(nm)+'/ -e s/@dms@/1.e20/ '+tsdir+'fsrc/grbout4py.F90_template > '+tsdir+'fsrc/grbout4py.F90', shell=True)
     
-    dinclib = varsrv.dinclibname()
-    subprocess.run('ifort '+tsdir+'fsrc/grbout4py.F90 '+dinclib+' -o grbout.exe', shell=True)
-    subprocess.run('./grbout.exe', shell=True)
+#     dinclib = varsrv.dinclibname()
+#     subprocess.run('ifort '+tsdir+'fsrc/grbout4py.F90 '+dinclib+' -o grbout.exe', shell=True)
+#     subprocess.run('./grbout.exe', shell=True)
     
-    var = np.fromfile('vartmp.dat', '>f')[1:-1].reshape(nm,km,jm,im)
-    var[var > 0.1*1.e20] = ERR
-    var = np.ma.masked_array(var, mask = (var == ERR), fill_value = ERR)
+#     var = np.fromfile('vartmp.dat', '>f')[1:-1].reshape(nm,km,jm,im)
+#     var[var > 0.1*1.e20] = ERR
+#     var = np.ma.masked_array(var, mask = (var == ERR), fill_value = ERR)
 
-    subprocess.run('rm ./vartmp.nc', shell=True)
-    subprocess.run('rm ./msktmp.nc', shell=True)
-    subprocess.run('rm '+tsdir+'fsrc/grbout4py.F90', shell=True)
-    subprocess.run('rm ./grbout.exe', shell=True)    
+#     subprocess.run('rm ./vartmp.nc', shell=True)
+#     subprocess.run('rm ./msktmp.nc', shell=True)
+#     subprocess.run('rm '+tsdir+'fsrc/grbout4py.F90', shell=True)
+#     subprocess.run('rm ./grbout.exe', shell=True)    
 
 
 # def grbts(flout, year, lon, lat, depth, t, s):

@@ -7,6 +7,7 @@ import pygrib
 obsdir = os.path.dirname(os.path.abspath(__file__)) + '/../'
 sys.path.append(obsdir+"./")
 import obs.dirbaseobs as dbo
+import obs.download_datas as dd    
 sys.path.append(obsdir+"../io_interface")
 import io_interface.nc_write as ncw
 
@@ -168,24 +169,29 @@ def ReadProj(ybgn, yend, filename = '', varname = 'thetao', dtype = 'nc', versio
     return lon, lat, depth, vary
 
 
-def ReadProjClim(ybgn, yend, filename = '', filename0 = '', varname = 'thetao', dtype = 'nc', dtype0 = 'nc', version=73, cptn = False, cann = False, cmg = False, ERR = -9.99e33, cout = False):
+def ReadProjClim(ybgn, yend, filename = '', filename0 = '', varname = 'thetao', dtype = 'nc', dtype0 = 'nc', version=73, cptn = False, cann = False, cmg = False, ERR = -9.99e33, cout = False, clnk = False, lnkfile = '', renew = False):
 
     if filename == '':
-        filename = FileProjClim(ybgn, yend, filename, varname, dtype = dtype, version=version, cptn = cptn, cmg = cmg)
-    
+        filename = FileProjClim(ybgn, yend, filename, varname, dtype = dtype, version=version, cptn = cptn, cmg = cmg)    
+    if lnkfile == '':
+        lnkfile = filename.replace(dbo.DirbaseDefault(), dbo.DirbaseDefaultDev())
 
-    if os.path.isfile(filename) == False:
-        lon, lat, depth, vary = ReadProj(ybgn, yend, filename = filename0, varname = varname, dtype = dtype0, version = version, cptn = cptn, cann = cann, cmg = cmg, ERR = ERR)
-        varc = np.mean(vary, axis=0)
-        if cout:
-            if ('nc' in dtype) == False:
-                filename = filename + '.nc'
-            fodir = os.path.dirname(filename)
-            if os.path.isdir(fodir) == False:
-                os.makedirs(fodir)
-            ncw.write_woa1x1_4d(filename, np.arange(1,13), depth, lon, lat, varc, varname)
-    else:
+    if (renew==False)*os.path.isfile(filename):
         lon, lat, depth, varc = ReadNc(filename, varname)        
+    else:
+        if clnk*os.path.isfile(lnkfile):
+            dd.LinkData(lnkfile, filename)
+            lon, lat, depth, varc = ReadNc(filename, varname)        
+        else:
+            lon, lat, depth, vary = ReadProj(ybgn, yend, filename = filename0, varname = varname, dtype = dtype0, version = version, cptn = cptn, cann = cann, cmg = cmg, ERR = ERR)
+            varc = np.mean(vary, axis=0)
+            if cout:
+                if ('nc' in dtype) == False:
+                    filename = filename + '.nc'
+                fodir = os.path.dirname(filename)
+                if os.path.isdir(fodir) == False:
+                    os.makedirs(fodir)
+                ncw.write_woa1x1_4d(filename, np.arange(1,13), depth, lon, lat, varc, varname)
 
     return lon, lat, depth, varc
 

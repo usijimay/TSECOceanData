@@ -69,22 +69,13 @@ def main(model, scenario, varname, esms = [], nesm = -1, nbgn = 1, ybgn = -9999,
 
 if __name__ == '__main__':
     import esms_user as em    
-    # models = ['ACCESS-CM2', 'CanESM5', 'CESM2','CNRM-CM6-1', 
-    #           'EC-Earth3', 'IPSL-CM6A-LR', 'MIROC6', 
-    #           'MPI-ESM1-2-LR', 'MRI-ESM2-0', 'UKESM1-0-LL']
-    # models = ['ACCESS-CM2', 'CanESM5', 'CESM2','CNRM-CM6-1', 'EC-Earth3']
-    models = ['CESM2']
-    # models = ['IPSL-CM6A-LR', 'MIROC6']
-    # models = ['MPI-ESM1-2-LR', 'MRI-ESM2-0', 'UKESM1-0-LL']
-    # models = ['UKESM1-0-LL']
-    # scenarios = ['historical', 'ssp126', 'ssp245', 'ssp585']
-    # scenarios = ['ssp126', 'ssp245', 'ssp585']
-    scenarios = ['historical']
-    varnames = ['thetao', 'so']
 
-    # models = ['MIROC6', 'MRI-ESM2-0']
-    # scenarios = ['ssp585']
-    # varnames = ['so']
+    import esms_user as em    
+    models = ['ACCESS-CM2', 'CanESM5', 'CESM2','CNRM-CM6-1', 
+              'IPSL-CM6A-LR', 'MIROC6', 
+              'MPI-ESM1-2-LR', 'MRI-ESM2-0', 'UKESM1-0-LL']
+    scenarios = ['historical', 'ssp126', 'ssp245', 'ssp585']
+    varnames = ['thetao', 'so']
     for model in models:        
         for scenario in scenarios:
             for varname in varnames:
@@ -94,6 +85,5 @@ if __name__ == '__main__':
                     main(model, scenario, varname, esms = esms, ybgn = 1950, yend = 2014)
                 else:
                     main(model, scenario, varname, esms = esms)        
-
 
 

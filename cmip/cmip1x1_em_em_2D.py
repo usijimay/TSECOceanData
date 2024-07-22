@@ -63,12 +63,17 @@ def main(model, scenario, varname, esms = [], nesm = -1, nbgn = 1, ybgn = -9999,
 
 
 if __name__ == '__main__':
-
+    import esms_user as em    
+    models = ['ACCESS-CM2', 'CanESM5', 'CESM2','CNRM-CM6-1', 
+              'IPSL-CM6A-LR', 'MIROC6', 
+              'MPI-ESM1-2-LR', 'MRI-ESM2-0', 'UKESM1-0-LL']
+    scenarios = ['historical', 'ssp126', 'ssp245', 'ssp585']
+    varnames = ['tos', 'siconc']
     for model in models:        
         for scenario in scenarios:
             for varname in varnames:
-                # main(model, scenario, varname, nesm = nesm, nbgn = nbgn)
-                main(model, scenario, varname, esms = esms, nbgn = nbgn)
+                esms = em.esms_user(scenario, model, 1850, 2100)    
+                main(model, scenario, varname, esms = esms)
 
             
 

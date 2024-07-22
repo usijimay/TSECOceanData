@@ -13,6 +13,7 @@ def main(model, scenario, varname, esms = [], nesm = -1, nbgn = 1, order = 2, yb
     elif order == 3:
         em3.main(model, scenario, varname, esms = esms, nesm = nesm, nbgn = nbgn, ybgn = ybgn, yend = yend)    
 
+
 def MultiModel(models, scenarios, varnames, esmsem, order = 2, ybgn = -9999, yend = -9999):
     for model in models:
         esms = esmsem[model]
@@ -23,15 +24,13 @@ def MultiModel(models, scenarios, varnames, esmsem, order = 2, ybgn = -9999, yen
 
 
 if __name__ == '__main__':
-    # main()
+
     import esms_user as em    
     models = ['ACCESS-CM2', 'CanESM5', 'CESM2','CNRM-CM6-1', 
-              'EC-Earth3', 'IPSL-CM6A-LR', 'MIROC6', 
+              'IPSL-CM6A-LR', 'MIROC6', 
               'MPI-ESM1-2-LR', 'MRI-ESM2-0', 'UKESM1-0-LL']
     scenarios = ['historical', 'ssp126', 'ssp245', 'ssp585']
-    # varnames = ['tos']
-    varnames = ['thetao', 'so']
-    # varnames = ['siconc', 'sithick']
+    varnames = ['tos', 'siconc', 'thetao', 'so']
     for model in models:        
         for scenario in scenarios:
             for varname in varnames:

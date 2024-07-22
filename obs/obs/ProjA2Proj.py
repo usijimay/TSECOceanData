@@ -1,9 +1,11 @@
 import os
 import sys
 import numpy as np
-import dirbaseobs as dbo
-import read_ts_module as rts
-sys.path.append("../io_interface")
+obsdir = os.path.dirname(os.path.abspath(__file__)) + '/../'
+sys.path.append(obsdir+"./")
+import obs.dirbaseobs as dbo
+import obs.read_ts_module as rts
+sys.path.append(obsdir+"../io_interface")
 import io_interface.nc_write as ncw
 
 ybgn = 1950; yend = 2020

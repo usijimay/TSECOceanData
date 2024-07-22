@@ -26,6 +26,22 @@ ybgnr = 1995; yendr = 2014
 # ybgnr = 2004; yendr = 2014
 scenario = 'ssp245'
 
+def MultiModelMean(models, scenario, esmsem, ybgn, yend, ybgnr, yendr, varname = 'siconc', clp = True, lpt = 'butter', order=1, coy = 10., cvf = True):
+
+    nms = np.size(models)
+    for nm in range(nms):
+        model = models[nm]
+        sisclsm, sisclnm = siscales(model, scenario, ybgn, yend, ybgnr, yendr, varname = varname, esms = esmsem[model], clp = clp, lpt = lpt, order=order, coy = coy, cvf = cvf)
+        if nm == 0:
+            sisclsmm =  sisclsm/nms
+            sisclnmm =  sisclnm/nms            
+        else:
+            sisclsmm =  sisclsmm + sisclsm/nms
+            sisclnmm =  sisclnmm + sisclnm/nms
+            
+    return sisclsmm, sisclnmm
+
+
 def siscales(model, scenario, ybgn, yend, ybgnr, yendr, varname = 'siconc', esms = [], clp = True, lpt = 'butter', order=1, coy = 10., cvf = True):
 
     ybgn0 = np.minimum(ybgn, ybgnr)
@@ -49,6 +65,7 @@ def siscales(model, scenario, ybgn, yend, ybgnr, yendr, varname = 'siconc', esms
         sisclnm = siarnm[ybgn-ybgn0:yend-ybgn0+1]/np.mean(siarnm[ybgnr-ybgn0:yendr-ybgn0+1], axis=0)
 
     return sisclsm, sisclnm
+
 
 def MultiPlot(models, scenario, ybgn, yend, ybgnr, yendr, varname = 'siconc', esmsem = [], clp = True, lpt = 'butter', order=1, coy = 10., cvf = True):
 
@@ -97,7 +114,10 @@ def MultiPlot(models, scenario, ybgn, yend, ybgnr, yendr, varname = 'siconc', es
                 else:
                     ax.plot(np.arange(ybgn, yend+1), varf[nm,:,m], color = cm.viridis(nm/(nms-1)), linestyle = ltyp[ml])      
                 ml += 1
-        ax.set_ylim(0, 1.2)
+        if ybgn == ybgnr:
+            ax.set_ylim(0, 1.2)
+        else:
+            ax.set_ylim(0, 1.8)        
         ax.set_xlim(ybgn, yend)
         ax.legend()
         
@@ -106,3 +126,4 @@ def MultiPlot(models, scenario, ybgn, yend, ybgnr, yendr, varname = 'siconc', es
     
 
 # MultiPlot(models, scenario, ybgn, yend, ybgnr, yendr, cvf = False)
+# MultiPlot(models, scenario, 1960, yend, ybgnr, yendr, cvf = False)

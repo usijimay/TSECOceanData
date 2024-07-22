@@ -1,8 +1,10 @@
 import os
 import sys
 import numpy as np
-import read_sst_module as rs
-sys.path.append(os.path.dirname(os.path.abspath(__file__))+"/../machine")
+obsdir = os.path.dirname(os.path.abspath(__file__)) + '/../'
+sys.path.append(obsdir+"./")
+import obs.read_sst_module as rs
+sys.path.append(obsdir+"../machine")
 import varsrv
 
 dsrv = ''; res = ''

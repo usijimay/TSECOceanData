@@ -24,6 +24,7 @@ import lowpass as lp
 
 ybgn = 1850; yend = 2100
 # ybgn = 2021; yend = 2100
+ybgnf = 1995; yendf = 2020
 ybgnr = 1995; yendr = 2014
 # ybgnt = 2020; yendt = 2030
 ybgnt = 2021; yendt = 2025
@@ -60,7 +61,7 @@ tdt = 'linear'
 cout = False
 # cscl = True
 
-def main(tgt, models, scenario, varname, ybgnp, yendp, ybgnr, yendr, ycedgp = ycedgp, ybgn = 1850, yend = 2100, ybgnf = 2021, yendf = 2100, cscl = True, cem = True, ctd = False, tdt = 'linear', clp = False, lpt = 'butter', order=1, coy = 10, ybgnt = 2021, yendt = 2025, mont = 1, fbase0 = '/data38/theme-C/usijimay/TSE-C/CMIP_trend/EMS09/ssp245/varname_tospcsprj_scl_10ycutoff_1st_butter_LP_5edge_Omon_EMS09_ssp245_101EM_1x1_1855-2025_r1961-2020.', clnk = True):
+def main(tgt, models, scenario, varname, ybgnp, yendp, ybgnr, yendr, ycedgp = 5, ybgn = 1850, yend = 2100, ybgnf = 2021, yendf = 2100, cscl = True, cem = True, ctd = False, tdt = 'linear', clp = False, lpt = 'butter', order=1, coy = 10, ybgnt = 2021, yendt = 2025, mont = 1, fbase0 = '/data38/theme-C/usijimay/TSE-C/CMIP_trend/EMS09/ssp245/varname_tospcsprj_scl_10ycutoff_1st_butter_LP_5edge_Omon_EMS09_ssp245_101EM_1x1_1855-2025_r1961-2020.', clnk = True, crpl = True):
 
     varr = ReadDataClm(fbase0.replace('varname', varname), varname, ybgnr, yendr)
     msk = rm.read_mskB()[:52]
@@ -81,8 +82,7 @@ def main(tgt, models, scenario, varname, ybgnp, yendp, ybgnr, yendr, ycedgp = yc
         
         print(model, scenario, np.size(esms), nes)      
         fbasename = outputbase(model, scenario, esms, varname, ybgnp, yendp, ybgnr, yendr, ycedgp = ycedgp, cscl = False, clp = clp, lpt = lpt, order=order, coy = coy) 
-        fbasenamescl = outputbase(model, scenario, esms, varname, ybgnp, yendp, ybgnr, yendr, ycedgp = ycedgp, cscl = False, clp = clp, lpt = lpt, order=order, coy = coy)
-        print(fbasename)
+        fbasenamescl = outputbase(model, scenario, esms, varname, ybgnp, yendp, ybgnr, yendr, ycedgp = ycedgp, cscl = True, clp = clp, lpt = lpt, order=order, coy = coy)
         outputdir = os.path.dirname(fbasename)
         if os.path.isdir(fbasename) == False:
             os.makedirs(fbasename)
@@ -92,7 +92,7 @@ def main(tgt, models, scenario, varname, ybgnp, yendp, ybgnr, yendr, ycedgp = yc
         scr = tt.ReadTosTrndExtend(tgt, model, scenario, esms, ybgnp, yendp, ycedgp = ycedgp, ybgn = ybgn, yend = yend, ctd = ctd, tdt = tdt, clp = clp, lpt = lpt, order=order, coy = coy)
         if cscl:
             fct = tt.ReadScFct(tgt, model, scenario, esms, ybgnp, yendp, ycedgp = ycedgp, ctd = ctd, tdt = tdt, clp = clp, lpt = lpt, order=order, coy = coy)[0]
-
+            
         lon, lat, depth, varcm, trn = tt.Read3dTrnd(tgt, model, scenario, esms, varname, ybgnp, yendp, ycedgp = ycedgp, ybgn = ybgn, yend = yend, ctd = ctd, tdt = tdt, clp = clp, lpt = lpt, order=order, coy = coy)
 
         trn = o2m.o2md(trn)            
@@ -109,7 +109,6 @@ def main(tgt, models, scenario, varname, ybgnp, yendp, ybgnr, yendr, ycedgp = yc
     # for year in range(ybgnf, yendf+1):
     for year in range(ybgnr, yendf+1):
         print(year)
-        nesmem = 0
         for nm in range(nms):
             model = models[nm]
             outputfile = fbasenames[model] + str(year)
@@ -133,6 +132,8 @@ def main(tgt, models, scenario, varname, ybgnp, yendp, ybgnr, yendr, ycedgp = yc
             if os.path.islink(outputfile):
                 os.unlink(outputfile) 
             if year < ybgnt:
+                if crpl*os.path.isfile(outputfile):                
+                    os.remove(outputfile)
                 if os.path.isfile(outputfile) == False:
                     os.symlink(fbase0.replace('varname', varname)+str(year), outputfile)
                     # subprocess.run('ln -sfn ' + fbase0.replace('varname', varname)+str(year) + ' ' + outputfile, shell=True)            
@@ -140,7 +141,9 @@ def main(tgt, models, scenario, varname, ybgnp, yendp, ybgnr, yendr, ycedgp = yc
                         # outputfile = outputbase(model, scenario, esms, varname, ybgnp, yendp, ybgnr, yendr, ycedgp = ycedgp, cscl = True, clp = clp, lpt = lpt, order=order, coy = coy) + str(year)
                         outputfile = fbasenamescls[model] + str(year)
                         if os.path.islink(outputfile):
-                            os.unlink(outputfile) 
+                            os.unlink(outputfile)
+                        if crpl*os.path.isfile(outputfile):                
+                            os.remove(outputfile)                            
                         if os.path.isfile(outputfile) == False:
                             os.symlink(fbase0.replace('varname', varname)+str(year), outputfile)
                             # subprocess.run('ln -sfn ' + fbase0.replace('varname', varname)+str(year) + ' ' + outputfile, shell=True)            
@@ -172,12 +175,12 @@ def main(tgt, models, scenario, varname, ybgnp, yendp, ybgnr, yendr, ycedgp = yc
                 trn = trns[model]
                 if cscl:
                     fct = fcts[model]
-                
+
                 if year > yendt:
-                    var = np.sum((scr[:nes,year-ybgn]-np.mean(scr[:nes,ybgnr-ybgn:yendr-ybgn+1], axis=1)).T * trn.T, axis=-1).T        
+                    vartrn = np.sum((scr[:nes,year-ybgn]-np.mean(scr[:nes,ybgnr-ybgn:yendr-ybgn+1], axis=1)).T * trn.T, axis=-1).T
+                    var = vartrn + varr                    
                     if cscl:
-                        varsf =  fct * var + varr                    
-                    var = var + varr
+                        varsf =  fct * vartrn + varr                        
                 else:
                     vara = ReadData(fbase0.replace('varname', varname), varname, year)
                     varb = np.sum((scr[:nes,year-ybgn]-np.mean(scr[:nes,ybgnr-ybgn:yendr-ybgn+1], axis=1)).T * trn.T, axis=-1).T 
@@ -365,9 +368,9 @@ def Plots(tgt, models, scenario, varname, ybgnp, yendp, ybgn = 1995, yend = 2100
 
 
 if __name__ == '__main__':
-    pass
-    # for scenario in scenarios:
-    #     for varname in varnames:
+    # pass
+    for scenario in scenarios:
+        for varname in varnames:
     #         pass
-            # main(tgt, models, scenario, varname, ybgnp, yendp, ybgnr, yendr, ycedgp = ycedgp, ybgn = ybgn, yend = yend, ybgnt = ybgnt, yendt = yendt, mont = 1, cscl = cscl, cem = cem, clp = clp, lpt = lpt, order=order, coy = coy)
+            main(tgt, models, scenario, varname, ybgnp, yendp, ybgnr, yendr, ycedgp = ycedgp, ybgn = ybgn, yend = yend, ybgnt = ybgnt, yendt = yendt, mont = 1, cscl = cscl, cem = cem, clp = clp, lpt = lpt, order=order, coy = coy, ybgnf = ybgnf, yendf = yendf)
 

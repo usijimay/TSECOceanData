@@ -6,7 +6,8 @@ import subprocess
 import calendar
 from memory_profiler import profile
 cmdir = os.path.dirname(os.path.abspath(__file__)) + '/'
-import tos_eof_em_em_mm as teem
+# import tos_eof_em_em_mm as teem
+sys.path.append(cmdir+".")
 import cmip.cmip_data as cd
 import esms_user as em
 import var2d_eof_em_em_out as vout
@@ -14,6 +15,7 @@ sys.path.append(cmdir+"../ANL/filter")
 import lowpass as lp
 sys.path.append(cmdir+"../io_interface")
 import io_interface.nc_write as ncw
+sys.path.append(cmdir+"../map")
 
 ybgn = 1850; yend = 2100
 ybgnt = 1961; yendt = 2020
@@ -21,11 +23,11 @@ ybgnt = 1961; yendt = 2020
 ybgno = ybgn; yendo = 2021
 
 tgt = 'hist'
-tgt = 'ssps'
+# tgt = 'ssps'
 # tgt = 'ssp585'
 
 if 'hist' in tgt:
-    ybgnp = 1855; yendp = 2030; ycedgp = 5
+    ybgnp = 1855; yendp = 2025; ycedgp = 5
     scenarios = ['ssp245']
     # models = ['ACCESS-CM2', 'CanESM5', 'CNRM-CM6-1', 
     #           'EC-Earth3', 'IPSL-CM6A-LR', 'MIROC6', 
@@ -70,29 +72,13 @@ clpp = False
 cout = False
 cscl = True
 cann = False
-cann = True
+# cann = True
 # nes0 = -999
 nes0 = 2
 
 def main(tgt, models, scenario, ybgnp, yendp, ycedgp = ycedgp, ybgn = 1850, yend =2100, ybgnt = 1961, yendt = 2020, cscl = True, cem = True, ctd = False, tdt = 'linear', clp = False, lpt = 'butter', order=1, coy = 10, cann = False, esmsem = [], nes0 = -999):
-    # global lon, lat, depth
-    # global tos, tosems, tosM, tosS
-    # global tosga, tosgaems, tosgaM, tosgaS, tosgamonM, tosgamonS, tosgaannM, tosgaannS
-    # global tosgaMem, tasgaMem
-    # global tosgaMems, tasgaMems
-    # global tosgaeofem
-    # global trds
-    # global trdMs, trdSs
-    # global trdMss, trdSss
-    # global tosgarcem, tosgarcems
-    # global trdrc, trdrcs
-    # global scenario, varname
-    # global nesm
-    # global model
-    # global day
-    # global ifdir, esms, esmsh, fnadd
-    ordfnc = (lambda n: "%d%s" % (n, "tsnrhtdd"[(n / 10 % 10 != 1) * (n % 10 < 4) * n % 10::4]))
 
+    ordfnc = (lambda n: "%d%s" % (n, "tsnrhtdd"[(n / 10 % 10 != 1) * (n % 10 < 4) * n % 10::4]))
     nms = np.size(models)    
     for nm in range(nms):
         model = models[nm]
@@ -105,25 +91,11 @@ def main(tgt, models, scenario, ybgnp, yendp, ycedgp = ycedgp, ybgn = 1850, yend
             nes = em.neof_user(tgt, scenario, model)  
         else:
             nes = nes0
-
-        # ofegv, ofscr, ofptn, ofclm = vout.outputfiles(model, varname, scenario, esms, ybgnp, yendp, ctd = ctd, tdt = tdt, clp = clp, lpt = lpt, order=order, coy = coy, cann = False, ycedg = ycedg)      
-        # lon, lat, egvm, pcnm, cvnm, tosMM = vout.ReadFile(ofegv, ofscr, ofptn, ofclm, varname)
-
-        # msk = 1-tosMM[0].mask.astype(float)
-        # area = msk * np.cos(np.deg2rad(lat))[:,np.newaxis]
-        # pcnm = pcnm[:nes]
-        # cvnm = cvnm[:nes]
-        # fnadd = ofptn[ofptn.find('_eofs')+5:ofptn.find('_ptn')]
-
-        # ifscr, ifptn, ifclm, lon, lat, pcnm, cvnm, tosMM, area = ReadEOF(model, scenario, esms, ybgnp, yendp, nes, ctd = ctd, tdt = tdt, clp = clp, lpt = lpt, order=order, coy = coy, ycedg = ycedgp, cout = cout, cann = cann)
+            
         ifscr, ifptn, ifclm, lon, lat, pcnm, cvnm, tosMM, area = ReadEOF(model, scenario, esms, ybgnp, yendp, -999, ctd = ctd, tdt = tdt, clp = clp, lpt = lpt, order=order, coy = coy, ycedg = ycedgp, cout = cout, cann = cann)
         ofscr = ifscr.replace('.dat', '_extend_'+str(ybgn)+'-'+str(yend)+'.dat')
 
-        # ofptns = ifptn.replace('tos_eofs', 'so_tospcsprj')
-        # ofclms = ifclm.replace('tos', 'so')
-
         tosM = ReadTos(model, scenario, esms, ybgn, yend, cann = cann)
-        # prjt = PrjTTos(nes, tosM, tosMM, cvnm, area)
         prjt = PrjTTos(-999, tosM, tosMM, cvnm, area)
         prjt[:,ybgnp-ybgn:yendp+1-ybgn] = pcnm
 
@@ -150,16 +122,8 @@ def main(tgt, models, scenario, ybgnp, yendp, ycedgp = ycedgp, ybgn = 1850, yend
                     ofptn = ifptn.replace('tos_eofs', varname+'_tospc'+str(ne+1)+'prj')
                     print(ofptn)
                     ncw.write_woa1x1_4d(ofptn, 1+np.arange(12), depth[:km0], lon, lat, ptn[ne], varname)
-                # ncw.write_woa1x1_4d(ofptn, np.arange(12*nes), depth[:km0], lon, lat, ptn.reshape(nes*12,km0,180,360), varname)    
                 print(ofclm)
                 ncw.write_woa1x1_4d(ofclm, 1+np.arange(12), depth[:km0], lon, lat, varMM.reshape(12,km0,180,360), varname)       
-            
-            # if varname == 'thetao':
-            #     ptnt = ptn.copy()
-            #     tMM  = varMM.copy()
-            # elif varname == 'so':
-            #     ptns = ptn.copy()
-            #     sMM  = varMM.copy()                        
         
         if cscl:
             if tgt == 'hist':
@@ -211,7 +175,6 @@ def ScalingFactorSSP(scenario, model, esms, ybgnr = 1995, yendr = 2014, ybgn = 2
 
     
 def ReadEOF(model, scenario, esms, ybgnp, yendp, nes, ctd = False, tdt = 'linear', clp = False, lpt = 'butter', order=1, coy = 10, ycedg = 0, cout = False, cann = False):
-
 
     ifegv, ifscr, ifptn, ifclm = vout.outputfiles(model, 'tos', scenario, esms, ybgnp, yendp, ctd = ctd, tdt = tdt, clp = clp, lpt = lpt, order=order, coy = coy, cann = cann, ycedg = ycedg)      
     lon, lat, egvm, pcnm, cvnm, tosMM = vout.ReadFile(ifegv, ifscr, ifptn, ifclm, 'tos')
@@ -376,16 +339,12 @@ def PrjS3D(model, scenario, varname, esms, ybgn, yend, nes, pcnm, km0, ctd = ctd
     return ptn, varMM 
 
 def depthkm0():
-    # depth = np.array([  10.,   20.,   30.,   50.,   75.,  100.,  125.,  150.,
-    #                     200.,  250.,  300.,  400.,  500., 600.,  700.,  800.,
-    #                     900., 1000., 1100., 1200., 1300., 1400., 1500., 1750.,
-    #                     2000.,2500., 3000., 3500., 4000., 4500., 5000., 5500.])
+
     depth = np.array([  0.,     10.,   20.,   30.,   50.,   75.,  100.,  125.,  150.,
                         200.,  250.,  300.,  400.,  500., 600.,  700.,  800.,
                         900., 1000., 1100., 1200., 1300., 1400., 1500., 1750.,
                         2000.,2500., 3000., 3500., 4000., 4500., 5000., 5500.])
 
-    # km = np.size(depth)
     km0 = np.where(depth == 3000.)[0][0] + 1
     
     return depth, km0
@@ -454,15 +413,23 @@ def ReadScFct(tgt, model, scenario, esms, ybgnp, yendp, ycedgp = ycedgp, ybgnt =
 
     return fct
 
-def ProjMultiPlot(tgt, models, scenario, varname, ybgnp, yendp, ycedgp = 0, ybgn = 1850, yend =2100, ybgnt = 1961, yendt = 2020, cscl = True, cem = True, ctd = False, tdt = 'linear', clp = False, lpt = 'butter', order=1, coy = 10, cann = False, nes0 = -999, ctime = True, cf3d = True, cf2d = True):
+
+# # kr = [0,9,12]
+def ProjMultiPlot(tgt, models, scenario, varname, ybgnp, yendp, ycedgp = 0, ybgn = 1850, yend =2100, ybgnt = 1961, yendt = 2020, cscl = True, cem = True, ctd = False, tdt = 'linear', clp = False, lpt = 'butter', order=1, coy = 10, cann = False, nes0 = -999, ctime = True, cfss = False, cf3d = False, cf2d = False, kr = [0,6,9], xticks = [], ctext = True, ncols = 4, fsizex0 = 13, fsizey0 = 3.5, fontsize = 11, cabbr = False, cformx = True, cformy = True, cformz = True):
+
+    import calendar    
     import FigureModule as FM
     import matplotlib.cm as cm
+    
     if cann:
-        import calendar
-        day = calendar.mdays[1:]    
-    # kr = [0, 6, 11]
-    kr = [0, 9, 12]
-    # kr = [0, 6, 9]
+        day = calendar.mdays[1:]
+        mbgn = 0; mend = 0
+        monnames = ['']
+    else:
+        mbgn = 1; mend = 12
+        # monnames = calendar.month_abbr[mbgn:mend+1]
+        monnames = list(map(lambda x: str(int(x)).zfill(2), 1+np.arange(12)))
+        
     nms = np.size(models)
     for nm in range(nms):
         model = models[nm]
@@ -471,63 +438,91 @@ def ProjMultiPlot(tgt, models, scenario, varname, ybgnp, yendp, ycedgp = 0, ybgn
             nes = em.neof_user(tgt, scenario, model)  
         else:
             nes = nes0
-
-        ifscr, ifptn, ifclm, lon, lat, pcnm, cvnm, tosMM, area = ReadEOF(model, scenario, esms, ybgnp, yendp, nes, ctd = ctd, tdt = tdt, clp = clp, lpt = lpt, order=order, coy = coy, ycedg = ycedgp, cout = False, cann = cann)    
-        lon, lat, depth, varcm, trn = Read3dTrnd(tgt, model, scenario, esms, varname, ybgnp, yendp, ycedgp = ycedgp, ybgn = ybgn, yend = yend, ctd = ctd, tdt = tdt, clp = clp, lpt = lpt, order=order, coy = coy, cann = cann, nes0 = nes0)
         
+        ifscr, ifptn, ifclm, lon, lat, pcnm, cvnm, tosMM, area = ReadEOF(model, scenario, esms, ybgnp, yendp, nes, ctd = ctd, tdt = tdt, clp = clp, lpt = lpt, order=order, coy = coy, ycedg = ycedgp, cout = False, cann = cann)
+        if ctext:
+            pcnm = ReadTosTrndExtend(tgt, model, scenario, esms, ybgnp, yendp, ycedgp = ycedgp, ybgn = ybgn, yend = yend, ctd = ctd, tdt = tdt, clp = clp, lpt = lpt, order=order, coy = coy, nes0 = nes0, cann = cann)
+        if cf3d:
+            lon, lat, depth, varcm, trn = Read3dTrnd(tgt, model, scenario, esms, varname, ybgnp, yendp, ycedgp = ycedgp, ybgn = ybgn, yend = yend, ctd = ctd, tdt = tdt, clp = clp, lpt = lpt, order=order, coy = coy, cann = cann, nes0 = nes0)
+
         nesm = np.size(esms)
-        esmout = cd.EsmEMout(esms)                
-        fnameins = cd.datafiles(varname+'hga', model, scenario, ybgn = ybgnp, yend = yendp, pforcingdir = esmout+'_'+str(nesm).zfill(3)+'EM', regrid = True, nlev = 28, suff = '.dat') 
-        yfbgn = int(fnameins[0][-17:-13])
-        for fname in fnameins:
-            hga0 = np.fromfile(fname, '<f').reshape(-1,12,28)
-            if fname == fnameins[0]:
-                hga = hga0.T[kr].T
-            else:
-                hga = np.vstack((hga, hga0.T[kr].T))
-        hga = hga[ybgnp-yfbgn:yendp-yfbgn+1] 
-        hga = hga - np.mean(hga[ybgnt-ybgnp:yendt-ybgnp+1] , axis=0)
+        esmout = cd.EsmEMout(esms)                            
+        if cf2d:
+            fnameins = cd.datafiles(varname+'hga', model, scenario, ybgn = ybgnp, yend = yendp, pforcingdir = esmout+'_'+str(nesm).zfill(3)+'EM', regrid = True, nlev = 28, suff = '.dat') 
+            yfbgn = int(fnameins[0][-17:-13])
+            for fname in fnameins:
+                hga0 = np.fromfile(fname, '<f').reshape(-1,12,28)
+                if fname == fnameins[0]:
+                    hga = hga0.T[kr].T
+                else:
+                    hga = np.vstack((hga, hga0.T[kr].T))
+            hga = hga[ybgnp-yfbgn:yendp-yfbgn+1] 
+            hga = hga - np.mean(hga[ybgnt-ybgnp:yendt-ybgnp+1] , axis=0)
 
         if cann:
             pcnm = pcnm[:,:,np.newaxis]
-            trn = trn[:,np.newaxis]
-            hga = np.average(hga, axis=1, weights = day)[:,np.newaxis]
+            cvnm = cvnm[:,np.newaxis]
+            if cf3d:
+                trn = trn[:,np.newaxis]
+            if cf2d:
+                hga = np.average(hga, axis=1, weights = day)[:,np.newaxis]
 
-        trnk = trn[:,:,kr]
-        # trnk = trnk.transpose(1,0,2,3,4)
-        # pcnm = pcnm.transpose(1,0,2)
-        trnk = trnk.transpose(1,0,2,3,4)
         pcnm = pcnm.transpose(2,0,1)
-        areak = ((1-trnk[0,0].mask.astype(np.float)) * np.cos(np.deg2rad(lat))[:,np.newaxis]).data
-        rhga = np.sum(((np.sum(trnk.data * areak, axis=(-2,-1))/np.sum(areak, axis=(-2,-1))).T[:,np.newaxis] * pcnm.T[np.newaxis])[:,:,:nes], axis=2)
-        # print(np.shape(rhga))
-        rhga = rhga - np.mean(rhga[:,ybgnt-ybgnp:yendt-ybgnp+1], axis=1)[:,np.newaxis]
+        cvnm = cvnm.transpose(1,0,2,3)
+        nrm0 = np.sqrt(np.sum(cvnm*cvnm*area, axis = (-2,-1))/np.sum(area, axis=(-2,-1)))
+        cvnm = (cvnm.T/nrm0.T).T
+        if cf3d:            
+            trnk = trn[:,:,kr]
+            trnk = trnk.transpose(1,0,2,3,4)
+            nrm = np.sqrt(np.sum(trnk[:,:,0]*trnk[:,:,0]*area, axis = (-2,-1))/np.sum(area, axis=(-2,-1)))
+            trnk = (trnk.T/nrm.T).T            
+        if cf2d:
+            areak = ((1-trnk[0,0].mask.astype(np.float)) * np.cos(np.deg2rad(lat))[:,np.newaxis]).data
+            rhga = np.sum(((np.sum(trnk.data * areak, axis=(-2,-1))/np.sum(areak, axis=(-2,-1))).T[:,np.newaxis] * pcnm.T[np.newaxis])[:,:,:nes], axis=2)
+            rhga = rhga - np.mean(rhga[:,ybgnt-ybgnp:yendt-ybgnp+1], axis=1)[:,np.newaxis]
         
-        nrm = np.sqrt(np.sum(trnk[:,:,0]*trnk[:,:,0]*area, axis = (-2,-1))/np.sum(area, axis=(-2,-1)))
-        trnk = (trnk.T/nrm.T).T
 
         if nm == 0:
+            nesms = nesm
             pcnem  = [pcnm]
-            trnem  = [trnk]
-            nrmem = [nrm]
-            rhgaem  = rhga[np.newaxis]
-            hgaem  = hga[np.newaxis]
+            cvnem  = [cvnm]            
+            nrmem0 = [nrm0]            
+            if cf3d:
+                trnem  = [trnk]
+                nrmem = [nrm]
+            if cf2d:
+                rhgaem  = rhga[np.newaxis]
+                hgaem  = hga[np.newaxis]
             areaem = area[np.newaxis]
             nesem = np.array([nes])
         else:
+            nesms += nesm
             pcnem.append(pcnm)
-            trnem.append(trnk)
-            nrmem.append(nrm)
-            rhgaem = np.vstack((rhgaem, rhga[np.newaxis]))
-            hgaem = np.vstack((hgaem, hga[np.newaxis]))
+            cvnem.append(cvnm)            
+            nrmem0.append(nrm0)            
+            if cf3d:            
+                trnem.append(trnk)
+                nrmem.append(nrm)
+            if cf2d:
+                rhgaem = np.vstack((rhgaem, rhga[np.newaxis]))
+                hgaem = np.vstack((hgaem, hga[np.newaxis]))
             areaem = np.vstack((areaem, area[np.newaxis]))
             nesem = np.r_[nesem, np.array([nes])]
-    
-    if tgt == 'hist':
-        xticks = np.linspace(1850,2030,4)
-    else:
-        xticks = np.linspace(1995,2100,4)
 
+    if np.size(xticks) == 0:
+        if tgt == 'hist':
+            # xticks = np.linspace(1850,2030,4)
+            xticks = np.linspace(1850,2025,6) 
+        else:
+            xticks = np.linspace(1995,2100,4)
+
+            
+    if cfss:
+        pngbase = os.path.basename(ifptn).replace('.nc', '.png').replace(model, 'EMS'+str(nms).zfill(2)).replace(esmout+'_'+str(nesm).zfill(3)+'EM', str(nesms)+'EM')
+        pngfile = 'fig/cmip6/EMS'+str(nms).zfill(2)+'/'+scenario+'/tos/EMS/'+ pngbase
+        FM.MultiPlot2D(pngfile, models, nesem, lon, lat, pcnem, cvnem, ybgnp, yendp, mbgn, mend, nrms = nrmem0, xticks = xticks, yticks = np.linspace(-3,3,7), vr = [[-2, 2, 5], [-4,4,5]], ctime = True, monnames = monnames)
+
+                
     if cf2d:
         for kk in range(np.size(kr)):
             k = kr[kk]            
@@ -542,21 +537,186 @@ def ProjMultiPlot(tgt, models, scenario, varname, ybgnp, yendp, ycedgp = 0, ybgn
             # pngfile = 'fig/cmip6/EMS'+str(nms).zfill(2)+'/'+scenario+'/'+varname+'/EMS/'+ pngbase
             # FM.MultiPlot2D(pngfile, models, nesem, lon, lat, pcnem, vpf, ybgnp, yendp, 0, 0, nrms = nrmem,  xticks = xticks, yticks = np.linspace(-3,3,7), vr = [[-2, 2, 5], [-4,4,5]], lonticks = np.linspace(0, 360, 3), latticks = np.linspace(-90, 90, 3), ctime = ctime)
       
-
-            pngbase = os.path.basename(ifptn).replace('tos', varname+'hga-time_d'+str(int(depth[k])).zfill(4)).replace('.nc', '.png').replace(model, 'EMS'+str(nms).zfill(2))    
+            pngbase = os.path.basename(ifptn).replace('tos', varname+'hga-time_d'+str(int(depth[k])).zfill(4)).replace('.nc', '.png').replace(model, 'EMS'+str(nms).zfill(2)).replace(esmout+'_'+str(nesm).zfill(3)+'EM', str(nesms)+'EM')
             pngfile = 'fig/cmip6/EMS'+str(nms).zfill(2)+'/'+scenario+'/'+varname+'/EMS/'+ pngbase
             yticks = yticksvga(tgt, models, scenario, varname, depth[k])
             # FM.MultiPlotTime(pngfile, models, rhgaem[:,kk], ybgnp, yendp, 0, 0, varga0 = hgaem.T[kk].T, xticks = xticks, yticks = yticks, color = cm.viridis(kk/(np.size(kr)-1)))
-            FM.MultiPlotTime(pngfile, models, rhgaem[:,kk], ybgnp, yendp, 0, 0, varga0 = hgaem.T[kk].T, xticks = xticks, yticks = yticks, color = 'b', color0 = 'r', line0 = 'solid')
+            FM.MultiPlotTime(pngfile, models, rhgaem[:,kk], ybgnp, yendp, mbgn, mend, varga0 = hgaem.T[kk].T, xticks = xticks, yticks = yticks, color = 'b', color0 = 'r', line0 = 'solid')
 
     
     if cf3d:
-        pngbase = os.path.basename(ifptn).replace('tos', varname).replace('.nc', '.png').replace(model, 'EMS'+str(nms).zfill(2))    
+        pngbase = os.path.basename(ifptn).replace('tos', varname).replace('.nc', '.png').replace(model, 'EMS'+str(nms).zfill(2)).replace(esmout+'_'+str(nesm).zfill(3)+'EM', str(nesms)+'EM')
         pngfile = 'fig/cmip6/EMS'+str(nms).zfill(2)+'/'+scenario+'/'+varname+'/EMS/'+ pngbase
+
+        if ctext:
+            FM.MultiPlot3D(pngfile, models, nesem, lon, lat, depth[kr], pcnem, trnem, ybgn, yend, mbgn, mend, nrms = nrmem,  xticks = xticks, yticks = np.linspace(-3,3,7), zticks = depth[kr][::-1], vr = [[-2, 2, 5], [-4,4,5]], lonticks = np.linspace(0, 360, 3), latticks = np.linspace(-90, 90, 3), ctime = ctime, monnames = monnames, ncols = ncols, fsizex0 = fsizex0, fsizey0 = fsizey0, fontsize = fontsize, cabbr = cabbr, cformx = cformx, cformy = cformy, cformz = cformz)
+        else:
+            FM.MultiPlot3D(pngfile, models, nesem, lon, lat, depth[kr], pcnem, trnem, ybgnp, yendp, mbgn, mend, nrms = nrmem,  xticks = xticks, yticks = np.linspace(-3,3,7), zticks = depth[kr][::-1], vr = [[-2, 2, 5], [-4,4,5]], lonticks = np.linspace(0, 360, 3), latticks = np.linspace(-90, 90, 3), ctime = ctime, monnames = monnames, ncols = ncols, fsizex0 = fsizex0, fsizey0 = fsizey0, fontsize = fontsize, cabbr = cabbr, cformx = cformx, cformy = cformy, cformz = cformz)
+
+        if ctime == False:
+            if ctext:
+                pngfile = 'fig/cmip6/EMS'+str(nms).zfill(2)+'/'+scenario+'/'+varname+'/EMS/'+ pngbase                
+                pngbase = os.path.basename(ifptn).replace('tos', 'tos_pcn').replace('.nc', '.png').replace(model, 'EMS'+str(nms).zfill(2)).replace(esmout+'_'+str(nesm).zfill(3)+'EM', str(nesms)+'EM')                
+
+                yticks = yticksvga(tgt, models, scenario, varname, depth[k])
+                # FM.MultiPlotTime(pngfile, models, rhgaem[:,kk], ybgnp, yendp, 0, 0, varga0 = hgaem.T[kk].T, xticks = xticks, yticks = yticks, color = cm.viridis(kk/(np.size(kr)-1)))
+            FM.MultiPlotTime(pngfile, models, rhgaem[:,kk], ybgnp, yendp, mbgn, mend, varga0 = hgaem.T[kk].T, xticks = xticks, yticks = yticks, color = 'b', color0 = 'r', line0 = 'solid')                
+
+
+def ProjMultiPlots(tgt, models, scenario, varnames, ybgnp, yendp, ycedgp = 0, ybgn = 1850, yend =2100, ybgnt = 1961, yendt = 2020, cscl = True, cem = True, ctd = False, tdt = 'linear', clp = False, lpt = 'butter', order=1, coy = 10, cann = False, nes0 = 2, ctime = True, cfss = False, cf3d = False, cf2d = False, kr = [0,6,9], xticks = [], ctext = True, ncols = 4, fsizex0 = 8.26772, fsizey0 = 1.5, fontsize = 11, cabbr = False, cformx = True, cformy = True, cformz = True):
+
+    import calendar    
+    import FigureModule as FM
+    import matplotlib.cm as cm
     
-        FM.MultiPlot3D(pngfile, models, nesem, lon, lat, depth[kr], pcnem, trnem, ybgnp, yendp, 0, 0, nrms = nrmem,  xticks = xticks, yticks = np.linspace(-3,3,7), zticks = depth[kr][::-1], vr = [[-2, 2, 5], [-4,4,5]], lonticks = np.linspace(0, 360, 3), latticks = np.linspace(-90, 90, 3), ctime = ctime)        
+    if cann:
+        day = calendar.mdays[1:]
+        mbgn = 0; mend = 0
+        monnames = ['']
+    else:
+        mbgn = 1; mend = 12
+        # monnames = calendar.month_abbr[mbgn:mend+1]
+        monnames = list(map(lambda x: str(int(x)).zfill(2), 1+np.arange(12)))
+        
+    nms = np.size(models)
+    for varname in varnames:
+        for nm in range(nms):
+            model = models[nm]
+            esms = em.esms_user(scenario, model, ybgn, yend)             
+            ifscr, ifptn, ifclm, lon, lat, pcnm, cvnm, tosMM, area = ReadEOF(model, scenario, esms, ybgnp, yendp, nes, ctd = ctd, tdt = tdt, clp = clp, lpt = lpt, order=order, coy = coy, ycedg = ycedgp, cout = False, cann = cann)
+            if ctext:
+                pcnm = ReadTosTrndExtend(tgt, model, scenario, esms, ybgnp, yendp, ycedgp = ycedgp, ybgn = ybgn, yend = yend, ctd = ctd, tdt = tdt, clp = clp, lpt = lpt, order=order, coy = coy, nes0 = nes0, cann = cann)
+            if cf3d:
+                lon, lat, depth, varcm, trn = Read3dTrnd(tgt, model, scenario, esms, varname, ybgnp, yendp, ycedgp = ycedgp, ybgn = ybgn, yend = yend, ctd = ctd, tdt = tdt, clp = clp, lpt = lpt, order=order, coy = coy, cann = cann, nes0 = nes0)
 
+            nesm = np.size(esms)
+            esmout = cd.EsmEMout(esms)                            
+            if cf2d:
+                fnameins = cd.datafiles(varname+'hga', model, scenario, ybgn = ybgnp, yend = yendp, pforcingdir = esmout+'_'+str(nesm).zfill(3)+'EM', regrid = True, nlev = 28, suff = '.dat') 
+                yfbgn = int(fnameins[0][-17:-13])
+                for fname in fnameins:
+                    hga0 = np.fromfile(fname, '<f').reshape(-1,12,28)
+                    if fname == fnameins[0]:
+                        hga = hga0.T[kr].T
+                    else:
+                        hga = np.vstack((hga, hga0.T[kr].T))
+                hga = hga[ybgnp-yfbgn:yendp-yfbgn+1] 
+                hga = hga - np.mean(hga[ybgnt-ybgnp:yendt-ybgnp+1] , axis=0)
 
+            if cann:
+                pcnm = pcnm[:,:,np.newaxis]
+                cvnm = cvnm[:,np.newaxis]
+                if cf3d:
+                    trn = trn[:,np.newaxis]
+                if cf2d:
+                    hga = np.average(hga, axis=1, weights = day)[:,np.newaxis]
+
+            pcnm = pcnm.transpose(2,0,1)
+            cvnm = cvnm.transpose(1,0,2,3)
+            nrm0 = np.sqrt(np.sum(cvnm*cvnm*area, axis = (-2,-1))/np.sum(area, axis=(-2,-1)))
+            cvnm = (cvnm.T/nrm0.T).T
+            if cf3d:            
+                trnk = trn[:,:,kr]
+                trnk = trnk.transpose(1,0,2,3,4)
+                nrm = np.sqrt(np.sum(trnk[:,:,0]*trnk[:,:,0]*area, axis = (-2,-1))/np.sum(area, axis=(-2,-1)))
+                trnk = (trnk.T/nrm.T).T            
+            if cf2d:
+                areak = ((1-trnk[0,0].mask.astype(np.float)) * np.cos(np.deg2rad(lat))[:,np.newaxis]).data
+                rhga = np.sum(((np.sum(trnk.data * areak, axis=(-2,-1))/np.sum(areak, axis=(-2,-1))).T[:,np.newaxis] * pcnm.T[np.newaxis])[:,:,:nes], axis=2)
+                rhga = rhga - np.mean(rhga[:,ybgnt-ybgnp:yendt-ybgnp+1], axis=1)[:,np.newaxis]                
+
+            if nm == 0:
+                nesms = nesm
+                pcnem  = [pcnm]
+                cvnem  = [cvnm]            
+                nrmem0 = [nrm0]            
+                if cf3d:
+                    trnem  = [trnk]
+                    nrmem = [nrm]
+                if cf2d:
+                    rhgaem  = rhga[np.newaxis]
+                    hgaem  = hga[np.newaxis]
+                areaem = area[np.newaxis]
+                nesem = np.array([nes])
+            else:
+                nesms += nesm
+                pcnem.append(pcnm)
+                cvnem.append(cvnm)            
+                nrmem0.append(nrm0)            
+                if cf3d:            
+                    trnem.append(trnk)
+                    nrmem.append(nrm)
+                if cf2d:
+                    rhgaem = np.vstack((rhgaem, rhga[np.newaxis]))
+                    hgaem = np.vstack((hgaem, hga[np.newaxis]))
+                areaem = np.vstack((areaem, area[np.newaxis]))
+                nesem = np.r_[nesem, np.array([nes])]
+
+        if varname == varnames[0]:
+            cvnems  = [cvnem]            
+            nrmem0s = [nrmem0]
+            if cf3d:
+                trnems  = [trnem]
+                nrmems = [nrmem]
+            if cf2d:
+                rhgaems  = rhgaem[np.newaxis]
+                hgaems  = hgaem[np.newaxis]
+        else:
+            cvnems.append(cvnem)            
+            nrmem0s.append(nrmem0)            
+            if cf3d:            
+                trnems.append(trnem)
+                nrmems.append(nrmem)
+            if cf2d:
+                rhgaems = np.vstack((rhgaems, rhgaem[np.newaxis]))
+                hgaems = np.vstack((hgaems, hgaem[np.newaxis]))
+                
+    if np.size(xticks) == 0:
+        if tgt == 'hist':
+            # xticks = np.linspace(1850,2030,4)
+            xticks = np.linspace(1850,2025,6) 
+        else:
+            xticks = np.linspace(1995,2100,4)
+
+            
+    # if cfss:
+    #     pngbase = os.path.basename(ifptn).replace('.nc', '.png').replace(model, 'EMS'+str(nms).zfill(2)).replace(esmout+'_'+str(nesm).zfill(3)+'EM', str(nesms)+'EM')
+    #     pngfile = 'fig/cmip6/EMS'+str(nms).zfill(2)+'/'+scenario+'/tos/EMS/'+ pngbase
+    #     FM.MultiPlot2D(pngfile, models, nesem, lon, lat, pcnem, cvnem, ybgnp, yendp, mbgn, mend, nrms = nrmem0, xticks = xticks, yticks = np.linspace(-3,3,7), vr = [[-2, 2, 5], [-4,4,5]], ctime = True, monnames = monnames)
+
+                
+    # if cf2d:
+    #     for kk in range(np.size(kr)):
+    #         k = kr[kk]            
+    #         for nm in range(nms):                
+    #             vpf0 = trnem[nm]
+    #             if nm == 0:
+    #                 vpf = [vpf0[:,:,kk]]
+    #             else:
+    #                 vpf.append(vpf0[:,:,kk])                    
+
+    #         # pngbase = os.path.basename(ifptn).replace('tos', varname+'_d'+str(int(depth[k])).zfill(4)).replace('.nc', '.png').replace(model, 'EMS'+str(nms).zfill(2))    
+    #         # pngfile = 'fig/cmip6/EMS'+str(nms).zfill(2)+'/'+scenario+'/'+varname+'/EMS/'+ pngbase
+    #         # FM.MultiPlot2D(pngfile, models, nesem, lon, lat, pcnem, vpf, ybgnp, yendp, 0, 0, nrms = nrmem,  xticks = xticks, yticks = np.linspace(-3,3,7), vr = [[-2, 2, 5], [-4,4,5]], lonticks = np.linspace(0, 360, 3), latticks = np.linspace(-90, 90, 3), ctime = ctime)
+      
+    #         pngbase = os.path.basename(ifptn).replace('tos', varname+'hga-time_d'+str(int(depth[k])).zfill(4)).replace('.nc', '.png').replace(model, 'EMS'+str(nms).zfill(2)).replace(esmout+'_'+str(nesm).zfill(3)+'EM', str(nesms)+'EM')
+    #         pngfile = 'fig/cmip6/EMS'+str(nms).zfill(2)+'/'+scenario+'/'+varname+'/EMS/'+ pngbase
+    #         yticks = yticksvga(tgt, models, scenario, varname, depth[k])
+    #         # FM.MultiPlotTime(pngfile, models, rhgaem[:,kk], ybgnp, yendp, 0, 0, varga0 = hgaem.T[kk].T, xticks = xticks, yticks = yticks, color = cm.viridis(kk/(np.size(kr)-1)))
+    #         FM.MultiPlotTime(pngfile, models, rhgaem[:,kk], ybgnp, yendp, mbgn, mend, varga0 = hgaem.T[kk].T, xticks = xticks, yticks = yticks, color = 'b', color0 = 'r', line0 = 'solid')
+
+    
+    if cf3d:
+        pngbase = os.path.basename(ifptn).replace('tos', 'ts').replace('.nc', '.png').replace(model, 'EMS'+str(nms).zfill(2)).replace(esmout+'_'+str(nesm).zfill(3)+'EM', str(nesms)+'EM')
+        pngfile = 'fig/cmip6/EMS'+str(nms).zfill(2)+'/'+scenario+'/ts/EMS/'+ pngbase
+
+        if ctext:
+            FM.MultiPlot3Ds(pngfile, models, nesem, lon, lat, depth[kr], pcnem, trnems, ybgn, yend, mbgn, mend, nrms = nrmems,  xticks = xticks, yticks = np.linspace(-3,3,7), zticks = depth[kr][::-1], vr = [[-2, 2, 5], [-4,4,5]], lonticks = np.linspace(0, 360, 3), latticks = np.linspace(-90, 90, 3), ctime = ctime, monnames = monnames, ncols = ncols, fsizex0 = fsizex0, fsizey0 = fsizey0, fontsize = fontsize, cabbr = cabbr, cformx = cformx, cformy = cformy, cformz = cformz)
+        else:
+            FM.MultiPlot3Ds(pngfile, models, nesem, lon, lat, depth[kr], pcnem, trnems, ybgnp, yendp, mbgn, mend, nrms = nrmems,  xticks = xticks, yticks = np.linspace(-3,3,7), zticks = depth[kr][::-1], vr = [[-2, 2, 5], [-4,4,5]], lonticks = np.linspace(0, 360, 3), latticks = np.linspace(-90, 90, 3), ctime = ctime, monnames = monnames, ncols = ncols, fsizex0 = fsizex0, fsizey0 = fsizey0, fontsize = fontsize, cabbr = cabbr, cformx = cformx, cformy = cformy, cformz = cformz)
+
+            
+            
 def yticksvga(tgt, models, scenario, varname, depth):
 
     nms = np.size(models)
@@ -613,11 +773,11 @@ def yticksvga(tgt, models, scenario, varname, depth):
 
     return np.linspace(vmin, vmax, vint)
 
-if __name__ == '__main__':
-    # main()
-    for scenario in scenarios:
-        # pass
-        # main(tgt, models, scenario, ybgnp, yendp, ycedgp = ycedgp, ybgn = ybgn, yend = yend, ybgnt = ybgnt, yendt = yendt, cscl = cscl, clp = clp, lpt = lpt, order=order, coy = coy, cann = cann, nes0 = nes0)
-        for varname in ['thetao', 'so']:
-        # for varname in ['so']:
-            ProjMultiPlot(tgt, models, scenario, varname, ybgnp, yendp, ycedgp = ycedgp, ybgn = ybgn, yend = yend, ybgnt = ybgnt, yendt = yendt, cscl = cscl, clp = clp, lpt = lpt, order=order, coy = coy, cann = True, nes0 = nes0, cf3d = False)
+# if __name__ == '__main__':
+#     # main()
+#     for scenario in scenarios:
+#         # pass
+#         # main(tgt, models, scenario, ybgnp, yendp, ycedgp = ycedgp, ybgn = ybgn, yend = yend, ybgnt = ybgnt, yendt = yendt, cscl = cscl, clp = clp, lpt = lpt, order=order, coy = coy, cann = cann, nes0 = nes0)
+#         for varname in ['thetao', 'so']:
+#         # for varname in ['so']:
+#             ProjMultiPlot(tgt, models, scenario, varname, ybgnp, yendp, ycedgp = ycedgp, ybgn = ybgn, yend = yend, ybgnt = ybgnt, yendt = yendt, cscl = cscl, clp = clp, lpt = lpt, order=order, coy = coy, cann = True, nes0 = nes0, cf3d = False)

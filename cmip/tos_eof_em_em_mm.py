@@ -13,69 +13,23 @@ import locale
 # from scipy import signal
 # import string
 import var2d_eof_em_em_out as vout
-
 import seaborn as sns
 sns.set_theme(style = 'whitegrid', font_scale = 1.)
 
 locale.setlocale(locale.LC_TIME, 'en_US.UTF-8')
 
-# ybgn0 = 1950; yend0 = 2014
-# ybgn0 = 2015; yend0 = 2100
-# models = ['ACCESS-CM2', 'CESM2', 'CNRM-CM6-1', 'EC-Earth3', 
-#                'IPSL-CM6A-LR', 'MIROC6', 'MPI-ESM1-2-LR', 'MRI-ESM2-0', 'UKESM1-0-LL']
-# models = ['IPSL-CM6A-LR', 'MIROC6', 'MPI-ESM1-2-LR', 'MRI-ESM2-0', 'UKESM1-0-LL']
-# models = ['CNRM-CM6-1', 'EC-Earth3']
-# models = np.array(['ACCESS-CM2'])
-# models = ['ACCESS-ESM1-5', 'CNRM-ESM2-1', 'CanESM5', 'EC-Earth3-Veg', 'EC-Earth3-Veg-LR', 'MIROC-ES2L']
-# models = ['ACCESS-CM2', 'CESM2', 'CNRM-CM6-1', 'EC-Earth3', 
-#                'IPSL-CM6A-LR', 'MIROC6', 'MPI-ESM1-2-LR', 'MRI-ESM2-0', 'UKESM1-0-LL', 
-#                'ACCESS-ESM1-5', 'CNRM-ESM2-1', 'CanESM5', 'EC-Earth3-Veg', 'EC-Earth3-Veg-LR', 'MIROC-ES2L']
-# models = ['ACCESS-CM2', 'ACCESS-ESM1-5', 'CanESM5', 'CESM2', 'CNRM-CM6-1', 'CNRM-ESM2-1', 
-#                'EC-Earth3', 'EC-Earth3-Veg', 'EC-Earth3-Veg-LR', 'IPSL-CM6A-LR', 'MIROC6', 
-#                'MIROC-ES2L', 'MPI-ESM1-2-LR', 'MRI-ESM2-0', 'UKESM1-0-LL']
-# models = ['ACCESS-CM2', 'CanESM5', 'CESM2', 'CNRM-CM6-1', 
-#                'EC-Earth3', 'IPSL-CM6A-LR', 'MIROC6', 
-#                'MPI-ESM1-2-LR', 'MRI-ESM2-0', 'UKESM1-0-LL', 
-#                'CNRM-CM6-1-HR', 'GFDL-CM4', 'HadGEM3-GC31-MM']
-# models = ['ACCESS-CM2', 'CanESM5', 'CESM2', 'CNRM-CM6-1', 
-#                'EC-Earth3', 'IPSL-CM6A-LR', 'MIROC6', 
-#                'MPI-ESM1-2-LR', 'MRI-ESM2-0', 'UKESM1-0-LL', 
-#                'CNRM-CM6-1-HR', 'HadGEM3-GC31-MM', 'GFDL-CM4']
-# models = ['ACCESS-CM2', 'CanESM5', 'CNRM-CM6-1', 
-#                'EC-Earth3', 'IPSL-CM6A-LR', 'MIROC6', 
-#                'MPI-ESM1-2-LR', 'MRI-ESM2-0', 'UKESM1-0-LL', 
-#                'CNRM-CM6-1-HR', 'HadGEM3-GC31-MM', 'GFDL-CM4']
-# models = ['ACCESS-CM2', 'CanESM5', 'CNRM-CM6-1', 'CESM2', 
-#           'EC-Earth3', 'IPSL-CM6A-LR', 'MIROC6', 
-#           'MPI-ESM1-2-LR', 'MRI-ESM2-0', 'UKESM1-0-LL']
-# models = ['ACCESS-CM2', 'CanESM5', 'CESM2','CNRM-CM6-1', 
-#           'IPSL-CM6A-LR', 'MIROC6', 
-#           'MPI-ESM1-2-LR', 'MRI-ESM2-0', 'UKESM1-0-LL']
+
 models = ['ACCESS-CM2', 'CESM2','CNRM-CM6-1', 'CanESM5', 
           'IPSL-CM6A-LR', 'MIROC6', 
           'MPI-ESM1-2-LR', 'MRI-ESM2-0', 'UKESM1-0-LL']
-# models = ['MRI-ESM2-0']
-# models = ['CESM2', 'IPSL-CM6A-LR', 'MIROC6', 
-#           'MPI-ESM1-2-LR', 'MRI-ESM2-0']
-# models = ['CESM2', 'CNRM-CM6-1', 'IPSL-CM6A-LR', 
-#           'MIROC6', 'MPI-ESM1-2-LR', 'MRI-ESM2-0']
-# models = ['EC-Earth3', 'MIROC6', 'MPI-ESM1-2-LR']
-# scenarios = ['historical']
-# ybgn = 1850; yend = 2014; ycedg = 0
-# ybgn = 1855; yend = 2009; ycedg = 5
-# ybgn = 1960; yend = 2009; ycedg = 5
-# # ybgn = 1955; yend = 2014; ycedg = 5
-# # # ybgn = 1950; yend = 2014; ycedg = 5
-# scenarios = ['ssp126', 'ssp245', 'ssp585']
-# scenarios = ['ssp126', 'ssp245']
 # scenarios = ['ssp126']
 # scenarios = ['ssp245']
-scenarios = ['ssp585']
+# scenarios = ['ssp585']
 # ybgn = 2015; yend = 2100; ycedg = 0
 # ybgn = 1995; yend = 2100; ycedg = 5
 ybgn = 1995; yend = 2095; ycedg = 5
 # ybgn = 2020; yend = 2095; ycedg = 5
-# ybgn = 1855; yend = 2030; ycedg = 5
+# ybgn = 1855; yend = 2025; ycedg = 5
 # mbgn = 1; mend = 12
 # mbgn = 2; mend = 2
 # mbgn = 0; mend = 12
@@ -104,17 +58,18 @@ cem = False
 # cout = False
 cout = True
 
-def main():
-    global lon, lat, depth
-    global tos, tosems, tosM, tosS
-    global tosga, tosgaems, tosgaM, tosgaS, tosgamonM, tosgamonS, tosgaannM, tosgaannS
-    global pcnm, vfrm, cvnm
-    global pcnem, vfrem, cvnem, areaem
-    global scenario, model, fnadd
-    global nesm, nesms, nmskp, nmdls
-    global tosgaMA, tosMV, prj
-    global tosgaMAm, tosMVm, prjm
-    global tosgaMAem, tosMVem, prjem
+def main(models, scenarios, varnames, ybgn, yend, ctd = False, tdt = 'linear', clp = False, lpt = 'butter', order=1, coy = 10., cann = False, cout = False, ycedg = 0, esmsem = []):
+    
+    # global lon, lat, depth
+    # global tos, tosems, tosM, tosS
+    # global tosga, tosgaems, tosgaM, tosgaS, tosgamonM, tosgamonS, tosgaannM, tosgaannS
+    # global pcnm, vfrm, cvnm
+    # global pcnem, vfrem, cvnem, areaem
+    # global scenario, model, fnadd
+    # global nesm, nesms, nmskp, nmdls
+    # global tosgaMA, tosMV, prj
+    # global tosgaMAm, tosMVm, prjm
+    # global tosgaMAem, tosMVem, prjem
     
     # ERR = -9.99e33
     # m = 0

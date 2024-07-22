@@ -15,8 +15,8 @@ import tas2tasga as ta2g
 import var2d_eof_em_em_out as vout
 import tos_eof_em_em_mm as tem
 import tostrnd2thetaosotrnd as tos23d
-sys.path.append(tsdir+".")
-import tsec.obsg2mrig as o2m
+# sys.path.append(tsdir+".")
+# import tsec.obsg2mrig as o2m
 import trndeof2trndclm_hist as e2ch
 import trndeof2trndclm_ssp as e2cs
 import trndobs2inv_hist as to2i
@@ -40,56 +40,62 @@ def CreateData():
 # hstdir = 'PAST_BIAS/FORA-Proj_6120_5525_dy1'; ybgn = 1962; yend = 2020; ybgnts = 1955; yendts = 2021; ybgns = 1850; yends = 2021; ybgnc = 1961; yendc = 2020; cdlnk = True
 # cbias = True; fbias0 = varsrv.datadirname()+'/TSE-C/BIAS/FORA-Proj/hs_@v@_bias.1982-2016'
 # spndir = 'SPN_BIAS/FORA-Proj_6120_5525'
-def CreadDataObs(dirname, ybgn, yend, ybgnts = 1955, yendts = 2021, ybgns = 1850, yends = 2021, ybgnc = 1961, yendc = 2020, cdlnk = True, ccobe = True, cbias = True, fbias0 = '', mskfile = ''):
+def CreateDataObs(dirname, ybgn, yend, ybgnts = 1955, yendts = 2021, ybgns = 1850, yends = 2021, ybgnptb = 1949, yendptb = 2021, ybgnc = 1961, yendc = 2020, cdlnk = True, ccobe = True, cbias = True, fbias0 = varsrv.datadirname()+'/TSE-C/BIAS/FORA-Proj/hs_@v@_bias.1982-2016', ptbfile = '', mskfile = '', renew = False):
+
+    sys.path.append(tsdir+".")
+    import tsec.obsg2mrig as o2m
     sys.path.append(tsdir+"../obs")
     import obs.dirbaseobs as dbo
     import obs.download_datas as dd    
     import obs.grb2nc as g2n
-    import obs.ProjT2Pot as r2p
+    import obs.ProjT2Pot as l2p
     import obs.read_ts_module as rts
 
 
-    # # Data download or link from /data38/theme-c/usijimay/obs/ directory
-    # dd.COBESST2(ybgns, yends, clnk = cdlnk)
-    # dd.ProjD73(ybgnts, yendts, clnk = cdlnk)
-    # # convert data from grib to netCDF or link from /data38/theme-c/usijimay/obs directory
-    # g2n.COBESST2(ybgns, yends, clnk = cdlnk)
-    # g2n.ProjD73(ybgnts, yendts, clnk = cdlnk)
-    # # convert temperature to potential temperature
-    # r2p.main(ybgnts, np.minimum(yends, yendts), prjdir = 'ProjDv7.3.1_CLIMSRV', ccobe = ccobe)
-    # # link or copy the maskfile for EnKF
-    # if mskfile == '':
-    #     mskfile = dbo.DirbaseDefault() + '/../TSE-C/cnst/grids4enkf-1x1.dat'
-    # mskdir = os.path.dirname(mskfile)
-    # if os.path.isdir(mskdir) == False:
-    #     os.makedirs(mskdir)
-    # if (os.path.isfile(mskfile) == False) or (os.path.islink(mskfile) == False):
-    #     os.symlink(mskfile.replace(dbo.DirbaseDefaultDev(), dbo.DirbaseDefault()), mskfile)
-    #     # subprocess.run('ln -s ' + mskfile.replace(dbo.DirbaseDefaultDev(), dbo.DirbaseDefault()) + ' ' + mskfile, shell=True)        
-    #     # subprocess.run('cp ' + mskfile.replace(dbo.DirbaseDefaultDev(), dbo.DirbaseDefault()) + ' ' + mskfile, shell=True)        
+    # Data download or link from /data38/theme-c/usijimay/obs/ directory
+    print('Data download or link from /data38/theme-c/usijimay/obs/ directory')
+    dd.COBESST2(ybgns, yends, clnk = cdlnk, renew = renew)
+    dd.ProjD73(ybgnts, yendts, clnk = cdlnk, renew = renew)
+    # link or copy the purtabation data (original file is existed at artemis:/data38/)
+    if ptbfile == '':
+        ptbfile = dbo.DirbaseDefault() + '/perturb/d4pdf/grib2/sst-glb-perturb.YYYY.dat'
+    dd.LinkDataYear(ptbfile.replace(dbo.DirbaseDefault(), dbo.DirbaseDefaultDev()), ptbfile, ybgnptb, yendptb, renew = renew)
+    # link or copy the maskfile for EnKF (original file is existed at artemis:/data38/)
+    if mskfile == '':
+        mskfile = dbo.DirbaseDefault() + '/../TSE-C/cnst/grids4enkf-1x1.dat'
+    dd.LinkData(mskfile.replace(dbo.DirbaseDefault(), dbo.DirbaseDefaultDev()), mskfile, renew = renew)
 
-    # # convert the data from observed vertical grid to MRI.COM vertical one and fill data for EnKF
-    # o2m.ProjD73(ybgnts, np.minimum(yends, yendts))
-    # # fill SST & sea ice concerntration data for EnKF 
-    # o2m.COBESST2(ybgns, yends)
-    # # Create climatological data 
-    # for varname in ['thetao', 'so']:
-    #     lon, lat, depth, var = rts.ReadProjClim(ybgnc, yendc, varname = varname, cptn = True, cmg = True, version=73, cout = True)   
 
-    # # create the bias-correction data
-    # # ProjDFORA_jpnsea_clim_bias_out
+    print('convert data from grib to netCDF or link from /data38/theme-c/usijimay/obs directory')
+    # convert data from grib to netCDF or link from /data38/theme-c/usijimay/obs directory
+    g2n.COBESST2(ybgns, yends, clnk = cdlnk, renew = renew)
+    g2n.ProjD73(ybgnts, yendts, clnk = cdlnk, renew = renew)
+    print('convert data ptb grib to netCDF')
+    # convert data from grib to netCDF or link from /data38/theme-c/usijimay/TSE-C/perturb/ directory
+    g2n.d4pdfptb(ybgnptb, yendptb, fnamei = ptbfile, clnk = cdlnk, renew = renew)    
 
-    # # link or copy the maskfile for EnKF
-    # if ptbfile == '':
-    #     ptbfile = dbo.DirbaseDefault() + '/../TSE-C/perturb/sst-glb-perturb.*'
-    # ptbdir = os.path.dirname(ptbfile)
-    # if os.path.isdir(ptbdir) == False:
-    #     os.makedirs(ptbdir)
-    # # if os.path.isfile(ptbfile) == False:
-    # if (os.path.isfile(ptbfile) == False) or (os.path.islink(ptbfile) == False):
-    #     os.symlink(ptbfile.replace(dbo.DirbaseDefaultDev(), dbo.DirbaseDefault()), ptbfile)
-    #     # subprocess.run('ln -s ' + ptbfile.replace(dbo.DirbaseDefaultDev(), dbo.DirbaseDefault()) + ' ' + ptbdir, shell=True)        
-    #     # subprocess.run('cp ' + ptbfile.replace(dbo.DirbaseDefaultDev(), dbo.DirbaseDefault()) + ' ' + ptbdir, shell=True)        
+
+    # convert temperature to potential temperature
+    print('convert temperature to potential temperature')
+    l2p.main(ybgnts, np.minimum(yends, yendts), prjdir = 'ProjDv7.3.1_CLIMSRV', ccobe = ccobe, renew = renew, clnk = cdlnk)
+
+
+    print('Obs grid to MRI grid')
+    # convert the data from observed vertical grid to MRI.COM vertical one and fill data for EnKF
+    o2m.ProjD73(ybgnts, np.minimum(yends, yendts), renew = renew, clnk = cdlnk)
+    # fill SST & sea ice concerntration data for EnKF 
+    o2m.COBESST2(ybgns, yends, renew = renew, clnk = cdlnk)
+    # fill perturbation data for EnKF 
+    o2m.d4pdfptb(ybgnptb, yendptb, renew = renew, clnk = cdlnk)
+
+
+    print('Create climatological data ')
+    # Create climatological data 
+    for varname in ['thetao', 'so']:
+        lon, lat, depth, var = rts.ReadProjClim(ybgnc, yendc, varname = varname, cptn = True, cmg = True, version=73, cout = True, renew = renew, clnk = cdlnk)   
+
+    # create the bias-correction data
+    # ProjDFORA_jpnsea_clim_bias_out
 
     # # ihst.hst_ts_cbst(dirname, ybgn, yend, ybgnc, yendc, cbias = cbias, fbias0 = fbias0)
     # # ihst.hst_sss_cbst(dirname, ybgn, yend, ybgnc, yendc, cbias = cbias, fbias0 = fbias0)
@@ -101,6 +107,7 @@ def CreadDataObs(dirname, ybgn, yend, ybgnts = 1955, yendts = 2021, ybgns = 1850
     # LnkSpn(spndir, dirname, 1850, 1957, crm = False)
     # pass
 
+    
 
 # ybgnt = 1961; yendt = 2020; ybgnr = 1961; yendr = 2020; ybgno = 1950; yendo = 2022
 # ybgnt = 1961; yendt = 2020; ybgnr = 1961; yendr = 2020; ybgno = 1955; yendo = 2021
@@ -116,8 +123,8 @@ def CreadDataObs(dirname, ybgn, yend, ybgnts = 1955, yendts = 2021, ybgns = 1850
 # nwsdir = 'NWMSPN_BIAS/FORA-Proj_6120_5525_dy1'; nwmdir = 'NWM_BIAS/FORA-Proj_6120_5525_dy1'; spndir = 'SPN_BIAS/FORA-Proj_6120_5525_dy1'
 
 
-def CreateDataHst(ctd = False, tdt = 'linear', clp = True, lpt = 'butter', order=1, coy = 10., cann = False, ybgnt = 1961, yendt = 2020, ybgnr = 1961, yendr = 2020, ybgno = 1950, yendo = 2021, ytrna = 1961, ytrnb = 2021, dytrn = 1):
-# def CreateDataHst(ctd = False, tdt = 'linear', clp = True, lpt = 'butter', order=1, coy = 10., cann = False, ybgnt = 1955, yendt = 2014, ybgnr = 1955, yendr = 2014, ybgno = 1955, yendo = 2021, ytrna = 1955, ytrnb = 2015, dytrn = 2, nwsdir = 'NWMSPN_BIAS/FORA-Proj_5514', cbias = True, fbias0 = varsrv.datadirname()+'/TSE-C/BIAS/FORA-Proj/hs_@v@_bias.1982-2016', cbias = True):
+# def CreateDataHst(ctd = False, tdt = 'linear', clp = True, lpt = 'butter', order=1, coy = 10., cann = False, ybgnt = 1961, yendt = 2020, ybgnr = 1961, yendr = 2020, ybgno = 1961, yendo = 2021, ytrna = 1961, ytrnb = 2021, dytrn = 1, mtrns = 1):
+def CreateDataHst(ctd = False, tdt = 'linear', clp = True, lpt = 'butter', order=1, coy = 10., cann = False, ybgnt = 1961, yendt = 2020, ybgnr = 1961, yendr = 2020, ybgno = 1961, yendo = 2021, ytrna = 1961, ytrnb = 2021, dytrn = 1, mtrns = 1, nwsdir = 'NWMSPN_BIAS/FORA-Proj_6120_5525_dy1_20240123', nwmdir = 'NWM_BIAS/FORA-Proj_6120_5525_dy1_20240123', spndir = 'NWMSPN_BIAS/FORA-Proj_6120_5525_dy1_20240123', cbias = True, fbias0 = varsrv.datadirname()+'/TSE-C/BIAS/FORA-Proj/hs_@v@_bias.1982-2016'):
 
     tgt = 'hist'
     models = ModelsDefaults(tgt)  # Models to create the historical data
@@ -128,18 +135,18 @@ def CreateDataHst(ctd = False, tdt = 'linear', clp = True, lpt = 'butter', order
     esmsem = em.EsmsUserMultiModel()  # Ensemble member lists of each model
 
     # # Create ensemble mean SST data of each model
-    # cem.MultiModel(models, ['historical', 'ssp245'], ['tos'], esmsem, order = 2)        
+    cem.MultiModel(models, ['historical', 'ssp245'], ['tos'], esmsem, order = 2)        
 
     # # Create EOF data of ensemble mean SST each model
-    # vout.MultiModel(models, ['ssp245'], ['tos'], ybgnp, yendp, ctd = ctd, tdt = tdt, clp = clp, lpt = lpt, order=order, coy = coy, cann = cann, cout = True, ycedg = ycedgp, esmsem = esmsem) 
+    vout.MultiModel(models, ['ssp245'], ['tos'], ybgnp, yendp, ctd = ctd, tdt = tdt, clp = clp, lpt = lpt, order=order, coy = coy, cann = cann, cout = True, ycedg = ycedgp, esmsem = esmsem) 
 
     # # Create ensemble mean TS data of each model
-    # cem.MultiModel(models, ['historical'], ['thetao', 'so'], esmsem, order = 3, ybgn = 1850, yend = 1949)
-    # cem.MultiModel(models, ['historical'], ['thetao', 'so'], esmsem, order = 3, ybgn = 1950, yend = 2014)
-    # cem.MultiModel(models, ['ssp245'], ['thetao', 'so'], esmsem, order = 3)
+    cem.MultiModel(models, ['historical'], ['thetao', 'so'], esmsem, order = 3, ybgn = 1850, yend = 1949)
+    cem.MultiModel(models, ['historical'], ['thetao', 'so'], esmsem, order = 3, ybgn = 1950, yend = 2014)
+    cem.MultiModel(models, ['ssp245'], ['thetao', 'so'], esmsem, order = 3)
     
     # # Create ensemble mean TS data projected by PCs of ensemble mean SST of each model
-    # tos23d.main(tgt, models, 'ssp245', ybgnp, yendp, ycedgp = ycedgp, ybgn = 1850, yend = 2100, ybgnt = ybgnt, yendt = yendt, cscl = True, clp = clp, lpt = lpt, order=order, coy = coy, cann = cann, nes0 = 2)
+    tos23d.main(tgt, models, 'ssp245', ybgnp, yendp, ycedgp = ycedgp, ybgn = 1850, yend = 2100, ybgnt = ybgnt, yendt = yendt, cscl = True, clp = clp, lpt = lpt, order=order, coy = coy, cann = cann, nes0 = 2)
 
     ftrddir = cc.TSECCMIPTrndDir()
     nesmem = np.sum(list(map(lambda x: np.size(esmsem[x]), models)))
@@ -184,7 +191,7 @@ def CreateDataHst(ctd = False, tdt = 'linear', clp = True, lpt = 'butter', order
 # ybgnt = 2018; yendt = 2025; mont = 5; ybgnr = 1995; yendr = 2014
 # ybgnph = 1855; yendph = 2025; ybgnrh = 1961; yendrh = 2020; ycedgph = 5
 # ybgnt = 2021; yendt = 2025; mont = 1; ybgnr = 1995; yendr = 2014
-def CreateDataSSP(ctd = False, tdt = 'linear', clp = True, lpt = 'butter', order=1, coy = 10., cann = False, ybgnt = 2020, yendt = 2030, mont = 4, ybgnr = 1995, yendr = 2014, ybgnph = 1855, yendph = 2030, ybgnrh = 1961, yendrh = 2020, ycedgph = 5):
+def CreateDataSSP(ctd = False, tdt = 'linear', clp = True, lpt = 'butter', order=1, coy = 10., cann = False, ybgnt = 2021, yendt = 2025, mont = 1, ybgnr = 1995, yendr = 2014, ybgnrh = 1961, yendrh = 2020, sityp = 'default', cbias = True):
     
     tgts = ['ssps', 'ssp585']
     for tgt in tgts:
@@ -192,47 +199,69 @@ def CreateDataSSP(ctd = False, tdt = 'linear', clp = True, lpt = 'butter', order
         if '585' in tgt:
             scenarios = ['ssp585']
             cscl = True
+            ybgnts = [1961]
         else:
             scenarios = ['ssp126', 'ssp245']
             cscl = False
+            ybgnts = [1961, 1971, 1981, 1991, 2001, 2011]
         ybgnp, yendp, ycedgp = EofYearDefaults(tgt)        
         # ta2g.MultiModel(models, np.r_['historical', scenarios], ['tas'])
 
         esmsem = em.EsmsUserMultiModel()  # Ensemble member lists of each model
 
         # # Create ensemble mean SST data of each model
-        # cem.MultiModel(models, scenarios, ['tos'], esmsem, order = 2)        
+        cem.MultiModel(models, scenarios, ['tos'], esmsem, order = 2)        
 
         # # Create EOF data of ensemble mean SST each model
-        # vout.MultiModel(models, scenarios, varnames, ybgnp, yendp, ctd = ctd, tdt = tdt, clp = clp, lpt = lpt, order=order, coy = coy, cann = cann, cout = True, ycedg = ycedgp, esms = esms) 
+        vout.MultiModel(models, scenarios, ['tos'], ybgnp, yendp, ctd = ctd, tdt = tdt, clp = clp, lpt = lpt, order=order, coy = coy, cann = cann, cout = True, ycedg = ycedgp, esms = esms) 
 
         # # Create ensemble mean TS data of each model
-        # cem.MultiModel(models, scenarios, ['thetao', 'so'], esmsem, order = 3)
+        cem.MultiModel(models, scenarios, ['thetao', 'so'], esmsem, order = 3)
         
         # # Create ensemble mean siconc data of each model
-        # cem.MultiModel(models, ['historical'], ['siconc'], esmsem, order = 2)
-        # cem.MultiModel(models, scenarios, ['siconc'], esmsem, order = 2)
+        cem.MultiModel(models, ['historical'], ['siconc'], esmsem, order = 2)
+        cem.MultiModel(models, scenarios, ['siconc'], esmsem, order = 2)
 
+        if cbias:
+            biasn = '_BIAS_FORA-Proj'
+        else:
+            biasn = ''
+        if sityp == 'default':
+            siname = '_defsi'
+        elif sityp == 'cobe':
+            siname = '_cobesi'
+        elif sityp == 'cobem':
+            siname = '_cobesim'
+        else:
+            siname = ''
+        
         modelsh = ModelsDefaults('hist')
         nesmemh = np.sum(list(map(lambda x: np.size(esmsem[x]), modelsh)))     
         ybgnph, yendph, ycedgph = EofYearDefaults('hist')   
         for scenario in scenarios:
             # # Create ensemble mean TS data projected by PCs of ensemble mean SST of each model
-            # tos23d.main(tgt, models, scenario, ybgnp, yendp, ycedgp = ycedgp, ybgn = 1850, yend = 2100, cscl = cscl, clp = clp, lpt = lpt, order=order, coy = coy, cann = cann, esmsem = esmsem, nes0 = 2)
+            tos23d.main(tgt, models, scenario, ybgnp, yendp, ycedgp = ycedgp, ybgn = 1850, yend = 2100, cscl = cscl, clp = clp, lpt = lpt, order=order, coy = coy, cann = cann, esmsem = esmsem, nes0 = 2)
 
             for varname in ['thetao', 'so']:                
                 fbase0 = e2ch.outputbaseEM(modelsh, 'ssp245', nesmemh, varname, ybgnph, yendph, ybgnrh, yendrh, ycedgp = ycedgph, cscl = True, clp = clp, lpt = lpt, order=order, coy = coy)                
                 e2cs.main(tgt, models, scenario, varname, ybgnp, yendp, ybgnr, yendr, ycedgp = ycedgp, ybgn = 1850, yend = 2100, ybgnt = ybgnt, yendt = yendt, mont = mont, cscl = cscl, clp = clp, lpt = lpt, order=order, coy = coy, fbase0 = fbase0)
 
 
+                
             sics.MultiModel(models, scenario, esmsem, 2021, 2100, ybgnp, yendp, ybgnrh, yendrh, ybgnr2 = ybgnr, yendr2 = yendr, ycedgp = ycedgp, cbias = True, clp = clp, lpt = lpt, order=order, coy = coy, cscl = cscl)
             
-            issp.MultiModel(models, scenario, esmsem, 2021, 2100, ybgnrh, yendrh, ybgnr2 = ybgnr, yendr2 = yendr, ycedgp = ycedgp, cbias = True, clp = clp, lpt = lpt, order=order, coy = coy, cscl = cscl)
+            issp.MultiModel(models, scenario, esmsem, 2021, 2100, ybgnrh, yendrh, ybgnr2 = ybgnr, yendr2 = yendr, ycedgp = ycedgp, ybgnts = ybgnts, cbias = True, clp = clp, lpt = lpt, order=order, coy = coy, cscl = cscl, sityp = sityp)
 
-def CreadDataNW():
+            for model in models:
+                for ybgnt in ybgnts:                
+                    dirname = scenario.upper()+biasn+siname+'/'+model+'_v'+str(int((ybgnt-ybgnrh)/10)+1).zfill(2)                
+                    CpCnst(['ocnsgm_2004-2018.grb2', 'ocnsgm_2004-2018.ctl'], dirname)
+                
+            
+def CreateDataNW():
     pass
 
-def PlotsHst(ctd = False, tdt = 'linear', clp = True, lpt = 'butter', order=1, coy = 10., cann = False, ybgnt = 1961, yendt = 2020, ybgnr = 1961, yendr = 2020, ybgno = 1950, yendo = 2022):
+def PlotsHst(ctd = False, tdt = 'linear', clp = True, lpt = 'butter', order=1, coy = 10., cann = False, ybgnt = 1961, yendt = 2020, ybgnr = 1961, yendr = 2020, ybgno = 1950, yendo = 2022, cabbr = False):
 
     tgt = 'hist'
     models = ModelsDefaults(tgt)
@@ -240,10 +269,16 @@ def PlotsHst(ctd = False, tdt = 'linear', clp = True, lpt = 'butter', order=1, c
     ybgnp, yendp, ycedgp = EofYearDefaults(tgt)
     esmsem = em.EsmsUserMultiModel()        
 
+    # tem.MultiPlot(models, scenario, 3, lon, lat, pcnem, (cvnem.T/nrms.T).T, nesms, ybgn, yend, mbgn, mend, nrms = nrms, cnrm = '_normeig', fnadd = fnadd)
+    
+
+    tos23d.ProjMultiPlot(tgt, models, 'ssp245', 'tos', ybgnp, yendp, ycedgp = ycedgp, ybgn = 1850, yend = 2100, ybgnt = ybgnt, yendt = yendt, cscl = True, clp = clp, lpt = lpt, order=order, coy = coy, cann = False, nes0 = 2, cfss = True, cf3d= False, ctime = True)
+    
     nesmem = np.sum(list(map(lambda x: np.size(esmsem[x]), models)))
     for varname in ['thetao', 'so']:
         # tos23d.ProjMultiPlot(tgt, models, 'ssp245', varname, ybgnp, yendp, ycedgp = ycedgp, ybgn = 1850, yend = 2100, ybgnt = ybgnt, yendt = yendt, cscl = True, clp = clp, lpt = lpt, order=order, coy = coy, cann = True)    
-        tos23d.ProjMultiPlot(tgt, models, 'ssp245', varname, ybgnp, yendp, ycedgp = ycedgp, ybgn = 1850, yend = 2100, ybgnt = ybgnt, yendt = yendt, cscl = True, clp = clp, lpt = lpt, order=order, coy = coy, cann = True, nes0 = 2, ctime = True)    
+        # tos23d.ProjMultiPlot(tgt, models, 'ssp245', varname, ybgnp, yendp, ycedgp = ycedgp, ybgn = 1850, yend = 2100, ybgnt = ybgnt, yendt = yendt, cscl = True, clp = clp, lpt = lpt, order=order, coy = coy, cann = False, nes0 = 2, cf3d= True, ctime = True)
+        tos23d.ProjMultiPlot(tgt, models, 'ssp245', varname, ybgnp, yendp, ycedgp = ycedgp, ybgn = 1850, yend = 2100, cscl = True, clp = clp, lpt = lpt, order=order, coy = coy, cann = False, nes0 = 2, cf3d= True, ctime = False, ncols = 3, fsizex0 = 4.13386, fsizey0 = 1.4, fontsize = 9, cabbr = True, cformx = False, cformy = False, cformz = False)            
 
         fbase0 = e2ch.outputbaseEM(models, 'ssp245', nesmem, varname, ybgnp, yendp, ybgnr, yendr, ycedgp = ycedgp, cscl = True, clp = clp, lpt = lpt, order=order, coy = coy)
 
@@ -264,11 +299,12 @@ def PlotsSSP(ctd = False, tdt = 'linear', clp = True, lpt = 'butter', order=1, c
         ybgnp, yendp, ycedgp = EofYearDefaults(tgt)
         esmsem = em.EsmsUserMultiModel()        
 
+        tos23d.ProjMultiPlot(tgt, models, scenario, 'tos', ybgnp, yendp, ycedgp = ycedgp, ybgn = 1850, yend = 2100, clp = clp, lpt = lpt, order=order, coy = coy, cann = False, nes0 = 2, cfss = True, cf3d= False, cf2d = False, ctime = True)     
         for scenario in scenarios:
-            tem.MultiPlot(models, scenario, 3, lon, lat, pcnem, (cvnem.T/nrms.T).T, nesms, ybgn, yend, mbgn, mend, nrms = nrms, cnrm = '_normeig', fnadd = fnadd)
+            # tem.MultiPlot(models, scenario, 3, lon, lat, pcnem, (cvnem.T/nrms.T).T, nesms, ybgn, yend, mbgn, mend, nrms = nrms, cnrm = '_normeig', fnadd = fnadd)
             for varname in ['thetao', 'so']:
-                tos23d.ProjMultiPlot(tgt, models, scenario, varname, ybgnp, yendp, ycedgp = ycedgp, ybgn = 1850, yend = 2100, ybgnt = ybgnt, yendt = yendt, cscl = cscl, clp = clp, lpt = lpt, order=order, coy = coy, cann = True, nes0 = 2, ctime = True)    
-
+                tos23d.ProjMultiPlot(tgt, models, scenario, varname, ybgnp, yendp, ycedgp = ycedgp, cscl = cscl, clp = clp, lpt = lpt, order=order, coy = coy, cann = cann, nes0 = 2, cf3d= True, ctime = True)
+        
                 e2cs.Plots(tgt, models, scenario, varname, ybgnp, yendp, ybgn = ybgnr, ybgnr = ybgnr, yendr = yendr, cann = True, cscl = cscl, ctd =ctd, tdt = tdt, clp = clp, lpt = lpt, order=order, coy = coy)
 
 def IntlnkDum(fbase, ybgn, yend, suff = ''):
@@ -340,9 +376,18 @@ def EofYearDefaults(tgt):
 
 
 if __name__ == '__main__':
-    # hstdir = 'PAST_BIAS/FORA-Proj_6120_5525_dy1'; ybgn = 1961; yend = 2020; cdlnk = False    
-    hstdir = 'PAST_BIAS/FORA-Proj_6120_5525_dy1_mod'; ybgn = 1961; yend = 2020; cdlnk = False    
-    CreadDataObs(hstdir, ybgn, yend, cdlnk = cdlnk)
+    # hstdir = 'PAST_BIAS/FORA-Proj_6120_5525_dy1_test'; ybgn = 1961; yend = 2020; cdlnk = False
+    # hstdir = 'PAST_BIAS/FORA-Proj_6120_5525_dy1_test'; ybgn = 1961; yend = 2020; cdlnk = True    
+    CreateDataObs(hstdir, ybgn, yend, cdlnk = cdlnk)
+    nwsdir = 'NWMSPN_BIAS/FORA-Proj_6120_5525_dy1_test'; nwmdir = 'NWM_BIAS/FORA-Proj_6120_5525_dy1_test'; spndir = 'SPN_BIAS/FORA-Proj_6120_5525_dy1_test'    
+    CreateDataHst(nwsdir = nwsdir, nwmdir = nwmdir, spndir = spndir)
+    CreateDataSSP()
+
+    # ybgnt = 1961; yendt = 2020; ybgnr = 1961; yendr = 2020; ybgno = 1961; yendo = 2021; ytrna = 1961; ytrnb = 2021; dytrn = 1; mtrns = 1
+    # cbias = True; fbias0 = varsrv.datadirname()+'/TSE-C/BIAS/FORA-Proj/hs_@v@_bias.1982-2016'
+    # nwsdir = 'NWMSPN_BIAS/FORA-Proj_6120_5525_dy1_20240123'; nwmdir = 'NWM_BIAS/FORA-Proj_6120_5525_dy1_20240123'; spndir = 'SPN_BIAS/FORA-Proj_6120_5525_dy1_20240123'
+
     # pass
 
+    # CreateDataHst(clp = True, lpt = 'butter', order=1, coy = 10., cann = False, ybgno = 1950, yendo = 2021, ytrna = 1961, ytrnb = 2021, dytrn = 1):
 
