@@ -13,6 +13,7 @@ import tsec.obsd2mrid as o2m
 import tsec.read_msks as rm
 sys.path.append(tsdir+"../cmip")
 import cmip.cmip_data as cd
+import cmip.configulations as cc
 import esms_user as em
 import var2d_eof_em_em_out as vout
 import tostrnd2thetaosotrnd as tt
@@ -61,8 +62,9 @@ tdt = 'linear'
 cout = False
 # cscl = True
 
-def main(tgt, models, scenario, varname, ybgnp, yendp, ybgnr, yendr, ycedgp = 5, ybgn = 1850, yend = 2100, ybgnf = 2021, yendf = 2100, cscl = True, cem = True, ctd = False, tdt = 'linear', clp = False, lpt = 'butter', order=1, coy = 10, ybgnt = 2021, yendt = 2025, mont = 1, fbase0 = '/data38/theme-C/usijimay/TSE-C/CMIP_trend/EMS09/ssp245/varname_tospcsprj_scl_10ycutoff_1st_butter_LP_5edge_Omon_EMS09_ssp245_101EM_1x1_1855-2025_r1961-2020.', clnk = True, crpl = True):
+def main(tgt, models, scenario, varname, ybgnp, yendp, ybgnr, yendr, ycedgp = 5, ybgn = 1850, yend = 2100, ybgnf = 2021, yendf = 2100, cscl = True, cem = True, ctd = False, tdt = 'linear', clp = False, lpt = 'butter', order=1, coy = 10, ybgnt = 2021, yendt = 2025, mont = 1, fbase0 = '/data38/theme-C/usijimay/TSE-C/CMIP_trend/EMS09/ssp245/varname_tospcsprj_scl_10ycutoff_1st_butter_LP_5edge_Omon_EMS09_ssp245_101EM_1x1_1855-2025_r1961-2020.', renew = False, ccp0 = False, clnk = False, user0 = 'usijimay'):
 
+    
     varr = ReadDataClm(fbase0.replace('varname', varname), varname, ybgnr, yendr)
     msk = rm.read_mskB()[:52]
     nms = np.size(models)    
@@ -84,8 +86,8 @@ def main(tgt, models, scenario, varname, ybgnp, yendp, ybgnr, yendr, ycedgp = 5,
         fbasename = outputbase(model, scenario, esms, varname, ybgnp, yendp, ybgnr, yendr, ycedgp = ycedgp, cscl = False, clp = clp, lpt = lpt, order=order, coy = coy) 
         fbasenamescl = outputbase(model, scenario, esms, varname, ybgnp, yendp, ybgnr, yendr, ycedgp = ycedgp, cscl = True, clp = clp, lpt = lpt, order=order, coy = coy)
         outputdir = os.path.dirname(fbasename)
-        if os.path.isdir(fbasename) == False:
-            os.makedirs(fbasename)
+        if os.path.isdir(outputdir) == False:
+            os.makedirs(outputdir)
         fbasenames[model] = fbasename
         fbasenamescls[model] = fbasenamescl
 
@@ -105,128 +107,136 @@ def main(tgt, models, scenario, varname, ybgnp, yendp, ybgnr, yendr, ycedgp = 5,
         if cscl:
             fcts[model] = fct
 
-
-    # for year in range(ybgnf, yendf+1):
     for year in range(ybgnr, yendf+1):
-        print(year)
+        # print(year)
         for nm in range(nms):
             model = models[nm]
-            outputfile = fbasenames[model] + str(year)
 
-            # esms = em.esms_user(scenario, model, ybgn, yend)     
-            # nesmem += np.size(esms)
-            # nes = em.neof_user(tgt, scenario, model)  
-            # print(model, scenario, np.size(esms), nes)      
-            # ifegv0, ifscr0, ifptn0, ifclm0 = vout.outputfiles(model, 'tos', scenario, esms, ybgnp, yendp, ctd = ctd, tdt = tdt, clp = clp, lpt = lpt, order=order, coy = coy, cann = False, ycedg = ycedgp)      
-
-            # outputfile = ifptn0.replace('tos_eofs', varname+'_tospcsprj').replace('_ptn', '').replace('.nc', '_r'+str(ybgnr)+'-'+str(yendr)+'_'+str(ybgnf)+'01-'+str(yendf)+'12.nc')
-            # outputfile = ifptn0.replace('tos_eofs', varname+'_tospcsprj').replace('_ptn', '').replace('.nc', '_r'+str(ybgnr)+'-'+str(yendr)+'.'+str(year))
-            # outputfile = outputbase(model, scenario, esms, varname, ybgnp, yendp, ybgnr, yendr, ycedgp = ycedgp, cscl = False, clp = clp, lpt = lpt, order=order, coy = coy) + str(year)
-            # print(outputfile)
-            # outputdir = os.path.dirname(outputfile)
-            # if os.path.isdir(outputdir) == False:
-            #     os.makedirs(outputdir)
-            # ncw.write_woa1x1_4d(outputfile, np.arange(12*ybgnf,12*(yendf+1))/12, depth, lon, lat, var.reshape(-1,28,180,360), varname)    
-            # ncw.write_woa1x1_4d(outputfile.replace('_tospcsprj', '_tospcsprj_scl'), np.arange(12*ybgnf,12*(yendf+1))/12, depth, lon, lat, varsf.reshape(-1,28,180,360), varname)   
-
-            if os.path.islink(outputfile):
-                os.unlink(outputfile) 
-            if year < ybgnt:
-                if crpl*os.path.isfile(outputfile):                
-                    os.remove(outputfile)
+            renew0 = renew
+            ccp00 = ccp0
+            clnk0 = clnk
+            if cscl:
+                outputfile = fbasenamescls[model] + str(year)
+                inputfile = outputfile.replace(cc.TSECCMIPTrndDir(), cc.TSECCMIPTrndDir(user=user0))
                 if os.path.isfile(outputfile) == False:
+                    renew0 = True
+                if os.path.isfile(inputfile) == False:
+                    ccp00 = False
+                    clnk0 = False                
+                            
+            outputfile = fbasenames[model] + str(year)
+            inputfile = outputfile.replace(cc.TSECCMIPTrndDir(), cc.TSECCMIPTrndDir(user=user0))
+
+            if os.path.isfile(outputfile) == False:
+                renew0 = True
+                
+            if os.path.isfile(inputfile) == False:
+                ccp00 = False
+                clnk0 = False                
+                                    
+            if renew0:
+                if os.path.islink(outputfile):
+                    os.unlink(outputfile)
+                if os.path.isfile(outputfile):                
+                    os.remove(outputfile)                    
+                if year < ybgnt:                    
                     os.symlink(fbase0.replace('varname', varname)+str(year), outputfile)
-                    # subprocess.run('ln -sfn ' + fbase0.replace('varname', varname)+str(year) + ' ' + outputfile, shell=True)            
-                    if cscl:
-                        # outputfile = outputbase(model, scenario, esms, varname, ybgnp, yendp, ybgnr, yendr, ycedgp = ycedgp, cscl = True, clp = clp, lpt = lpt, order=order, coy = coy) + str(year)
+                    if cscl:                            
                         outputfile = fbasenamescls[model] + str(year)
                         if os.path.islink(outputfile):
                             os.unlink(outputfile)
-                        if crpl*os.path.isfile(outputfile):                
-                            os.remove(outputfile)                            
-                        if os.path.isfile(outputfile) == False:
-                            os.symlink(fbase0.replace('varname', varname)+str(year), outputfile)
-                            # subprocess.run('ln -sfn ' + fbase0.replace('varname', varname)+str(year) + ' ' + outputfile, shell=True)            
-            else:
-                # scr = tt.ReadTosTrndExtend(tgt, model, scenario, esms, ybgnp, yendp, ycedgp = ycedgp, ybgn = ybgn, yend = yend, ctd = ctd, tdt = tdt, clp = clp, lpt = lpt, order=order, coy = coy)
-                # if cscl:
-                #     fct = tt.ReadScFct(tgt, model, scenario, esms, ybgnp, yendp, ycedgp = ycedgp, ctd = ctd, tdt = tdt, clp = clp, lpt = lpt, order=order, coy = coy)[0]
-
-                # lon, lat, depth, varcm, trn = tt.Read3dTrnd(tgt, model, scenario, esms, varname, ybgnp, yendp, ycedgp = ycedgp, ybgn = ybgn, yend = yend, ctd = ctd, tdt = tdt, clp = clp, lpt = lpt, order=order, coy = coy)
-
-                # trn = o2m.o2md(trn)            
-                # trn = vf.vfill(trn.reshape(-1,52,180,360), lon, lat, msk).reshape(-1,12,52,180,360)
-                
-                # depth = o2m.depthm()
-                # for ne in range(nes):
-                #     scr0 = scr[ne,ybgnf-ybgn:yendf-ybgn+1] - np.mean(scr[ne,ybgnr-ybgn:yendr-ybgn+1], axis=0)                                
-                #     var0 = scr0[:,:,np.newaxis,np.newaxis,np.newaxis] * trn[ne]                
-                # if ne == 0:
-                #     var = var0.copy()
-                # else:
-                #     var = var + var0
-
-                # if year < ybgnt:
-                #     var = ReadData(fbase0.replace('varname', varname), varname, year)
-                #     if cscl:
-                #         varsf = var.copy()
-                # elif year > yendt:
-                scr = scrs[model]
-                trn = trns[model]
-                if cscl:
-                    fct = fcts[model]
-
-                if year > yendt:
-                    vartrn = np.sum((scr[:nes,year-ybgn]-np.mean(scr[:nes,ybgnr-ybgn:yendr-ybgn+1], axis=1)).T * trn.T, axis=-1).T
-                    var = vartrn + varr                    
-                    if cscl:
-                        varsf =  fct * vartrn + varr                        
+                        if os.path.isfile(outputfile):                
+                            os.remove(outputfile)      
+                        os.symlink(fbase0.replace('varname', varname)+str(year), outputfile)
                 else:
-                    vara = ReadData(fbase0.replace('varname', varname), varname, year)
-                    varb = np.sum((scr[:nes,year-ybgn]-np.mean(scr[:nes,ybgnr-ybgn:yendr-ybgn+1], axis=1)).T * trn.T, axis=-1).T 
-                    # b = (12*(year-ybgnt)+np.arange(12)+1.5-mont)/(12*(yendt-ybgnt+1))
-                    b = (12*(year-ybgnt)+np.arange(12)+1.5-mont)/(12*(yendt-ybgnt))
-                    b = np.minimum(np.maximum(b, 0), 1)
-                    a = 1-b
-                    var = (a * vara.T + b * (varb+varr).T).T
-                    if cscl:
-                        varsf = (a * vara.T + b * (fct*varb+varr).T).T
-
-                ncw.write_woa1x1_4d(outputfile, np.arange(1,13), depth, lon, lat, var.reshape(12,52,180,360), varname)    
-                if cscl:
-                    # outputfile = outputbase(model, scenario, esms, varname, ybgnp, yendp, ybgnr, yendr, ycedgp = ycedgp, cscl = True, clp = clp, lpt = lpt, order=order, coy = coy) + str(year)
-                    outputfile = fbasenamescls[model] + str(year)
-                    if os.path.islink(outputfile):
-                        os.unlink(outputfile)
-                    ncw.write_woa1x1_4d(outputfile, np.arange(1,13), depth, lon, lat, varsf.reshape(12,52,180,360), varname)    
-
-                    if nm == 0:
-                        varM = varsf/nms
+                    if ccp00:                        
+                        subprocess.run('cp '+inputfile+' '+outputfile, shell=True)
+                        if cscl:
+                            outputfile = fbasenamescls[model] + str(year)
+                            inputfile = outputfile.replace(cc.TSECCMIPTrndDir(), cc.TSECCMIPTrndDir(user=user0))
+                            subprocess.run('cp '+inputfile+' '+outputfile, shell=True)                            
                     else:
-                        varM = varM + varsf/nms
-                
+                        if clnk0:
+                            subprocess.run('ln -sfn '+inputfile+' '+outputfile, shell=True)
+                            if cscl:
+                                outputfile = fbasenamescls[model] + str(year)
+                                inputfile = outputfile.replace(cc.TSECCMIPTrndDir(), cc.TSECCMIPTrndDir(user=user0))
+                                subprocess.run('ln -sfn '+inputfile+' '+outputfile, shell=True)
+                            
+                        else:
+                            scr = scrs[model]
+                            trn = trns[model]
+                            if cscl:
+                                fct = fcts[model]
+
+                            if year > yendt:
+                                vartrn = np.sum((scr[:nes,year-ybgn]-np.mean(scr[:nes,ybgnr-ybgn:yendr-ybgn+1], axis=1)).T * trn.T, axis=-1).T
+                                var = vartrn + varr                    
+                                if cscl:
+                                    varsf =  fct * vartrn + varr                        
+                            else:
+                                vara = ReadData(fbase0.replace('varname', varname), varname, year)
+                                varb = np.sum((scr[:nes,year-ybgn]-np.mean(scr[:nes,ybgnr-ybgn:yendr-ybgn+1], axis=1)).T * trn.T, axis=-1).T 
+                                # b = (12*(year-ybgnt)+np.arange(12)+1.5-mont)/(12*(yendt-ybgnt+1))
+                                b = (12*(year-ybgnt)+np.arange(12)+1.5-mont)/(12*(yendt-ybgnt))
+                                b = np.minimum(np.maximum(b, 0), 1)
+                                a = 1-b
+                                var = (a * vara.T + b * (varb+varr).T).T
+                                if cscl:
+                                    varsf = (a * vara.T + b * (fct*varb+varr).T).T
+
+                            ncw.write_woa1x1_4d(outputfile, np.arange(1,13), depth, lon, lat, var.reshape(12,52,180,360), varname)    
+                        if cscl:
+                            outputfile = fbasenamescls[model] + str(year)
+                            if os.path.islink(outputfile):
+                                os.unlink(outputfile)
+                            ncw.write_woa1x1_4d(outputfile, np.arange(1,13), depth, lon, lat, varsf.reshape(12,52,180,360), varname)    
+
+                            if nm == 0:
+                                varM = varsf/nms
+                            else:
+                                varM = varM + varsf/nms
+
+                            
         if cscl:
-            # outputfile = ifptn0.replace(model, 'EMS'+str(nms).zfill(2)).replace('tos_eofs', varname+'_tospcsprj').replace('_ptn', '').replace('.nc', '_r'+str(ybgnr)+'-'+str(yendr)+'_'+str(ybgns[n])+'01-'+str(yends[n])+'12.nc').replace(cd.EsmEMout(esms)+'_'+str(np.size(esms)).zfill(3), str(int(nesmem)))
-            # ncw.write_woa1x1_4d(outputfile, np.arange(12*ybgnf,12*(yendf+1))/12, depth, lon, lat, varM.reshape(-1,28,180,360), varname)    
-            # outputfile = ifptn0.replace(model, 'EMS'+str(nms).zfill(2)).replace('tos_eofs', varname+'_tospcsprj').replace('_ptn', '').replace('.nc', '_r'+str(ybgnr)+'-'+str(yendr)+'.'+str(year)).replace(cd.EsmEMout(esms)+'_'+str(np.size(esms)).zfill(3), str(int(nesmem)))
             outputfile = outputbaseEM(models, scenario, nesmem, varname, ybgnp, yendp, ybgnr, yendr, ycedgp = ycedgp, cscl = True, clp = clp, lpt = lpt, order=order, coy = coy) + str(year)
-            if os.path.islink(outputfile):
-                os.unlink(outputfile)
-            outputdir = os.path.dirname(outputfile)
-            if os.path.isdir(outputdir) == False:
-                os.makedirs(outputdir)
-            if year < ybgnt:
-                # if (os.path.islink(outputfile) or (os.path.isfile(outputfile) == False)):
-                    # subprocess.run('ln -sfn ' + fbase0.replace('varname', varname)+str(year) + ' ' + outputfile, shell=True)            
-                if os.path.isfile(outputfile) == False:
-                    os.symlink(fbase0.replace('varname', varname)+str(year), outputfile)
-            else:
-                ncw.write_woa1x1_4d(outputfile, np.arange(1,13), depth, lon, lat, varM.reshape(12,52,180,360), varname)    
+
+            inputfile = outputfile.replace(cc.TSECCMIPTrndDir(), cc.TSECCMIPTrndDir(user=user0))
+
+            renew0 = renew
+            ccp00 = ccp0
+            clnk0 = clnk            
+            if os.path.isfile(outputfile) == False:
+                renew0 = True
+            if os.path.isfile(inputfile) == False:
+                ccp00 = False
+                clnk0 = False                
+            
+            if renew0:            
+                if os.path.islink(outputfile):
+                    os.unlink(outputfile)
+                if os.path.isfile(outputfile):                
+                    os.remove(outputfile)                    
+                outputdir = os.path.dirname(outputfile)
+                if os.path.isdir(outputdir) == False:
+                    os.makedirs(outputdir)
+                    
+                if year < ybgnt:
+                    if os.path.isfile(outputfile) == False:
+                        os.symlink(fbase0.replace('varname', varname)+str(year), outputfile)
+                else:
+                    if ccp00:                        
+                        subprocess.run('cp '+inputfile+' '+outputfile, shell=True)
+                    else:
+                        if clnk0:
+                            subprocess.run('ln -sfn '+inputfile+' '+outputfile, shell=True)
+                        else:
+                            ncw.write_woa1x1_4d(outputfile, np.arange(1,13), depth, lon, lat, varM.reshape(12,52,180,360), varname)
+                            
 
 
 def outputbase(model, scenario, esms, varname, ybgnp, yendp, ybgnr, yendr, ycedgp = 0, cscl = False, ctd = False, tdt = 'linear', clp = False, lpt = 'butter', order=1, coy = 10, cann = False):
 
-    import cmip.configulations as cc
 
     yearcp = str(ybgnp) +'-'+ str(yendp)
     yearcr = str(ybgnr) +'-'+ str(yendr)

@@ -10,8 +10,8 @@ def DirbaseDefault():
 
     return dirbase
 
-def DirbaseDefaultDev():
+def DirbaseDefaultDev(user = varsrv.datausername0()):
 
-    dirbase = varsrv.datadirname(user = 'usijimay') + '/obs'
+    dirbase = varsrv.datadirname(user = user) + '/obs'
 
     return dirbase

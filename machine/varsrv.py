@@ -5,14 +5,27 @@ def datausername():
 
     # uname = ''   # describe your user name for data output
     # uname = 'usijimay'
-    uname = 'd0112'
+    # uname = 'd0112'
+    # uname = 'usijimay_ln'
+    # uname = 'usijimay_cp'
+    uname = ''            
     if uname == '':
         sys.exit('set the user name of data directory')
     
     return uname
 
+def datausername0():
+
+    uname = 'usijimay'
+    
+    return uname
+
 # def datadirname(private = True):
 def datadirname(private = True, user = datausername()):
+
+    if user == '':
+        user = datausername()
+    
     if private:
         if ('asteroid' in socket.gethostname()) or ('artemis' in socket.gethostname()):
             datadir='/data16/theme-C/'+user

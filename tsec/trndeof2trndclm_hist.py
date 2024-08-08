@@ -12,6 +12,7 @@ import tsec.obsd2mrid as o2m
 import tsec.read_msks as rm
 sys.path.append(tsdir+"../cmip")
 import cmip.cmip_data as cd
+import cmip.configulations as cc
 import var2d_eof_em_em_out as vout
 import tostrnd2thetaosotrnd as tt
 import esms_user as em
@@ -45,79 +46,122 @@ cout = False
 cscl = True
 
 @profile()
-def main(models, scenario, varname, ybgnp, yendp, ybgnr, yendr, ycedgp = ycedgp, ybgn = 1850, yend = 2100, ybgnf = 1850, yendf = 2030, ybgnt = 1961, yendt = 2020, cscl = True, cem = True, ctd = False, tdt = 'linear', clp = False, lpt = 'butter', order=1, coy = 10):
+def main(models, scenario, varname, ybgnp, yendp, ybgnr, yendr, ycedgp = ycedgp, ybgn = 1850, yend = 2100, ybgnf = 1850, yendf = 2025, ybgnt = 1961, yendt = 2020, cscl = True, cem = True, ctd = False, tdt = 'linear', clp = False, lpt = 'butter', order=1, coy = 10, renew = False, ccp0 = False, clnk = False, user0 = 'usijimay'):
 
     tgt = 'hist'
-    print(ybgnr, yendr)
-    msk = rm.read_mskB()[:52]
-    # lono, lato, deptho, varco = rts.ReadProjClim(ybgnr, yendr, varname = varname, version=73, cptn = True, cout = True)
-    # varco = o2m.o2md(varco)
-    
-    # # lono, lato, deptho, varco = rts.ReadProjClim(ybgnr, yendr, varname = varname, version=75, cptn = True)
-    # if varname == 'thetao':
-    #     lono, lato, sstco = rt.read_COBESST2_clim(ybgnr, yendr)
-    #     varco[:,0] = sstco
+    # print(ybgnr, yendr)
 
-    # msk = rm.read_mskB()[:52]
-    # varco = vf.vfill4(varco, lono, lato, msk)
-
-    lono, lato, deptho, varco = rts.ReadProjClim(ybgnr, yendr, varname = varname, version=73, cptn = True, cmg = True, cout = True)
-
-    nms = np.size(models)    
+    nms = np.size(models)        
     nesmem = 0
     for nm in range(nms):
         model = models[nm]
         esms = em.esms_user(scenario, model, ybgn, yend)     
         nesmem += np.size(esms)
-        nes = em.neof_user(tgt, scenario, model)  
-        print(model, scenario, nes)
-
-        ifegv0, ifscr0, ifptn0, ifclm0 = vout.outputfiles(model, 'tos', scenario, esms, ybgnp, yendp, ctd = ctd, tdt = tdt, clp = clp, lpt = lpt, order=order, coy = coy, cann = False, ycedg = ycedgp)      
-
-        scr = tt.ReadTosTrndExtend(tgt, model, scenario, esms, ybgnp, yendp, ycedgp = ycedgp, ybgn = ybgn, yend = yend, ctd = ctd, tdt = tdt, clp = clp, lpt = lpt, order=order, coy = coy)
-        
-        if cscl:
-            fct = tt.ReadScFct(tgt, model, scenario, esms, ybgnp, yendp, ycedgp = ycedgp, ybgnt = ybgnt, yendt = yendt, ctd = ctd, tdt = tdt, clp = clp, lpt = lpt, order=order, coy = coy)[0]
-            scr = fct * scr
-
-        lon, lat, depth, varcm, trn = tt.Read3dTrnd(tgt, model, scenario, esms, varname, ybgnp, yendp, ycedgp = ycedgp, ybgn = ybgn, yend = yend, ctd = ctd, tdt = tdt, clp = clp, lpt = lpt, order=order, coy = coy)        
-
-        trn = o2m.o2md(trn)            
-        # trn = vf.vfill4(trn.reshape(-1,52,180,360), lon, lat, msk).reshape(-1,12,52,180,360)
-        trn = vf.vfill(trn.reshape(-1,52,180,360), lon, lat, msk).reshape(-1,12,52,180,360)
-        # trn = vf.vfill(trn, lon, lat, msk)
-        
-        if nm == 0:
-            trnem = [trn]
-            screm = [scr]
-            nesem = np.array([nes])
-        else:
-            trnem.append(trn)
-            screm.append(scr)
-            nesem = np.r_[nesem, nes]
-
+    
+    renew0 = renew
+    ccp00 = ccp0
+    clnk0 = clnk
     for year in range(ybgnf, yendf+1):
-        print(year)
-        for nm in range(nms):
-            var = np.sum((screm[nm][:nesem[nm],year-ybgn]-np.mean(screm[nm][:nesem[nm],ybgnr-ybgn:yendr-ybgn+1], axis=1)).T * trnem[nm].T, axis=-1).T        
-
-            if nm == 0:
-                varM = var/nms
-            else:
-                varM = varM + var/nms
-
-        varM = varM + varco
-        depth = o2m.depthm()
-        # outputfile = ifptn0.replace(model, 'EMS'+str(nms).zfill(2)).replace('tos_eofs', varname+'_tospcsprj').replace('_ptn', '').replace('.nc', '_r'+str(ybgnr)+'-'+str(yendr)+'_'+str(ybgns[n])+'01-'+str(yends[n])+'12.nc').replace(cd.EsmEMout(esms)+'_'+str(np.size(esms)).zfill(3), str(int(nesmem)).zfill(3))
-        # outputfile = ifptn0.replace(model, 'EMS'+str(nms).zfill(2)).replace('tos_eofs', varname+'_tospcsprj').replace('_ptn', '').replace('.nc', '_r'+str(ybgnr)+'-'+str(yendr)+'.'+str(year)).replace(cd.EsmEMout(esms)+'_'+str(np.size(esms)).zfill(3), str(int(nesmem)).zfill(3))
         outputfile = outputbaseEM(models, scenario, nesmem, varname, ybgnp, yendp, ybgnr, yendr, ycedgp = ycedgp, cscl = True, clp = clp, lpt = lpt, order=order, coy = coy) + str(year)
-        outputdir = os.path.dirname(outputfile)
-        if os.path.isdir(outputdir) == False:
-            os.makedirs(outputdir)
-        # ncw.write_woa1x1_4d(outputfile, np.arange(12*ybgns[n],12*(yends[n]+1))/12, depth, lon, lat, varM.reshape(-1,28,180,360), varname)    
-        # ncw.write_woa1x1_4d(outputfile, np.arange(1,13), depth, lon, lat, varM.reshape(12,28,180,360), varname)    
-        ncw.write_woa1x1_4d(outputfile, np.arange(1,13), depth, lon, lat, varM.reshape(12,52,180,360), varname)    
+        if os.path.isfile(outputfile) == False:
+            renew0 = True
+        inputfile = outputfile.replace(cc.TSECCMIPTrndDir(), cc.TSECCMIPTrndDir(user=user0))
+        if os.path.isfile(inputfile) == False:
+            ccp00 = False
+            clnk0 = False            
 
+    outputdir = os.path.dirname(outputfile)
+    if os.path.isdir(outputdir) == False:
+        os.makedirs(outputdir)            
+
+    if renew0:
+        if ccp00 or clnk0:
+            for year in range(ybgnf, yendf+1):
+                outputfile = outputbaseEM(models, scenario, nesmem, varname, ybgnp, yendp, ybgnr, yendr, ycedgp = ycedgp, cscl = True, clp = clp, lpt = lpt, order=order, coy = coy) + str(year)
+                inputfile = outputfile.replace(cc.TSECCMIPTrndDir(), cc.TSECCMIPTrndDir(user=user0))
+                if os.path.isfile(outputfile):
+                    subprocess.run('rm '+outputfile, shell=True)                    
+                if ccp00:
+                    subprocess.run('cp '+inputfile+' '+outputfile, shell=True)
+                else:
+                    subprocess.run('ln -sfn '+inputfile+' '+outputfile, shell=True)
+        else:            
+            msk = rm.read_mskB()[:52]
+            # lono, lato, deptho, varco = rts.ReadProjClim(ybgnr, yendr, varname = varname, version=73, cptn = True, cout = True)
+            # varco = o2m.o2md(varco)
+        
+            # # lono, lato, deptho, varco = rts.ReadProjClim(ybgnr, yendr, varname = varname, version=75, cptn = True)
+            # if varname == 'thetao':
+            #     lono, lato, sstco = rt.read_COBESST2_clim(ybgnr, yendr)
+            #     varco[:,0] = sstco
+        
+            # msk = rm.read_mskB()[:52]
+            # varco = vf.vfill4(varco, lono, lato, msk)
+    
+    
+            lono, lato, deptho, varco = rts.ReadProjClim(ybgnr, yendr, varname = varname, version=73, cptn = True, cmg = True, cout = True)
+            # nms = np.size(models)    
+            # nesmem = 0
+            for nm in range(nms):
+                model = models[nm]
+                esms = em.esms_user(scenario, model, ybgn, yend)     
+                # nesmem += np.size(esms)
+                nes = em.neof_user(tgt, scenario, model)  
+                print(model, scenario, nes)
+
+                ifegv0, ifscr0, ifptn0, ifclm0 = vout.outputfiles(model, 'tos', scenario, esms, ybgnp, yendp, ctd = ctd, tdt = tdt, clp = clp, lpt = lpt, order=order, coy = coy, cann = False, ycedg = ycedgp)      
+
+                scr = tt.ReadTosTrndExtend(tgt, model, scenario, esms, ybgnp, yendp, ycedgp = ycedgp, ybgn = ybgn, yend = yend, ctd = ctd, tdt = tdt, clp = clp, lpt = lpt, order=order, coy = coy)
+        
+                if cscl:
+                    fct = tt.ReadScFct(tgt, model, scenario, esms, ybgnp, yendp, ycedgp = ycedgp, ybgnt = ybgnt, yendt = yendt, ctd = ctd, tdt = tdt, clp = clp, lpt = lpt, order=order, coy = coy)[0]
+                    scr = fct * scr
+
+                lon, lat, depth, varcm, trn = tt.Read3dTrnd(tgt, model, scenario, esms, varname, ybgnp, yendp, ycedgp = ycedgp, ybgn = ybgn, yend = yend, ctd = ctd, tdt = tdt, clp = clp, lpt = lpt, order=order, coy = coy)        
+
+                trn = o2m.o2md(trn)            
+                # trn = vf.vfill4(trn.reshape(-1,52,180,360), lon, lat, msk).reshape(-1,12,52,180,360)
+                trn = vf.vfill(trn.reshape(-1,52,180,360), lon, lat, msk).reshape(-1,12,52,180,360)
+                # trn = vf.vfill(trn, lon, lat, msk)
+        
+                if nm == 0:
+                    trnem = [trn]
+                    screm = [scr]
+                    nesem = np.array([nes])
+                else:
+                    trnem.append(trn)
+                    screm.append(scr)
+                    nesem = np.r_[nesem, nes]
+
+            for year in range(ybgnf, yendf+1):
+                print(year)
+                outputfile = outputbaseEM(models, scenario, nesmem, varname, ybgnp, yendp, ybgnr, yendr, ycedgp = ycedgp, cscl = True, clp = clp, lpt = lpt, order=order, coy = coy) + str(year)
+                inputfile = outputfile.replace(cc.TSECCMIPTrndDir(), cc.TSECCMIPTrndDir(user=user0))
+                
+                if renew or (os.path.isfile(outputfile) == False):
+                    if os.path.isfile(outputfile):
+                        subprocess.run('rm '+outputfile, shell=True)
+                        
+                    if os.path.isfile(inputfile) * ccp0:
+                        subprocess.run('cp '+inputfile+' '+outputfile, shell=True)
+                    else:
+                        if os.path.isfile(inputfile) * clnk:                            
+                            subprocess.run('ln -sfn '+inputfile+' '+outputfile, shell=True)                                
+                        else:                    
+                            for nm in range(nms):
+                                var = np.sum((screm[nm][:nesem[nm],year-ybgn]-np.mean(screm[nm][:nesem[nm],ybgnr-ybgn:yendr-ybgn+1], axis=1)).T * trnem[nm].T, axis=-1).T 
+                                if nm == 0:
+                                    varM = var/nms
+                                else:
+                                    varM = varM + var/nms
+
+                            varM = varM + varco
+                            depth = o2m.depthm()
+                            # ncw.write_woa1x1_4d(outputfile, np.arange(12*ybgns[n],12*(yends[n]+1))/12, depth, lon, lat, varM.reshape(-1,28,180,360), varname)    
+                            # ncw.write_woa1x1_4d(outputfile, np.arange(1,13), depth, lon, lat, varM.reshape(12,28,180,360), varname)    
+                            ncw.write_woa1x1_4d(outputfile, np.arange(1,13), depth, lon, lat, varM.reshape(12,52,180,360), varname)    
+
+                            
 def ReadData(fbase0, varname, year, cann = False):
 
     nc = netCDF4.Dataset(fbase0+str(year), 'r')
@@ -161,7 +205,6 @@ def ReadDataHav(fbase0, varname, year, cann = False):
 
 def outputbaseEM(models, scenario, nesmem, varname, ybgnp, yendp, ybgnr, yendr, ycedgp = 0, cscl = True, ctd = False, tdt = 'linear', clp = False, lpt = 'butter', order=1, coy = 10, cann = False):
 
-    import cmip.configulations as cc
 
     model = 'EMS' + str(np.size(models)).zfill(2)
     yearcp = str(ybgnp) +'-'+ str(yendp)

@@ -2,11 +2,11 @@ import os
 import sys
 sys.path.append(os.path.dirname(os.path.abspath(__file__))+"/.")
 
-def TSECCMIPTrndDir():
+def TSECCMIPTrndDir(user = ''):
     sys.path.append(os.path.dirname(os.path.abspath(__file__))+"/../../machine")
     import varsrv
 
-    dirname = varsrv.datadirname()+'/TSE-C/CMIP_trend'
+    dirname = varsrv.datadirname(user = user)+'/TSE-C/CMIP_trend'
 
     return dirname
 

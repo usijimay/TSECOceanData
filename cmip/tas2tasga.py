@@ -1,5 +1,6 @@
 import os
 import sys
+import subprocess
 import numpy as np
 import netCDF4 
 cmdir = os.path.dirname(os.path.abspath(__file__)) + '/'
@@ -25,7 +26,7 @@ varnames = ['tas']
 ybgn0 = 1; yend0 = 9999
 
 
-def main(model, scenario, varname, esms = [], ifdir = ''):
+def main(model, scenario, varname, esms = [], ifdir = '', renew = False, ccp0 = False, clnk = False, user0 = 'usijimay'):
 
     if scenario == 'historical':
         ybgn0 = 1850; yend0 = 2014
@@ -47,43 +48,87 @@ def main(model, scenario, varname, esms = [], ifdir = ''):
     nc = netCDF4.Dataset(fnamearea, 'r')
     area = nc.variables['areacella'][:]
     nesm = np.size(esms)
+    
     for n in range(nesm):
         esm = esms[n]
         fnameins = cd.datafile(varname, model, scenario, ybgn = ybgn0, yend = yend0, pforcingdir = esm, spf = True, showcomment=False)
         ybgn = int(fnameins[0][-16:-12])
         yend = int(fnameins[-1][-9:-5])
-        
-        lon, lat, time, tas = cd.ReadData2d(fnameins, varname, ybgn, yend)
-        if int(fnameins[0][-12:-10]) != 1:
-            tas = tas[13-int(fnameins[0][-12:-10]):]
-            ybgn = ybgn + 1
-
-        tasga = np.sum((tas * area), axis=(-2,-1))/np.sum(area)
-
         outputfile = fnameins[-1][:-16].replace('/Public/CMIPs/CMIP6/', varsrv.datadirname()+'/CMIP/regrid/woa1x1/CMIP6/').replace('tas', 'tasga')+ str(ybgn)+'01-'+str(yend)+'12.dat'
-        outputdir = os.path.dirname(outputfile)
-        if os.path.isdir(outputdir) == False:
-            os.makedirs(outputdir)
-        tasga.data.astype('<f').tofile(outputfile)
 
-        print(n, esm, np.mean(tasga[:20*12]), np.mean(tasga[-20*12:]), np.mean(tasga[-20*12:])-np.mean(tasga[:20*12]))
-        if n == 0:
-            tasgaM = tasga/nesm
-        else:
-            tasgaM = tasgaM + tasga/nesm
+        if os.path.isfile(outputfile) == False:
+            renew = True
 
-    outputfile = outputfile.replace(esm, '001-'+str(nesm).zfill(3)+'EM')
-    outputdir = os.path.dirname(outputfile)
-    if os.path.isdir(outputdir) == False:
-        os.makedirs(outputdir)
-    tasga.data.astype('<f').tofile(outputfile)
+        inputfile = outputfile.replace(cd.datadirbase(regrid = True), cd.datadirbase(regrid = True, user = user0))
+        if os.path.isfile(inputfile) == False:
+            ccp0 = False
+            clnk = False
+        
+    # outputfile = outputfile.replace(esm, '001-'+str(nesm).zfill(3)+'EM')
+    # if os.path.isfile(outputfile) == False:    
+    #     renew = True
 
-def MultiModel(models, scenarios, varnames, esmsem):
+    # inputfile = inputfile.replace(esm, '001-'+str(nesm).zfill(3)+'EM')        
+    # if os.path.isfile(inputfile) == False:        
+    #     ccp0 = False
+    #     clnk = False
+            
+    if renew:
+        for n in range(nesm):
+            esm = esms[n]
+            fnameins = cd.datafile(varname, model, scenario, ybgn = ybgn0, yend = yend0, pforcingdir = esm, spf = True, showcomment=False)
+            ybgn = int(fnameins[0][-16:-12])
+            yend = int(fnameins[-1][-9:-5])
+            outputfile = fnameins[-1][:-16].replace('/Public/CMIPs/CMIP6/', varsrv.datadirname()+'/CMIP/regrid/woa1x1/CMIP6/').replace('tas', 'tasga')+ str(ybgn)+'01-'+str(yend)+'12.dat'
+            outputdir = os.path.dirname(outputfile)
+            if os.path.isdir(outputdir) == False:
+                os.makedirs(outputdir)
+            print(outputfile)            
+            inputfile = outputfile.replace(cd.datadirbase(regrid = True), cd.datadirbase(regrid = True, user = user0))
+            
+            if os.path.isfile(outputfile):
+                subprocess.run('rm '+outputfile, shell=True)         
+            if ccp0:
+                subprocess.run('cp '+inputfile+' '+outputfile, shell=True)
+            else:
+                if clnk:
+                    subprocess.run('ln -sfn '+inputfile+' '+outputfile, shell=True)
+                else:                                                              
+                    lon, lat, time, tas = cd.ReadData2d(fnameins, varname, ybgn, yend)
+                    if int(fnameins[0][-12:-10]) != 1:
+                        tas = tas[13-int(fnameins[0][-12:-10]):]
+                        ybgn = ybgn + 1
+
+                    tasga = np.sum((tas * area), axis=(-2,-1))/np.sum(area)
+                    tasga.data.astype('<f').tofile(outputfile)
+
+                    # if n == 0:
+                    #     tasgaM = tasga/nesm
+                    # else:
+                    #     tasgaM = tasgaM + tasga/nesm
+
+        # outputfile = outputfile.replace(esm, '001-'+str(nesm).zfill(3)+'EM')
+        # outputdir = os.path.dirname(outputfile)
+        # if os.path.isdir(outputdir) == False:
+        #     os.makedirs(outputdir)
+        # inputfile = outputfile.replace(cd.datadirbase(regrid = True), cd.datadirbase(regrid = True, user = user0))
+        # if os.path.isfile(outputfile):
+        #     subprocess.run('rm '+outputfile, shell=True)         
+        # if ccp0:
+        #     subprocess.run('cp '+inputfile+' '+outputfile, shell=True)
+        # else:
+        #     if clnk:
+        #         subprocess.run('ln -sfn '+inputfile+' '+outputfile, shell=True)
+        #     else:                                                                  
+        #         tasgaM.data.astype('<f').tofile(outputfile)
+                
+
+def MultiModel(models, scenarios, varnames, esmsem, ifdir = '', renew = False, ccp0 = False, clnk = False, user0 = 'usijimay'):
     for model in models:
         esms = esmsem[model]
         for scenario in scenarios:
             for varname in varnames:
-                main(model, scenario, varname, esms = esms)
+                main(model, scenario, varname, esms = esms, ifdir = ifdir, renew = renew, ccp0 = ccp0, clnk = clnk, user0 = user0)
 
 if __name__ == '__main__':
     # main()

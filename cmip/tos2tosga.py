@@ -1,41 +1,22 @@
 import os
 import sys
+import subprocess
 import numpy as np
 import netCDF4 
-import subprocess
-import calendar
-import matplotlib.pyplot as plt
-import matplotlib.cm as cm
-sys.path.append("../tsec")
-import tsec.input_file_cmip as ifc
-import tsec.vertical_interpolate as vi
+cmdir = os.path.dirname(os.path.abspath(__file__)) + '/'
+sys.path.append(cmdir+".")
+import cmip.cmip_data as cd
+import esms_user as em
+sys.path.append(cmdir+"../machine")
 import varsrv
-sys.path.append("../io_interface")
-import io_interface.nc_write as ncw
-from eofs.standard import Eof
 
-# model_names = ['MIROC6']
-# model_names = ['ACCESS-CM2', 'CanESM5', 'CNRM-CM6-1', 
-#                'EC-Earth3', 'IPSL-CM6A-LR', 'MIROC6', 
-#                'MPI-ESM1-2-LR', 'MRI-ESM2-0', 'UKESM1-0-LL']
-model_names = ['UKESM1-0-LL']
-model_names = ['CESM2']
-# scenarios = ['historical']
-# scenarios = ['ssp585', 'ssp126', 'ssp245', 'ssp370']
-# scenarios = ['piControl']
-# scenarios = ['historical', 'ssp126', 'ssp245', 'ssp585']
-scenarios = ['ssp126', 'ssp245', 'ssp585']
-# scenarios = ['ssp126']
+models = ['ACCESS-CM2', 'CanESM5', 'CNRM-CM6-1', 
+          'EC-Earth3', 'IPSL-CM6A-LR', 'MIROC6', 
+          'MPI-ESM1-2-LR', 'MRI-ESM2-0', 'UKESM1-0-LL']
+scenarios = ['historical', 'ssp126', 'ssp245', 'ssp585']
 varnames = ['tos']
 
-#ybgn0 = 1; yend0 = 9999
-
-# def main(model_name, scenario, varname, ybgn0 = 1, yend0 = 9999):
-def main(model_name, scenario, varname):
-    global ybgn0, yend0
-    global lon, lat, depth
-    global tos, tosga
-    # global scenario
+def main(model, scenario, varname, esms = [], ifdir = '', renew = False, ccp0 = False, clnk = False, user0 = 'usijimay'):
     
     if scenario == 'historical':
         ybgn0 = 1850; yend0 = 2014
@@ -46,102 +27,150 @@ def main(model_name, scenario, varname):
 
     ERR = -9.99e33
     m = 0
-    print(model_name, scenario, varname)
-    configulation()
-    
-    fnamearea = ifc.input_file_cmip_fx('areacello', model_name, 'piControl')[0]
+    print(model, scenario, varname)
+    if np.size(esms) == 0:
+        esms = em.esms_user(scenario, model, ybgn0, yend0)
+
+    # configulation()            
+    fnamearea = cd.datafile_fx('areacello', model, 'piControl')[0]        
     nc = netCDF4.Dataset(fnamearea, 'r')
     area = nc.variables['areacello'][:]
     area0 = area.copy()
     nesm = np.size(esms)
+    
     for n in range(nesm):
         esm = esms[n]
-        fnameins = ifc.input_file_cmip(varname, model_name, scenario, ybgn = ybgn0, yend = yend0, dirbase = ifdir, pforcingdir = esm, spf = True, showcomment=False)
-    
+        fnameins = cd.datafile(varname, model, scenario, ybgn = ybgn0, yend = yend0, regrid = False, pforcingdir = esm, spf = True, dirbase = ifdir)        
         ybgn = int(fnameins[0][-16:-12])
         yend = int(fnameins[-1][-9:-5])
 
-        # lon, lat, depth, time, var = ifc.var_func(fnameins, varname, ybgn, yend, levname = 'depth')    
-        lon, lat, time, tos = ifc.var_func_2D(fnameins, varname, ybgn, yend)
-
-        if 'UKESM1' in model_name:
-            if np.shape(tos)[1:] == (332, 362):
-                tos = tos[:,1:-1,1:-1]
-        if 'CESM2' in model_name:
-            area = area0.copy()
-            area[tos[0].mask] = 0.            
-
-        tosga = np.sum((tos * area), axis=(-2,-1))/np.sum(area)
-
         outputfile = fnameins[-1][:-16].replace('/Public/CMIPs/CMIP6/', varsrv.datadirname()+'/CMIP/regrid/woa1x1/CMIP6/').replace('tos', 'tosga')+ str(ybgn)+'01-'+str(yend)+'12.dat'
-        outputdir = os.path.dirname(outputfile)
-        if os.path.isdir(outputdir) == False:
-            os.makedirs(outputdir)
-        tosga.data.astype('<f').tofile(outputfile)
+        if os.path.isfile(outputfile) == False:
+            renew = True
 
-        print(n, esm, np.mean(tosga[:20*12]), np.mean(tosga[-20*12:]), np.mean(tosga[-20*12:])-np.mean(tosga[:20*12]))
+        inputfile = outputfile.replace(cd.datadirbase(regrid = True), cd.datadirbase(regrid = True, user = user0))
+        if os.path.isfile(inputfile) == False:
+            ccp0 = False
+            clnk = False
 
-        if n == 0:
-            tosgaM = tosga/nesm
-        else:
-            tosgaM = tosgaM + tosga/nesm
+    # outputfile = outputfile.replace(esm, '001-'+str(nesm).zfill(3)+'EM')
+    # if os.path.isfile(outputfile) == False:    
+    #     renew = True
 
-    print(np.mean(tosgaM[20*12:]), np.mean(tosgaM[-20*12:]), np.mean(tosgaM[-20*12:])-np.mean(tosgaM[:20*12]))
-    outputfile = outputfile.replace(esm, '001-'+str(nesm).zfill(3)+'EM')
-    outputdir = os.path.dirname(outputfile)
-    if os.path.isdir(outputdir) == False:
-        os.makedirs(outputdir)
-    tosga.data.astype('<f').tofile(outputfile)
+    # inputfile = inputfile.replace(esm, '001-'+str(nesm).zfill(3)+'EM')        
+    # if os.path.isfile(inputfile) == False:        
+    #     ccp0 = False
+    #     clnk = False
+        
 
+    if renew:
+        for n in range(nesm):
+            esm = esms[n]
+            fnameins = cd.datafile(varname, model, scenario, ybgn = ybgn0, yend = yend0, regrid = False, pforcingdir = esm, spf = True, dirbase = ifdir)        
+            ybgn = int(fnameins[0][-16:-12])
+            yend = int(fnameins[-1][-9:-5])
+            
+            outputfile = fnameins[-1][:-16].replace('/Public/CMIPs/CMIP6/', varsrv.datadirname()+'/CMIP/regrid/woa1x1/CMIP6/').replace('tos', 'tosga')+ str(ybgn)+'01-'+str(yend)+'12.dat'
+            outputdir = os.path.dirname(outputfile)
+            if os.path.isdir(outputdir) == False:
+                os.makedirs(outputdir)
+            print(outputfile)
+            
+            inputfile = outputfile.replace(cd.datadirbase(regrid = True), cd.datadirbase(regrid = True, user = user0))                
+                
+            if os.path.isfile(outputfile):
+                subprocess.run('rm '+outputfile, shell=True)         
+            if ccp0:
+                subprocess.run('cp '+inputfile+' '+outputfile, shell=True)
+            else:
+                if clnk:
+                    subprocess.run('ln -sfn '+inputfile+' '+outputfile, shell=True)
+                else:                                              
+                    lon, lat, time, tos = cd.ReadData2d(fnameins, varname, ybgn, yend)
+        
+                    if 'UKESM1' in model:
+                        if np.shape(tos)[1:] == (332, 362):
+                            tos = tos[:,1:-1,1:-1]
+                    if 'CESM2' in model:
+                        area = area0.copy()
+                        area[tos[0].mask] = 0.            
 
-        # outputfile = fnameins[-1][:-16].replace('/Public/CMIPs/CMIP6/', varsrv.datadirname()+'/CMIP/regrid/woa1x1/CMIP6/').replace('tos', 'tosga')+ str(ybgn)+'01-'+str(yend)+'12.nc'
+                    tosga = np.sum((tos * area), axis=(-2,-1))/np.sum(area)
+                    tosga.data.astype('<f').tofile(outputfile)
+
+                    # if n == 0:
+                    #     tosgaM = tosga/nesm
+                    # else:
+                    #     tosgaM = tosgaM + tosga/nesm
+
+        # outputfile = outputfile.replace(esm, '001-'+str(nesm).zfill(3)+'EM')
         # outputdir = os.path.dirname(outputfile)
         # if os.path.isdir(outputdir) == False:
         #     os.makedirs(outputdir)
-        # ncw.write_1d(outputfile, time, tosga, 'tosga')        
-    
-def configulation():
-    global ifdir, esms, ofbase, ofbasew
 
-    # ifdir = varsrv.datadirname()+'/CMIP/regrid/woa1x1/CMIP6/'
-    ifdir = '/Public/CMIPs/CMIP6/'
-    scdir = ifc.scnr2scnrdir(scenario)
-    TID = ifc.TableID(varname)
-    esms = np.sort(os.listdir(ifdir+scdir+scenario+'/'+TID+'/'+varname+'/'+model_name)).astype(object)
-    mdir = ifdir+scdir+scenario+'/'+TID+'/'+varname+'/'+model_name
-    if os.path.isdir(mdir):
-        esms = np.sort(os.listdir(mdir)).astype(object)
-        esma = np.array([], 'object')
-        esmb = np.array([], 'object')
-        esmc = np.array([], 'object')
-        for esm in esms:
-            fnameins = ifc.input_file_cmip(varname, model_name, scenario, ybgn = ybgn0, yend = yend0, regrid = True, dirbase = ifdir, pforcingdir = esm, spf = True, showcomment=False)
-            if int(np.sort(fnameins)[-1][-9:-5]) < yend0:
-                continue
-            if int(np.sort(fnameins)[0][-16:-12]) > ybgn0:
-                continue
-            if ('CanESM5' in model_name)*('p1f' in esm):
-                continue
-            if ('CNRM-ESM2-1' in model_name)*('126' in scenario)*('r4' in esm):
-                continue
-            if esm[2] == 'i':
-                if (esm[3:5] == '1p'):
-                    esma = np.append(esma, esm)        
-                # esma = np.append(esma, esm)        
-            if esm[3] == 'i':
-                esmb = np.append(esmb, esm)
-            if esm[4] == 'i':
-                esmc = np.append(esmc, esm)
+        # inputfile = outputfile.replace(cd.datadirbase(regrid = True), cd.datadirbase(regrid = True, user = user0))
+        # if os.path.isfile(outputfile):
+        #     subprocess.run('rm '+outputfile, shell=True)         
+        # if ccp0:
+        #     subprocess.run('cp '+inputfile+' '+outputfile, shell=True)
+        # else:
+        #     if clnk:
+        #         subprocess.run('ln -sfn '+inputfile+' '+outputfile, shell=True)
+        #     else:                                                      
+        #         tosgaM.data.astype('<f').tofile(outputfile)
 
-    esms = np.r_[esma, esmb, esmc]
+
+def MultiModel(models, scenarios, varnames, esmsem, ifdir = '', renew = True, ccp0 = False, clnk = False, user0 = 'usijimay'):
+    for model in models:
+        esms = esmsem[model]
+        for scenario in scenarios:
+            for varname in varnames:
+                main(model, scenario, varname, esms = esms, ifdir = ifdir, renew = renew, ccp0 = ccp0, clnk = clnk, user0 = user0)
+                
+                
+# def configulation():
+#     global ifdir, esms, ofbase, ofbasew
+
+#     # ifdir = varsrv.datadirname()+'/CMIP/regrid/woa1x1/CMIP6/'
+#     ifdir = '/Public/CMIPs/CMIP6/'
+#     scdir = ifc.scnr2scnrdir(scenario)
+#     TID = ifc.TableID(varname)
+#     esms = np.sort(os.listdir(ifdir+scdir+scenario+'/'+TID+'/'+varname+'/'+model)).astype(object)
+#     mdir = ifdir+scdir+scenario+'/'+TID+'/'+varname+'/'+model
+#     if os.path.isdir(mdir):
+#         esms = np.sort(os.listdir(mdir)).astype(object)
+#         esma = np.array([], 'object')
+#         esmb = np.array([], 'object')
+#         esmc = np.array([], 'object')
+#         for esm in esms:
+#             fnameins = ifc.input_file_cmip(varname, model, scenario, ybgn = ybgn0, yend = yend0, regrid = True, dirbase = ifdir, pforcingdir = esm, spf = True, showcomment=False)
+#             if int(np.sort(fnameins)[-1][-9:-5]) < yend0:
+#                 continue
+#             if int(np.sort(fnameins)[0][-16:-12]) > ybgn0:
+#                 continue
+#             if ('CanESM5' in model)*('p1f' in esm):
+#                 continue
+#             if ('CNRM-ESM2-1' in model)*('126' in scenario)*('r4' in esm):
+#                 continue
+#             if esm[2] == 'i':
+#                 if (esm[3:5] == '1p'):
+#                     esma = np.append(esma, esm)        
+#                 # esma = np.append(esma, esm)        
+#             if esm[3] == 'i':
+#                 esmb = np.append(esmb, esm)
+#             if esm[4] == 'i':
+#                 esmc = np.append(esmc, esm)
+
+#     esms = np.r_[esma, esmb, esmc]
     
 
 
 if __name__ == '__main__':
     # main()
-    for model_name in model_names:        
+    for model in models:        
         for scenario in scenarios:
             for varname in varnames:            
                 # main()
-                main(model_name, scenario, varname)
+                # main(model, scenario, varname)
+                pass
 

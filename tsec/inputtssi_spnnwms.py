@@ -1,5 +1,6 @@
 import os
 import sys
+import subprocess
 import numpy as np
 import netCDF4 
 tsdir = os.path.dirname(os.path.abspath(__file__)) + '/'
@@ -33,243 +34,328 @@ import io_interface.nc_write as ncw
 # fdanm0 = '/data38/theme-C/usijimay/TSE-C/IntVrb/EMS09_1855-2025/'
 # spn_tssiptb_cbst(dirname, ybgn, yend, ybgnr, yendr, ybgnt = ybgnt, yendt = yendt, ybgno = ybgno, ytrna = ytrna, ytrnb = ytrnb, dytrn=dytrn, mtrns = mtrns, fbtrn0=fbtrn0, fdanm0 = fdanm0)
 
-def spn_tssiptb_cbst(dirname, ybgn, yend, ybgnr, yendr, ybgnt = -9999, yendt = -9999, ybgno = 1961, yendo = 2020, ytrna = 1961, ytrnb = 2021, dytrn = 1, mtrns = 1, cbias = True, fodir = varsrv.datadirname()+'/TSE-C/input/', fbias0 = '/data38/theme-C/usijimay/TSE-C/BIAS/FORA-Proj/hs_@v@_bias.1982-2016', fbtrn0 = '/data38/theme-C/usijimay/TSE-C/CMIP_trend/EMS09/ssp245/varname_tospcsprj_scl_10ycutoff_1st_butter_LP_5edge_Omon_EMS09_ssp245_101EM_1x1_1855-2025_r1961-2020.', fdanm0 = '/data38/theme-C/usijimay/TSE-C/IntVrb/EMS09_1855-2025_r1961-2020/', fnameice = '', fnameptb = '', sstmin = -1.85, mf = -0.0543, nf = -0.000759, cip = False, sityp = 'default'):
+def spn_tssiptb_cbst(dirname, ybgn, yend, ybgnr, yendr, ybgnt = -9999, yendt = -9999, ybgno = 1961, yendo = 2020, ytrna = 1961, ytrnb = 2021, dytrn = 1, mtrns = 1, cbias = True, fodir = varsrv.datadirname()+'/TSE-C/input/', fbias0 = varsrv.datadirname()+'/TSE-C/BIAS/FORA-Proj/hs_@v@_bias.1982-2016', fbtrn0 = varsrv.datadirname()+'/TSE-C/CMIP_trend/EMS09/ssp245/varname_tospcsprj_scl_10ycutoff_1st_butter_LP_5edge_Omon_EMS09_ssp245_101EM_1x1_1855-2025_r1961-2020.', fdanm0 = varsrv.datadirname()+'/TSE-C/IntVrb/EMS09_1855-2025_r1961-2020/', fnameice = '', fnameptb = '', sstmin = -1.85, mf = -0.0543, nf = -0.000759, cip = False, sityp = 'default', renew = False, ccp0 = False, clnk = False, user0 = 'usijimay'):
 
 
     if os.path.isdir(fodir+dirname) == False:
         os.makedirs(fodir+dirname)
-
+        
+    renew0 = renew
+    ccp00 = ccp0
+    clnk0 = clnk
+    fbases = ['/ProjD-7.5_1x1_', '/cobe-sic2_1x1_', '/cobe-sst2_ptb_1x1_', '/cobe-sic2_ptb_1x1_']    
+    for year in range(ybgn, yend+1):
+        for fbase in fbases:
+            outputfile = fodir + dirname + fbase + str(year) + '.grb2'
+            if os.path.isfile(outputfile) == False:
+                renew0 = True
+            inputfile = outputfile.replace(varsrv.datausername(), user0)            
+            if os.path.isfile(inputfile) == False:
+                ccp00 = False
+                clnk0 = False            
+            
+        
     # if fnameptb == '':
     #     # fnameptb = varsrv.datadirname()+'/TSE-C/perturb/sst-glb-perturb.YYYY.dat'
     #     fnameptb = varsrv.datadirname()+'/TSE-C/perturb/sst-glb-perturb.YYYY.dat'
 
-    lon, lat, depth, tc = rts.ReadProjClim(ybgnr, yendr, varname = 'thetao', version=73, cptn = True, cmg = True, cout = True)
-    lon, lat, depth, sc = rts.ReadProjClim(ybgnr, yendr, varname = 'so', version=73, cptn = True, cmg = True, cout = True)
-    if cbias:
-        msk = rm.read_mskB()[:52] 
-        ftbias = fbias0.replace('@v@', 't')
-        nc = netCDF4.Dataset(ftbias, 'r')
-        tb = nc.variables['thetao'][:]
-        tb = vf.vfill(tb, lon, lat, msk, expid = dirname)  
-        fsbias = fbias0.replace('@v@', 's')    
-        nc = netCDF4.Dataset(fsbias, 'r')
-        sb = nc.variables['so'][:]
-        sb = vf.vfill(sb, lon, lat, msk, expid = dirname)  
+    if renew0:
+        if ccp00 or clnk0:
+            for year in range(ybgn, yend+1):
+                for fbase in fbases:
+                    outputfile = fodir + dirname + fbase + str(year) + '.grb2'    
+                    inputfile = outputfile.replace(varsrv.datausername(), user0)                            
+                    if os.path.isfile(outputfile):
+                        subprocess.run('rm '+outputfile, shell=True)  
+                    if ccp00:
+                        subprocess.run('cp '+inputfile+' '+outputfile, shell=True)
+                    else:
+                        subprocess.run('ln -sfn '+inputfile+' '+outputfile, shell=True)
+        else:            
+            lon, lat, depth, tc = rts.ReadProjClim(ybgnr, yendr, varname = 'thetao', version=73, cptn = True, cmg = True, cout = True)
+            lon, lat, depth, sc = rts.ReadProjClim(ybgnr, yendr, varname = 'so', version=73, cptn = True, cmg = True, cout = True)
+            if cbias:
+                msk = rm.read_mskB()[:52] 
+                ftbias = fbias0.replace('@v@', 't')
+                nc = netCDF4.Dataset(ftbias, 'r')
+                tb = nc.variables['thetao'][:]
+                tb = vf.vfill(tb, lon, lat, msk, expid = dirname)  
+                fsbias = fbias0.replace('@v@', 's')    
+                nc = netCDF4.Dataset(fsbias, 'r')
+                sb = nc.variables['so'][:]
+                sb = vf.vfill(sb, lon, lat, msk, expid = dirname)  
+                
+                tcbst = cb.clmbst4d(tc+tb, expid = dirname) 
+                scbst = cb.clmbst4d(sc+sb, expid = dirname) 
+            else:
+                tcbst = cb.clmbst4d(tc, expid = dirname) 
+                scbst = cb.clmbst4d(sc, expid = dirname) 
 
-        tcbst = cb.clmbst4d(tc+tb, expid = dirname) 
-        scbst = cb.clmbst4d(sc+sb, expid = dirname) 
-    else:
-        tcbst = cb.clmbst4d(tc, expid = dirname) 
-        scbst = cb.clmbst4d(sc, expid = dirname) 
+            dtc = np.ma.vstack(((tcbst-tc)[-1:], tcbst-tc, (tcbst-tc)[:1]))
+            dsc = np.ma.vstack(((scbst-sc)[-1:], scbst-sc, (scbst-sc)[:1]))
 
-    dtc = np.ma.vstack(((tcbst-tc)[-1:], tcbst-tc, (tcbst-tc)[:1]))
-    dsc = np.ma.vstack(((scbst-sc)[-1:], scbst-sc, (scbst-sc)[:1]))
+            rho0 = 1.036e3; grav = 9.81
+            p0 = 1.e-4*(rho0*grav*depth[:,np.newaxis,np.newaxis]*np.ones_like(dtc))
+            ptc = pt.PotTempUNESCO()
+            
+            if yend > 2021:
+                sys.exit('yend > 2021 (yend = 1957 or yend = 1959 is recomended)')            
+            if ybgn > ybgno:
+                sys.exit('ybgn > '+str(ybgno))
 
-    rho0 = 1.036e3; grav = 9.81
-    p0 = 1.e-4*(rho0*grav*depth[:,np.newaxis,np.newaxis]*np.ones_like(dtc))
-    ptc = pt.PotTempUNESCO()
+            msk = rm.read_mskB()[0] 
+            # lon, lat, sic0 = rs.read_COBESST2_clim(1850, 1850, filename = fnameice, varname = 'siconc')
+            # lon, lat, sic0 = rs.read_COBESST2_clim(1850, 1899, filename = fnameice, varname = 'siconc')
+            lon, lat, sic0 = rs.read_COBESST2_clim(1850, 1899, filename = fnameice, varname = 'siconc', cmg = True)
+            # sic0 = vf.vfill(sic0, lon, lat, msk)  
+            if (yend+1 >= ybgno):
+                lon, lat, sic = rs.read_COBESST2(ybgno, yend+1, filename = fnameice, varname = 'siconc', cmg = True)
+                # sic = vf.vfill(sic, lon, lat, msk)  
 
-    if yend > 2021:
-        sys.exit('yend > 2021 (yend = 1957 or yend = 1959 is recomended)')            
-    if ybgn > ybgno:
-        sys.exit('ybgn > '+str(ybgno))
+            yaa = ya(ybgn-1, ybgnr = ybgnr, yendr = yendr, ybgnt = ybgnt, yendt = yendt)
+            taa = ReadDataSpn(fdanm0+'ptempa.', 'thetao', yaa, ytrna, ytrnb, dytrn, mtrns)
+            saa = ReadDataSpn(fdanm0+'sala.', 'so', yaa, ytrna, ytrnb, dytrn, mtrns)
+            ica = sic0.copy()
+            tpa, ipa = ReadDataSpnPtb(fnameptb, yaa, ytrna, ytrnb, dytrn, mtrns, cip = cip, cmg = True)
 
-    msk = rm.read_mskB()[0] 
-    # lon, lat, sic0 = rs.read_COBESST2_clim(1850, 1850, filename = fnameice, varname = 'siconc')
-    # lon, lat, sic0 = rs.read_COBESST2_clim(1850, 1899, filename = fnameice, varname = 'siconc')
-    lon, lat, sic0 = rs.read_COBESST2_clim(1850, 1899, filename = fnameice, varname = 'siconc', cmg = True)
-    # sic0 = vf.vfill(sic0, lon, lat, msk)  
-    if (yend+1 >= ybgno):
-        lon, lat, sic = rs.read_COBESST2(ybgno, yend+1, filename = fnameice, varname = 'siconc', cmg = True)
-        # sic = vf.vfill(sic, lon, lat, msk)  
-
-    yaa = ya(ybgn-1, ybgnr = ybgnr, yendr = yendr, ybgnt = ybgnt, yendt = yendt)
-    taa = ReadDataSpn(fdanm0+'ptempa.', 'thetao', yaa, ytrna, ytrnb, dytrn, mtrns)
-    saa = ReadDataSpn(fdanm0+'sala.', 'so', yaa, ytrna, ytrnb, dytrn, mtrns)
-    ica = sic0.copy()
-    tpa, ipa = ReadDataSpnPtb(fnameptb, yaa, ytrna, ytrnb, dytrn, mtrns, cip = cip, cmg = True)
-
-    tta = ReadDataHst(fbtrn0.replace('varname', 'thetao'), 'thetao', np.maximum(ybgn-1, 1850))
-    sta = ReadDataHst(fbtrn0.replace('varname', 'so'), 'so', np.maximum(ybgn-1, 1850))
+            tta = ReadDataHst(fbtrn0.replace('varname', 'thetao'), 'thetao', np.maximum(ybgn-1, 1850))
+            sta = ReadDataHst(fbtrn0.replace('varname', 'so'), 'so', np.maximum(ybgn-1, 1850))
  
-    yab = ya(ybgn, ybgnr = ybgnr, yendr = yendr, ybgnt = ybgnt, yendt = yendt)
-    tab = ReadDataSpn(fdanm0+'ptempa.', 'thetao', yab, ytrna, ytrnb, dytrn, mtrns)
-    sab = ReadDataSpn(fdanm0+'sala.', 'so', yab, ytrna, ytrnb, dytrn, mtrns)
-    icb = sic0.copy()
-    tpb, ipb = ReadDataSpnPtb(fnameptb, yab, ytrna, ytrnb, dytrn, mtrns, cip = cip, cmg = True)
-    ttb = ReadDataHst(fbtrn0.replace('varname', 'thetao'), 'thetao', np.maximum(ybgn, 1850))
-    stb = ReadDataHst(fbtrn0.replace('varname', 'so'), 'so', np.maximum(ybgn, 1850))
+            yab = ya(ybgn, ybgnr = ybgnr, yendr = yendr, ybgnt = ybgnt, yendt = yendt)
+            tab = ReadDataSpn(fdanm0+'ptempa.', 'thetao', yab, ytrna, ytrnb, dytrn, mtrns)
+            sab = ReadDataSpn(fdanm0+'sala.', 'so', yab, ytrna, ytrnb, dytrn, mtrns)
+            icb = sic0.copy()
+            tpb, ipb = ReadDataSpnPtb(fnameptb, yab, ytrna, ytrnb, dytrn, mtrns, cip = cip, cmg = True)
+            ttb = ReadDataHst(fbtrn0.replace('varname', 'thetao'), 'thetao', np.maximum(ybgn, 1850))
+            stb = ReadDataHst(fbtrn0.replace('varname', 'so'), 'so', np.maximum(ybgn, 1850))
 
 
-    print(ybgn)
-    ytrnbo = ya(ybgno, ybgnr = ybgnr, yendr = yendr, ybgnt = ybgnt, yendt = yendt)
-    for year in range(ybgn, yend+1):        
-        yac = ya(year+1, ybgnr = ybgnr, yendr = yendr, ybgnt = ybgnt, yendt = yendt)
-        print(year, yac-1)
-        if year+1 < ybgno:
-            tac = ReadDataSpn(fdanm0+'ptempa.', 'thetao', yac, ytrna, ytrnb, dytrn, mtrns)
-            sac = ReadDataSpn(fdanm0+'sala.', 'so', yac, ytrna, ytrnb, dytrn, mtrns)
-            icc = sic0.copy()
+            print(ybgn)
+            ytrnbo = ya(ybgno, ybgnr = ybgnr, yendr = yendr, ybgnt = ybgnt, yendt = yendt)
+            for year in range(ybgn, yend+1):        
+                yac = ya(year+1, ybgnr = ybgnr, yendr = yendr, ybgnt = ybgnt, yendt = yendt)
+                print(year, yac-1)
+                if year+1 < ybgno:
+                    tac = ReadDataSpn(fdanm0+'ptempa.', 'thetao', yac, ytrna, ytrnb, dytrn, mtrns)
+                    sac = ReadDataSpn(fdanm0+'sala.', 'so', yac, ytrna, ytrnb, dytrn, mtrns)
+                    icc = sic0.copy()
 
             
-            tpc, ipc = ReadDataSpnPtb(fnameptb, yac, ytrna, ytrnb, dytrn, mtrns, cip = cip, cmg = True)
-        elif year+1 <= ybgno+dytrn:
-            tac = ReadDataSpn(fdanm0+'ptempa.', 'thetao', year+1, ybgno, ytrnbo, dytrn, mtrns)
-            sac = ReadDataSpn(fdanm0+'sala.', 'so', year+1, ybgno, ytrnb, dytrn, mtrns)
-            icc = icetrn(sic[year+1-ybgno], sic0, year+1, ybgno, dytrn, mtrns)
-            tpc, ipc = ReadDataSpnPtb(fnameptb, year+1, ybgno, ytrnbo, dytrn, mtrns, cip = cip, cmg = True)
-        else:
-            tac = ReadDataHst(fdanm0+'ptempa.', 'thetao', year+1)
-            sac = ReadDataHst(fdanm0+'sala.', 'so', year+1)
-            icc = sic[year+1-ybgno]
-            tpc, ipc = read_ptb_dev(fnameptb, year+1, cip = cip, cmg = True)
+                    tpc, ipc = ReadDataSpnPtb(fnameptb, yac, ytrna, ytrnb, dytrn, mtrns, cip = cip, cmg = True)
+                elif year+1 <= ybgno+dytrn:
+                    tac = ReadDataSpn(fdanm0+'ptempa.', 'thetao', year+1, ybgno, ytrnbo, dytrn, mtrns)
+                    sac = ReadDataSpn(fdanm0+'sala.', 'so', year+1, ybgno, ytrnb, dytrn, mtrns)
+                    icc = icetrn(sic[year+1-ybgno], sic0, year+1, ybgno, dytrn, mtrns)
+                    tpc, ipc = ReadDataSpnPtb(fnameptb, year+1, ybgno, ytrnbo, dytrn, mtrns, cip = cip, cmg = True)
+                else:
+                    tac = ReadDataHst(fdanm0+'ptempa.', 'thetao', year+1)
+                    sac = ReadDataHst(fdanm0+'sala.', 'so', year+1)
+                    icc = sic[year+1-ybgno]
+                    tpc, ipc = read_ptb_dev(fnameptb, year+1, cip = cip, cmg = True)
 
-        ttc = ReadDataHst(fbtrn0.replace('varname', 'thetao'), 'thetao', np.maximum(year+1,1850))
-        stc = ReadDataHst(fbtrn0.replace('varname', 'so'), 'so', np.maximum(year+1,1850))
-
-        
-        t = np.ma.vstack((taa[-1:]+tta[-1:], tab+ttb, tac[:1]+ttc[:1])) + dtc
-        s = np.ma.vstack((saa[-1:]+sta[-1:], sab+stb, sac[:1]+stc[:1])) + dsc
-        sio = np.ma.vstack((ica[-1:], icb, icc[:1]))   
-        tp = np.ma.vstack((tpa[-1:], tpb, tpc[:1])) 
-        ip = np.ma.vstack((ipa[-1:], ipb, ipc[:1]))                 
-
-        # tp = vf.vfill(tp, lon, lat, msk)  
-        # ip = vf.vfill(ip, lon, lat, msk)  
-
-        sst = t[:,0]
-        sss = s[:,0]
-        sstptb = sst[:,np.newaxis] + tp
-        sicptb = sio[:,np.newaxis] + ip
-        # sst[sst < sstmin] = sstmin
-        # sst[(sst.data<sstmin)*(msk==1)] = sstmin
-        # sstmin = mf * sss.data
-        tmin = ptc.t2pott(mf*s.data-nf*depth[:,np.newaxis,np.newaxis], s.data, p0)
-        sstmin = tmin[:,0]
-        sstptbmin = np.tile(sstmin[:,np.newaxis], (1,50,1,1))
-
-        # if sityp == 'default':
-        #     sicptb = sio[:,np.newaxis] + ip
-        # else:        
-        #     sio = np.maximum(np.minimum(0.5*(-bc-np.sqrt(np.maximum(bc*bc-4*ac*(cc-sst), 0.)))/ac, 1), 0)
-        #     sio[sst>cc] = 0.
-        #     sio[bc*bc-4*ac*(cc-sst) < 0.] = 0.                         
-        #     msk0 = 1-sio.mask.astype(float)
-        #     sio = sio.data*msk0
-        #     sio = np.ma.masked_array(sio, mask = (sst.mask))
-
-        #     sicptb = np.maximum(np.minimum(0.5*(-bc[:,np.newaxis]-np.sqrt(np.maximum(bc[:,np.newaxis]*bc[:,np.newaxis]-4*ac[:,np.newaxis]*(cc[:,np.newaxis]-sstptb), 0.)))/ac[:,np.newaxis], 1), 0)
-        #     sicptb[sstptb>cc[:,np.newaxis]] = 0.
-        #     sicptb[bc[:,np.newaxis]*bc[:,np.newaxis]-4*ac[:,np.newaxis]*(cc[:,np.newaxis]-sstptb) < 0.] = 0.                        
-        #     msk0 = 1-sicptb.mask.astype(float)
-        #     sicptb = sicptb.data*msk0
-        #     sicptb = np.ma.masked_array(sicptb, mask = (sstptb.mask))
-        #     ip = sicptb - sio[:,np.newaxis]        
-
-        sst[(sst.data<sstmin)*(msk==1)] = sstmin[(sst.data<sstmin)*(msk==1)]
-        sst[(sio.data>0.99)*(msk==1)] = sstmin[(sio.data>0.99)*(msk==1)]            
-        sstptb[(sstptb.data<sstptbmin)*(msk==1)] = sstptbmin[(sstptb.data<sstptbmin)*(msk==1)]
-        sstptb[(sicptb.data>0.99)*(msk==1)] = sstptbmin[(sicptb.data>0.99)*(msk==1)]        
-        sicptb[(sicptb.data>0.99)*(msk[0]==1)] = 1.0
-        sicptb[(sicptb.data<0.)*(msk[0]==1)] = 0.
-
-        tp = sstptb - sst[:,np.newaxis]
-        tp[(sicptb.data>0.)*(msk==1)] = 0.
-        ip = sicptb - sio[:,np.newaxis]
-        t[(t.data<tmin)*(msk==1)] = tmin[(t.data<tmin)*(msk==1)]
-        t[:,0] = sst
+                ttc = ReadDataHst(fbtrn0.replace('varname', 'thetao'), 'thetao', np.maximum(year+1,1850))
+                stc = ReadDataHst(fbtrn0.replace('varname', 'so'), 'so', np.maximum(year+1,1850))
 
         
-        go.grbts(fodir+dirname+'/ProjD-7.5_1x1_'+str(year)+'.grb2', year, lon, lat, depth, t, s)        
-        go.grbsi(fodir+dirname+'/cobe-sic2_1x1_'+str(year)+'.grb2', year, lon, lat, sio)     
-        go.grbptb(fodir+dirname+'/cobe-sst2_ptb_1x1_'+str(year)+'.grb2', year, lon, lat, tp, kpara =1, prec=0.001)        
-        go.grbptb(fodir+dirname+'/cobe-sic2_ptb_1x1_'+str(year)+'.grb2', year, lon, lat, ip, kpara = 191, prec=0.01)        
+                t = np.ma.vstack((taa[-1:]+tta[-1:], tab+ttb, tac[:1]+ttc[:1])) + dtc
+                s = np.ma.vstack((saa[-1:]+sta[-1:], sab+stb, sac[:1]+stc[:1])) + dsc
+                sio = np.ma.vstack((ica[-1:], icb, icc[:1]))   
+                tp = np.ma.vstack((tpa[-1:], tpb, tpc[:1])) 
+                ip = np.ma.vstack((ipa[-1:], ipb, ipc[:1]))                 
+                
+                # tp = vf.vfill(tp, lon, lat, msk)  
+                # ip = vf.vfill(ip, lon, lat, msk)  
+                
+                sst = t[:,0]
+                sss = s[:,0]
+                sstptb = sst[:,np.newaxis] + tp
+                sicptb = sio[:,np.newaxis] + ip
+                # sst[sst < sstmin] = sstmin
+                # sst[(sst.data<sstmin)*(msk==1)] = sstmin
+                # sstmin = mf * sss.data
+                tmin = ptc.t2pott(mf*s.data-nf*depth[:,np.newaxis,np.newaxis], s.data, p0)
+                sstmin = tmin[:,0]
+                sstptbmin = np.tile(sstmin[:,np.newaxis], (1,50,1,1))
 
-        taa = tab.copy()
-        saa = sab.copy()
-        tta = ttb.copy()
-        sta = stb.copy()
-        ica = icb.copy()
-        tpa = tpb.copy()
-        ipa = ipb.copy()
+                # if sityp == 'default':
+                #     sicptb = sio[:,np.newaxis] + ip
+                # else:        
+                #     sio = np.maximum(np.minimum(0.5*(-bc-np.sqrt(np.maximum(bc*bc-4*ac*(cc-sst), 0.)))/ac, 1), 0)
+                #     sio[sst>cc] = 0.
+                #     sio[bc*bc-4*ac*(cc-sst) < 0.] = 0.                         
+                #     msk0 = 1-sio.mask.astype(float)
+                #     sio = sio.data*msk0
+                #     sio = np.ma.masked_array(sio, mask = (sst.mask))
+            
+                #     sicptb = np.maximum(np.minimum(0.5*(-bc[:,np.newaxis]-np.sqrt(np.maximum(bc[:,np.newaxis]*bc[:,np.newaxis]-4*ac[:,np.newaxis]*(cc[:,np.newaxis]-sstptb), 0.)))/ac[:,np.newaxis], 1), 0)
+                #     sicptb[sstptb>cc[:,np.newaxis]] = 0.
+                #     sicptb[bc[:,np.newaxis]*bc[:,np.newaxis]-4*ac[:,np.newaxis]*(cc[:,np.newaxis]-sstptb) < 0.] = 0.                        
+                #     msk0 = 1-sicptb.mask.astype(float)
+                #     sicptb = sicptb.data*msk0
+                #     sicptb = np.ma.masked_array(sicptb, mask = (sstptb.mask))
+                #     ip = sicptb - sio[:,np.newaxis]        
+                
+                sst[(sst.data<sstmin)*(msk==1)] = sstmin[(sst.data<sstmin)*(msk==1)]
+                sst[(sio.data>0.99)*(msk==1)] = sstmin[(sio.data>0.99)*(msk==1)]            
+                sstptb[(sstptb.data<sstptbmin)*(msk==1)] = sstptbmin[(sstptb.data<sstptbmin)*(msk==1)]
+                sstptb[(sicptb.data>0.99)*(msk==1)] = sstptbmin[(sicptb.data>0.99)*(msk==1)]        
+                sicptb[(sicptb.data>0.99)*(msk[0]==1)] = 1.0
+                sicptb[(sicptb.data<0.)*(msk[0]==1)] = 0.
+                
+                tp = sstptb - sst[:,np.newaxis]
+                tp[(sicptb.data>0.)*(msk==1)] = 0.
+                ip = sicptb - sio[:,np.newaxis]
+                t[(t.data<tmin)*(msk==1)] = tmin[(t.data<tmin)*(msk==1)]
+                t[:,0] = sst
+            
 
-        tab = tac.copy()
-        sab = sac.copy()
-        ttb = ttc.copy()
-        stb = stc.copy()
-        icb = icc.copy()
-        tpb = tpc.copy()
-        ipb = ipc.copy()
+                for fbase in fbases:
+                    outputfile = fodir + dirname + fbase + str(year) + '.grb2'
+                    inputfile = outputfile.replace(varsrv.datausername(), user0)
+                    if renew or (os.path.isfile(outputfile) == False):
+                        if os.path.isfile(outputfile):
+                            subprocess.run('rm '+outputfile, shell=True)
+                        if os.path.isfile(inputfile) * ccp0:
+                            subprocess.run('cp '+inputfile+' '+outputfile, shell=True)
+                        else:
+                            if os.path.isfile(inputfile) * clnk:
+                                subprocess.run('ln -sfn '+inputfile+' '+outputfile, shell=True)                                
+                            else:
+                                if '/ProjD-7.5_1x1_' in outputfile:
+                                    go.grbts(outputfile, year, lon, lat, depth, t, s)
+                                if '/cobe-sic2_1x1_' in outputfile:                                    
+                                    go.grbsi(outputfile, year, lon, lat, sio)                    
+                                if '/cobe-sst2_ptb_1x1_' in outputfile:                                    
+                                    go.grbptb(outputfile, year, lon, lat, tp, kpara =1, prec=0.001)
+                                if '/cobe-sst2_ptb_1x1_' in outputfile:                                    
+                                    go.grbptb(outputfile, year, lon, lat, ip, kpara = 191, prec=0.01)                                            
+                                    
+                # go.grbts(fodir+dirname+'/ProjD-7.5_1x1_'+str(year)+'.grb2', year, lon, lat, depth, t, s)                
+                # go.grbsi(fodir+dirname+'/cobe-sic2_1x1_'+str(year)+'.grb2', year, lon, lat, sio)
+                # go.grbptb(fodir+dirname+'/cobe-sst2_ptb_1x1_'+str(year)+'.grb2', year, lon, lat, tp, kpara =1, prec=0.001)
+                # go.grbptb(fodir+dirname+'/cobe-sic2_ptb_1x1_'+str(year)+'.grb2' , year, lon, lat, ip, kpara = 191, prec=0.01)        
+                
+                taa = tab.copy()
+                saa = sab.copy()
+                tta = ttb.copy()
+                sta = stb.copy()
+                ica = icb.copy()
+                tpa = tpb.copy()
+                ipa = ipb.copy()
+            
+                tab = tac.copy()
+                sab = sac.copy()
+                ttb = ttc.copy()
+                stb = stc.copy()
+                icb = icc.copy()
+                tpb = tpc.copy()
+                ipb = ipc.copy()
 
 
 
-def spn_sss_cbst(dirname, ybgn, yend, ybgnr, yendr, ybgnt = -9999, yendt = -9999, ybgno = 1955, yendo = 2020, ytrna = 1958, ytrnb = 2018, dytrn = 1, mtrns = 1, cbias = True, fodir = varsrv.datadirname()+'/TSE-C/input/', fbias0 = '/data38/theme-C/usijimay/TSE-C/BIAS/FORA-Proj/hs_@v@_bias.1982-2016', fbtrn0 = '/data38/theme-C/usijimay/TSE-C/CMIP_trend/EMS09/ssp245/varname_tospcsprj_scl_10ycutoff_1st_butter_LP_5edge_Omon_EMS09_ssp245_101EM_1x1_1855-2025_r1961-2020.', fdanm0 = '/data38/theme-C/usijimay/TSE-C/IntVrb/EMS09_1855-2025/'):
+def spn_sss_cbst(dirname, ybgn, yend, ybgnr, yendr, ybgnt = -9999, yendt = -9999, ybgno = 1955, yendo = 2020, ytrna = 1958, ytrnb = 2018, dytrn = 1, mtrns = 1, cbias = True, fodir = varsrv.datadirname()+'/TSE-C/input/', fbias0 = varsrv.datadirname()+'/TSE-C/BIAS/FORA-Proj/hs_@v@_bias.1982-2016', fbtrn0 = varsrv.datadirname()+'/TSE-C/CMIP_trend/EMS09/ssp245/varname_tospcsprj_scl_10ycutoff_1st_butter_LP_5edge_Omon_EMS09_ssp245_101EM_1x1_1855-2025_r1961-2020.', fdanm0 = varsrv.datadirname()+'/TSE-C/IntVrb/EMS09_1855-2025/', renew = False, ccp0 = False, clnk = False, user0 = 'usijimay'):
 
 
     if os.path.isdir(fodir+dirname) == False:
         os.makedirs(fodir+dirname)
 
-    lon, lat, depth, sc = rts.ReadProjClim(ybgnr, yendr, varname = 'so', version=73, cptn = True, cmg = True, cout = True)
-    if cbias:
-        msk = rm.read_mskB()[:52] 
-        fsbias = fbias0.replace('@v@', 's')    
-        nc = netCDF4.Dataset(fsbias, 'r')
-        sb = nc.variables['so'][:]
-        sb = vf.vfill(sb, lon, lat, msk)  
 
-        scbst = cb.clmbst4d(sc+sb) 
-    else:
-        scbst = cb.clmbst4d(sc) 
+    renew0 = renew
+    ccp00 = ccp0
+    clnk0 = clnk
+    for year in range(ybgn, yend+1):
+        outputfile = fodir+dirname+'/ProjD-7.5_sss_1x1.'+str(year)
+        if os.path.isfile(outputfile) == False:
+            renew0 = True
+        inputfile = outputfile.replace(varsrv.datausername(), user0)            
+        if os.path.isfile(inputfile) == False:
+            ccp00 = False
+            clnk0 = False            
 
-    dsc = scbst[:,0]-sc[:,0]
-    msk = rm.read_mskB()[0] 
+    if renew0:
+        if ccp00 or clnk0:
+            for year in range(ybgn, yend+1):
+                outputfile = fodir+dirname+'/ProjD-7.5_sss_1x1.'+str(year)                
+                inputfile = outputfile.replace(varsrv.datausername(), user0)                            
+                if os.path.isfile(outputfile):
+                    subprocess.run('rm '+outputfile, shell=True)  
+                if ccp00:
+                    subprocess.run('cp '+inputfile+' '+outputfile, shell=True)
+                else:
+                    subprocess.run('ln -sfn '+inputfile+' '+outputfile, shell=True)
+        else:                        
+            lon, lat, depth, sc = rts.ReadProjClim(ybgnr, yendr, varname = 'so', version=73, cptn = True, cmg = True, cout = True)
+            if cbias:
+                msk = rm.read_mskB()[:52] 
+                fsbias = fbias0.replace('@v@', 's')    
+                nc = netCDF4.Dataset(fsbias, 'r')
+                sb = nc.variables['so'][:]
+                sb = vf.vfill(sb, lon, lat, msk)  
+
+                scbst = cb.clmbst4d(sc+sb) 
+            else:
+                scbst = cb.clmbst4d(sc) 
+
+            dsc = scbst[:,0]-sc[:,0]
+            msk = rm.read_mskB()[0] 
     
-    print(ybgn)
-    ytrnbo = ya(ybgno, ybgnr = ybgnr, yendr = yendr, ybgnt = ybgnt, yendt = yendt)
-    for year in range(ybgn, yend+1):        
-        yeara = ya(year, ybgnr = ybgnr, yendr = yendr, ybgnt = ybgnt, yendt = yendt)
-        print(year, yeara)
-        if year < ybgno:
-            sa = ReadDataSpn(fdanm0+'sala.', 'so', yeara, ytrna, ytrnb, dytrn, mtrns)
-        elif year <= ybgno+dytrn:
-            sa = ReadDataSpn(fdanm0+'sala.', 'so', year, ybgno, ytrnb, dytrn, mtrns)
-        else:
-            sa = ReadDataHst(fdanm0+'sala.', 'so', year)
+            print(ybgn)
+            ytrnbo = ya(ybgno, ybgnr = ybgnr, yendr = yendr, ybgnt = ybgnt, yendt = yendt)
+            for year in range(ybgn, yend+1):        
+                yeara = ya(year, ybgnr = ybgnr, yendr = yendr, ybgnt = ybgnt, yendt = yendt)
+                print(year, yeara)
+                if year < ybgno:
+                    sa = ReadDataSpn(fdanm0+'sala.', 'so', yeara, ytrna, ytrnb, dytrn, mtrns)
+                elif year <= ybgno+dytrn:
+                    sa = ReadDataSpn(fdanm0+'sala.', 'so', year, ybgno, ytrnb, dytrn, mtrns)
+                else:
+                    sa = ReadDataHst(fdanm0+'sala.', 'so', year)
 
-        st = ReadDataHst(fbtrn0.replace('varname', 'so'), 'so', np.maximum(year,1850))
+                st = ReadDataHst(fbtrn0.replace('varname', 'so'), 'so', np.maximum(year,1850))
 
-        sss = st[:,0] + sa[:,0] + dsc
-        sss = sss.data
-        sss = msk * sss + (1-msk) * 1.e31
-        sss.reshape(-1).astype('<f').tofile(fodir+dirname+'/ProjD-7.5_sss_1x1.'+str(year))
+                sss = st[:,0] + sa[:,0] + dsc
+                sss = sss.data
+                sss = msk * sss + (1-msk) * 1.e31
+                outputfile = fodir+dirname+'/ProjD-7.5_sss_1x1.'+str(year)                
+                inputfile = outputfile.replace(varsrv.datausername(), user0)
+                if renew or (os.path.isfile(outputfile) == False):
+                    if os.path.isfile(outputfile):
+                        subprocess.run('rm '+outputfile, shell=True)
+                    if os.path.isfile(inputfile) * ccp0:
+                        subprocess.run('cp '+inputfile+' '+outputfile, shell=True)
+                    else:
+                        if os.path.isfile(inputfile) * clnk:
+                            subprocess.run('ln -sfn '+inputfile+' '+outputfile, shell=True)                                
+                        else:
+                            sss.reshape(-1).astype('<f').tofile(outputfile)
 
 
 # dirname = 'NWMSPN_BIAS/FORA-Proj_6120'; ybgn = 1961; yend = 2020; ybgnr = 1961; yendr = 2020; ybgnt = 1961; ytrna = 1958; ytrnb = 2018
-# fbtrn0 = '/data38/theme-C/usijimay/TSE-C/CMIP_trend/EMS09/ssp245/varname_tospcsprj_scl_10ycutoff_1st_butter_LP_5edge_Omon_EMS09_ssp245_101EM_1x1_1855-2030_r1961-2020.'
-# fdanm0 = '/data38/theme-C/usijimay/TSE-C/IntVrb/EMS09_1855-2030/'
+# fbtrn0 = varsrv.datadirname()+'/TSE-C/CMIP_trend/EMS09/ssp245/varname_tospcsprj_scl_10ycutoff_1st_butter_LP_5edge_Omon_EMS09_ssp245_101EM_1x1_1855-2030_r1961-2020.'
+# fdanm0 = varsrv.datadirname()+'/TSE-C/IntVrb/EMS09_1855-2030/'
 # nwmspn_tssiptb_cbst(dirname, ybgn, yend, ybgnr, yendr, ybgnt = ybgnt, ytrna = ytrna, ytrnb = ytrnb, fbtrn0 = fbtrn0, fdanm0 = fdanm0)
 # dirname = 'NWM_BIAS/FORA-Proj_6120'; ybgn = 2018; yend = 2020; ybgnr = 1961; yendr = 2020; ybgnt = 1961; ytrna = 1958; ytrnb = 9999
 # nwmspn_tssiptb_cbst(dirname, ybgn, yend, ybgnr, yendr, ybgnt = ybgnt, delty = 0, ytrna = ytrna, ytrnb = ytrnb, fbtrn0 = fbtrn0, fdanm0 = fdanm0)
 
 # dirname = 'NWMSPN_BIAS/FORA-Proj_6120'; ybgn = 1961; yend = 2020; ybgnr = 1961; yendr = 2020; ybgnt = 1961; ytrna = 1958; ytrnb = 2018
-# fbtrn0 = '/data38/theme-C/usijimay/TSE-C/CMIP_trend/EMS09/ssp245/varname_tospcsprj_scl_10ycutoff_1st_butter_LP_5edge_Omon_EMS09_ssp245_101EM_1x1_1855-2025_r1961-2020.'
-# fdanm0 = '/data38/theme-C/usijimay/TSE-C/IntVrb/EMS09_1855-2030/'
+# fbtrn0 = varsrv.datadirname()+'/TSE-C/CMIP_trend/EMS09/ssp245/varname_tospcsprj_scl_10ycutoff_1st_butter_LP_5edge_Omon_EMS09_ssp245_101EM_1x1_1855-2025_r1961-2020.'
+# fdanm0 = varsrv.datadirname()+'/TSE-C/IntVrb/EMS09_1855-2030/'
 # nwmspn_tssiptb_cbst(dirname, ybgn, yend, ybgnr, yendr, ybgnt = ybgnt, ytrna = ytrna, ytrnb = ytrnb, fbtrn0 = fbtrn0, fdanm0 = fdanm0)
 # dirname = 'NWM_BIAS/FORA-Proj_6120'; ybgn = 2018; yend = 2020; ybgnr = 1961; yendr = 2020; ybgnt = 1961; ytrna = 1958; ytrnb = 9999
 # nwmspn_tssiptb_cbst(dirname, ybgn, yend, ybgnr, yendr, ybgnt = ybgnt, delty = 0, ytrna = ytrna, ytrnb = ytrnb, fbtrn0 = fbtrn0, fdanm0 = fdanm0)
 
 # dirname = 'NWMSPN_BIAS/FORA-Proj_6120_dy1'; ybgn = 1961; yend = 2020; ybgnr = 1961; yendr = 2020; ybgnt = 1961; ytrna = 1961; ytrnb = 2021; dytrn = 1; mtrns = 1
 # dirname = 'NWMSPN_BIAS/FORA-Proj_6120_5525_dy1'; ybgn = 1956; yend = 2020; ybgnr = 1961; yendr = 2020; ybgnt = 1961; ytrna = 1961; ytrnb = 2021; dytrn = 1; mtrns = 1
-# fbtrn0 = '/data38/theme-C/usijimay/TSE-C/CMIP_trend/EMS09/ssp245/varname_tospcsprj_scl_10ycutoff_1st_butter_LP_5edge_Omon_EMS09_ssp245_101EM_1x1_1855-2025_r1961-2020.'
-# fdanm0 = '/data38/theme-C/usijimay/TSE-C/IntVrb/EMS09_1855-2025/'
+# fbtrn0 = varsrv.datadirname()+'/TSE-C/CMIP_trend/EMS09/ssp245/varname_tospcsprj_scl_10ycutoff_1st_butter_LP_5edge_Omon_EMS09_ssp245_101EM_1x1_1855-2025_r1961-2020.'
+# fdanm0 = varsrv.datadirname()+'/TSE-C/IntVrb/EMS09_1855-2025/'
 # nwmspn_tssiptb_cbst(dirname, ybgn, yend, ybgnr, yendr, ybgnt = ybgnt, ytrna = ytrna, ytrnb = ytrnb, fbtrn0 = fbtrn0, fdanm0 = fdanm0, dytrn = dytrn, mtrns = mtrns)
 # dirname = 'NWM_BIAS/FORA-Proj_6120'; ybgn = 2018; yend = 2020; ybgnr = 1961; yendr = 2020; ybgnt = 1961; ytrna = 1958; ytrnb = 9999
 # nwmspn_tssiptb_cbst(dirname, ybgn, yend, ybgnr, yendr, ybgnt = ybgnt, delty = 0, ytrna = ytrna, ytrnb = ytrnb, fbtrn0 = fbtrn0, fdanm0 = fdanm0)
 
 
 # dirname = 'NWMSPN_BIAS/FORA-Proj_5514'; ybgn = 1955; yend = 2014; ybgnr = 1955; yendr = 2014; ybgnt = 1955; ytrna = 1955; ytrnb = 2015
-# fbtrn0 = '/data38/theme-C/usijimay/TSE-C/CMIP_trend/EMS09/ssp245/varname_tospcsprj_scl_10ycutoff_1st_butter_LP_5edge_Omon_EMS09_ssp245_101EM_1x1_1855-2025_r1955-2014.'
-# fdanm0 = '/data38/theme-C/usijimay/TSE-C/IntVrb/EMS09_1855-2025/'
+# fbtrn0 = varsrv.datadirname()+'/TSE-C/CMIP_trend/EMS09/ssp245/varname_tospcsprj_scl_10ycutoff_1st_butter_LP_5edge_Omon_EMS09_ssp245_101EM_1x1_1855-2025_r1955-2014.'
+# fdanm0 = varsrv.datadirname()+'/TSE-C/IntVrb/EMS09_1855-2025/'
 # nwmspn_tssiptb_cbst(dirname, ybgn, yend, ybgnr, yendr, ybgnt = ybgnt, ytrna = ytrna, ytrnb = ytrnb, fbtrn0 = fbtrn0, fdanm0 = fdanm0)
 # # dirname = 'NWM_BIAS/FORA-Proj_5514'; ybgn = 1955; yend = 2014; ybgnr = 1955; yendr = 2014; ybgnt = 1955; ytrna = 1955; ytrnb = 2015
 # # nwmspn_tssiptb_cbst(dirname, ybgn, yend, ybgnr, yendr, ybgnt = ybgnt, ytrna = ytrna, ytrnb = ytrnb, fbtrn0 = fbtrn0, fdanm0 = fdanm0)
@@ -282,7 +368,7 @@ def spn_sss_cbst(dirname, ybgn, yend, ybgnr, yendr, ybgnt = -9999, yendt = -9999
 # dirname = 'NWM_BIAS/FORA-Proj_6120_5525_dy1_cobesim'; ybgn = 1961; yend = 2020; ybgnr = 1961; yendr = 2020; ybgnt = 1961; ytrna = 1961; ytrnb = 2021; sityp = 'cobem'
 # nwmspn_tssiptb_cbst(dirname, ybgn, yend, ybgnr, yendr, ybgnt = ybgnt, delty = 0, ytrna = ytrna, ytrnb = ytrnb)
 
-def nwmspn_tssiptb_cbst(dirname, ybgn, yend, ybgnr, yendr, ybgnt = -9999, yendt = -9999, ybgno = 1961, yendo = 2021, ytrna = 1961, ytrnb = 2021, dytrn = 1, mtrns = 1, cbias = True, fodir = varsrv.datadirname()+'/TSE-C/input/', fbias0 = '/data38/theme-C/usijimay/TSE-C/BIAS/FORA-Proj/hs_@v@_bias.1982-2016', fbtrn0 = '/data38/theme-C/usijimay/TSE-C/CMIP_trend/EMS09/ssp245/varname_tospcsprj_scl_10ycutoff_1st_butter_LP_5edge_Omon_EMS09_ssp245_101EM_1x1_1855-2025_r1961-2020.', fdanm0 = '/data38/theme-C/usijimay/TSE-C/IntVrb/EMS09_1855-2025_r1961-2020/', fnameice = '', fnameptb = '', sstmin = -1.85, mf = -0.0543, nf = -0.000759, delty = -9999, cip = False, sityp = 'default'):
+def nwmspn_tssiptb_cbst(dirname, ybgn, yend, ybgnr, yendr, ybgnt = -9999, yendt = -9999, ybgno = 1961, yendo = 2021, ytrna = 1961, ytrnb = 2021, dytrn = 1, mtrns = 1, cbias = True, fodir = varsrv.datadirname()+'/TSE-C/input/', fbias0 = varsrv.datadirname()+'/TSE-C/BIAS/FORA-Proj/hs_@v@_bias.1982-2016', fbtrn0 = varsrv.datadirname()+'/TSE-C/CMIP_trend/EMS09/ssp245/varname_tospcsprj_scl_10ycutoff_1st_butter_LP_5edge_Omon_EMS09_ssp245_101EM_1x1_1855-2025_r1961-2020.', fdanm0 = varsrv.datadirname()+'/TSE-C/IntVrb/EMS09_1855-2025_r1961-2020/', fnameice = '', fnameptb = '', sstmin = -1.85, mf = -0.0543, nf = -0.000759, delty = -9999, cip = False, sityp = 'default', renew = False, ccp0 = False, clnk = False, user0 = 'usijimay'):
 
 
     if os.path.isdir(fodir+dirname) == False:
@@ -291,193 +377,282 @@ def nwmspn_tssiptb_cbst(dirname, ybgn, yend, ybgnr, yendr, ybgnt = -9999, yendt 
     # if fnameptb == '':
     #     fnameptb = varsrv.datadirname()+'/TSE-C/perturb/sst-glb-perturb.YYYY.dat'
 
-    lon, lat, depth, tc = rts.ReadProjClim(ybgnr, yendr, varname = 'thetao', version=73, cptn = True, cmg = True, cout = True)
-    lon, lat, depth, sc = rts.ReadProjClim(ybgnr, yendr, varname = 'so', version=73, cptn = True, cmg = True, cout = True)
-    if cbias:
-        msk = rm.read_mskB()[:52] 
-        ftbias = fbias0.replace('@v@', 't')
-        nc = netCDF4.Dataset(ftbias, 'r')
-        tb = nc.variables['thetao'][:]
-        tb = vf.vfill(tb, lon, lat, msk)  
-        fsbias = fbias0.replace('@v@', 's')    
-        nc = netCDF4.Dataset(fsbias, 'r')
-        sb = nc.variables['so'][:]
-        sb = vf.vfill(sb, lon, lat, msk)  
+    renew0 = renew
+    ccp00 = ccp0
+    clnk0 = clnk
+    fbases = ['/ProjD-7.5_1x1_', '/cobe-sic2_1x1_', '/cobe-sst2_ptb_1x1_', '/cobe-sic2_ptb_1x1_']    
+    for year in range(ybgn, yend+1):
+        for fbase in fbases:
+            outputfile = fodir + dirname + fbase + str(year) + '.grb2'
+            if os.path.isfile(outputfile) == False:
+                renew0 = True
+            inputfile = outputfile.replace(varsrv.datausername(), user0)            
+            if os.path.isfile(inputfile) == False:
+                ccp00 = False
+                clnk0 = False                        
 
-        tcbst = cb.clmbst4d(tc+tb) 
-        scbst = cb.clmbst4d(sc+sb) 
-    else:
-        tcbst = cb.clmbst4d(tc) 
-        scbst = cb.clmbst4d(sc) 
+    if renew0:
+        if ccp00 or clnk0:
+            for year in range(ybgn, yend+1):
+                for fbase in fbases:
+                    outputfile = fodir + dirname + fbase + str(year) + '.grb2'    
+                    inputfile = outputfile.replace(varsrv.datausername(), user0)                            
+                    if os.path.isfile(outputfile):
+                        subprocess.run('rm '+outputfile, shell=True)  
+                    if ccp00:
+                        subprocess.run('cp '+inputfile+' '+outputfile, shell=True)
+                    else:
+                        subprocess.run('ln -sfn '+inputfile+' '+outputfile, shell=True)
+        else:            
+            lon, lat, depth, tc = rts.ReadProjClim(ybgnr, yendr, varname = 'thetao', version=73, cptn = True, cmg = True, cout = True)
+            lon, lat, depth, sc = rts.ReadProjClim(ybgnr, yendr, varname = 'so', version=73, cptn = True, cmg = True, cout = True)
+            if cbias:
+                msk = rm.read_mskB()[:52] 
+                ftbias = fbias0.replace('@v@', 't')
+                nc = netCDF4.Dataset(ftbias, 'r')
+                tb = nc.variables['thetao'][:]
+                tb = vf.vfill(tb, lon, lat, msk)  
+                fsbias = fbias0.replace('@v@', 's')    
+                nc = netCDF4.Dataset(fsbias, 'r')
+                sb = nc.variables['so'][:]
+                sb = vf.vfill(sb, lon, lat, msk)  
 
-    dtc = np.ma.vstack(((tcbst-tc)[-1:], tcbst-tc, (tcbst-tc)[:1]))
-    dsc = np.ma.vstack(((scbst-sc)[-1:], scbst-sc, (scbst-sc)[:1]))
+                tcbst = cb.clmbst4d(tc+tb) 
+                scbst = cb.clmbst4d(sc+sb) 
+            else:
+                tcbst = cb.clmbst4d(tc) 
+                scbst = cb.clmbst4d(sc) 
 
-    rho0 = 1.036e3; grav = 9.81
-    p0 = 1.e-4*(rho0*grav*depth[:,np.newaxis,np.newaxis]*np.ones_like(dtc))
-    ptc = pt.PotTempUNESCO()
+            dtc = np.ma.vstack(((tcbst-tc)[-1:], tcbst-tc, (tcbst-tc)[:1]))
+            dsc = np.ma.vstack(((scbst-sc)[-1:], scbst-sc, (scbst-sc)[:1]))
 
-    # if yend > 2021:
-    #     sys.exit('yend > 2021 (yend = 1957 or yend = 1959 is recomended)')            
-    # if ybgn > ybgno:
-    #     sys.exit('ybgn > '+str(ybgno))
+            rho0 = 1.036e3; grav = 9.81
+            p0 = 1.e-4*(rho0*grav*depth[:,np.newaxis,np.newaxis]*np.ones_like(dtc))
+            ptc = pt.PotTempUNESCO()
 
-    msk = rm.read_mskB()[0]
-    if sityp == 'default':
-        # lon, lat, sic0 = rs.read_COBESST2_clim(1850, 1850, filename = fnameice, varname = 'siconc')
-        lon, lat, sic0 = rs.read_COBESST2_clim(1850, 1899, filename = fnameice, varname = 'siconc', cmg = True)
-        # sic0 = vf.vfill(sic0, lon, lat, msk)  
-        sio = np.ma.vstack((sic0[-1:], sic0, sic0[:1]))   
-    else:
-        ac, bc, cc = datacef()        
-        ac, bc, cc  = vf.vfill(np.ma.array([ac, bc, cc]), lon, lat, msk, expid = dirname)          
-        if sityp == 'cobem':
-            lon, lat, sicoc = rs.read_COBESST2_clim(1961, 2020, filename = fnameice, varname = 'siconc', cmg = True)
-            mskm = msk * (sicoc > 0.).astype(float)
-            ac = np.ma.masked_array(ac, mask = (mskm==0.))
-            bc = np.ma.masked_array(bc, mask = (mskm==0.))
-            cc = np.ma.masked_array(cc, mask = (mskm==0.))
+            # if yend > 2021:
+            #     sys.exit('yend > 2021 (yend = 1957 or yend = 1959 is recomended)')            
+            # if ybgn > ybgno:
+            #     sys.exit('ybgn > '+str(ybgno))
 
-        ac = np.ma.vstack((ac[-1:], ac, ac[:1]))
-        bc = np.ma.vstack((bc[-1:], bc, bc[:1]))
-        cc = np.ma.vstack((cc[-1:], cc, cc[:1]))        
+            msk = rm.read_mskB()[0]
+            if sityp == 'default':
+                # lon, lat, sic0 = rs.read_COBESST2_clim(1850, 1850, filename = fnameice, varname = 'siconc')
+                lon, lat, sic0 = rs.read_COBESST2_clim(1850, 1899, filename = fnameice, varname = 'siconc', cmg = True)
+                # sic0 = vf.vfill(sic0, lon, lat, msk)  
+                sio = np.ma.vstack((sic0[-1:], sic0, sic0[:1]))   
+            else:
+                ac, bc, cc = datacef()        
+                ac, bc, cc  = vf.vfill(np.ma.array([ac, bc, cc]), lon, lat, msk, expid = dirname)          
+                if sityp == 'cobem':
+                    lon, lat, sicoc = rs.read_COBESST2_clim(1961, 2020, filename = fnameice, varname = 'siconc', cmg = True)
+                    mskm = msk * (sicoc > 0.).astype(float)
+                    ac = np.ma.masked_array(ac, mask = (mskm==0.))
+                    bc = np.ma.masked_array(bc, mask = (mskm==0.))
+                    cc = np.ma.masked_array(cc, mask = (mskm==0.))
 
+                ac = np.ma.vstack((ac[-1:], ac, ac[:1]))
+                bc = np.ma.vstack((bc[-1:], bc, bc[:1]))
+                cc = np.ma.vstack((cc[-1:], cc, cc[:1]))        
+                if sityp == 'nwm':
+                    lon, lat, sic = rs.read_COBESST2(ybgn-1, yend+1, filename = fnameice, varname = 'siconc', cmg = True)                       
+                
         
-    tt = ReadDataHstClm(fbtrn0.replace('varname', 'thetao'), 'thetao', 1850, 1899, cout = True)
-    st = ReadDataHstClm(fbtrn0.replace('varname', 'so'),     'so',     1850, 1899, cout = True)            
+            tt = ReadDataHstClm(fbtrn0.replace('varname', 'thetao'), 'thetao', 1850, 1899, cout = True)
+            st = ReadDataHstClm(fbtrn0.replace('varname', 'so'),     'so',     1850, 1899, cout = True)            
 
 
-    if delty == -9999:
-        yaa = ya(ybgn-1, ybgnr = ybgnr, yendr = yendr, ybgnt = ybgnt, yendt = yendt)
-    else:
-        # yaa = ybgn-1+delty
-        yaa = ya(ybgn-1+delty, ybgnr = ytrna, yendr = ytrnb-1, ybgnt = ytrna)
+            if delty == -9999:
+                yaa = ya(ybgn-1, ybgnr = ybgnr, yendr = yendr, ybgnt = ybgnt, yendt = yendt)
+            else:
+                # yaa = ybgn-1+delty
+                yaa = ya(ybgn-1+delty, ybgnr = ytrna, yendr = ytrnb-1, ybgnt = ytrna)
         
         
-    taa = ReadDataSpn(fdanm0+'ptempa.', 'thetao', yaa, ytrna, ytrnb, dytrn, mtrns)
-    saa = ReadDataSpn(fdanm0+'sala.', 'so', yaa, ytrna, ytrnb, dytrn, mtrns)
-    tpa, ipa = ReadDataSpnPtb(fnameptb, yaa, ytrna, ytrnb, dytrn, mtrns, cip = cip, cmg = True)
-    if delty == -9999:
-        yab = ya(ybgn, ybgnr = ybgnr, yendr = yendr, ybgnt = ybgnt, yendt = yendt)
-    else:
-        # yab = ybgn+delty
-        yab = ya(ybgn+delty, ybgnr = ytrna, yendr = ytrnb-1, ybgnt = ytrna)        
-    tab = ReadDataSpn(fdanm0+'ptempa.', 'thetao', yab, ytrna, ytrnb, dytrn, mtrns)
-    sab = ReadDataSpn(fdanm0+'sala.', 'so', yab, ytrna, ytrnb, dytrn, mtrns)
-    tpb, ipb = ReadDataSpnPtb(fnameptb, yab, ytrna, ytrnb, dytrn, mtrns, cip = cip, cmg = True)
+            taa = ReadDataSpn(fdanm0+'ptempa.', 'thetao', yaa, ytrna, ytrnb, dytrn, mtrns)
+            saa = ReadDataSpn(fdanm0+'sala.', 'so', yaa, ytrna, ytrnb, dytrn, mtrns)
+            tpa, ipa = ReadDataSpnPtb(fnameptb, yaa, ytrna, ytrnb, dytrn, mtrns, cip = cip, cmg = True)
+            if delty == -9999:
+                yab = ya(ybgn, ybgnr = ybgnr, yendr = yendr, ybgnt = ybgnt, yendt = yendt)
+            else:
+                # yab = ybgn+delty
+                yab = ya(ybgn+delty, ybgnr = ytrna, yendr = ytrnb-1, ybgnt = ytrna)        
+            tab = ReadDataSpn(fdanm0+'ptempa.', 'thetao', yab, ytrna, ytrnb, dytrn, mtrns)
+            sab = ReadDataSpn(fdanm0+'sala.', 'so', yab, ytrna, ytrnb, dytrn, mtrns)
+            tpb, ipb = ReadDataSpnPtb(fnameptb, yab, ytrna, ytrnb, dytrn, mtrns, cip = cip, cmg = True)
 
-    print(ybgn)
-    for year in range(ybgn, yend+1):        
-        if delty == -9999:
-            yac = ya(year+1, ybgnr = ybgnr, yendr = yendr, ybgnt = ybgnt, yendt = yendt)
-        else:
-            # yac = year+1+delty
-            yac = ya(year+1+delty, ybgnr = ytrna, yendr = ytrnb-1, ybgnt = ytrna)         
-        print(year, yac-1)
-        tac = ReadDataSpn(fdanm0+'ptempa.', 'thetao', yac, ytrna, ytrnb, dytrn, mtrns)
-        sac = ReadDataSpn(fdanm0+'sala.', 'so', yac, ytrna, ytrnb, dytrn, mtrns)
-        tpc, ipc = ReadDataSpnPtb(fnameptb, yac, ytrna, ytrnb, dytrn, mtrns, cip = cip, cmg = True)            
+            print(ybgn)
+            for year in range(ybgn, yend+1):        
+                if delty == -9999:
+                    yac = ya(year+1, ybgnr = ybgnr, yendr = yendr, ybgnt = ybgnt, yendt = yendt)
+                else:
+                    # yac = year+1+delty
+                    yac = ya(year+1+delty, ybgnr = ytrna, yendr = ytrnb-1, ybgnt = ytrna)         
+                print(year, yac-1)
+                tac = ReadDataSpn(fdanm0+'ptempa.', 'thetao', yac, ytrna, ytrnb, dytrn, mtrns)
+                sac = ReadDataSpn(fdanm0+'sala.', 'so', yac, ytrna, ytrnb, dytrn, mtrns)
+                tpc, ipc = ReadDataSpnPtb(fnameptb, yac, ytrna, ytrnb, dytrn, mtrns, cip = cip, cmg = True)            
         
-        t = np.ma.vstack((taa[-1:]+tt[-1:], tab+tt, tac[:1]+tt[:1])) + dtc
-        s = np.ma.vstack((saa[-1:]+st[-1:], sab+st, sac[:1]+st[:1])) + dsc
-        tp = np.ma.vstack((tpa[-1:], tpb, tpc[:1])) 
-        ip = np.ma.vstack((ipa[-1:], ipb, ipc[:1]))                 
+                t = np.ma.vstack((taa[-1:]+tt[-1:], tab+tt, tac[:1]+tt[:1])) + dtc
+                s = np.ma.vstack((saa[-1:]+st[-1:], sab+st, sac[:1]+st[:1])) + dsc
+                tp = np.ma.vstack((tpa[-1:], tpb, tpc[:1])) 
+                ip = np.ma.vstack((ipa[-1:], ipb, ipc[:1]))                 
 
-        # tp = vf.vfill(tp, lon, lat, msk)  
-        # ip = vf.vfill(ip, lon, lat, msk)  
+                # tp = vf.vfill(tp, lon, lat, msk)  
+                # ip = vf.vfill(ip, lon, lat, msk)  
+                
+                sst = t[:,0]
+                sss = s[:,0]
+                sstptb = sst[:,np.newaxis] + tp
+                # sst[sst < sstmin] = sstmin
+                # sst[(sst.data<sstmin)*(msk==1)] = sstmin
+                # sstmin = mf * sss.data
+                tmin = ptc.t2pott(mf*s.data-nf*depth[:,np.newaxis,np.newaxis], s.data, p0)
+                sstmin = tmin[:,0]
+                sstptbmin = np.tile(sstmin[:,np.newaxis], (1,50,1,1))
 
-        sst = t[:,0]
-        sss = s[:,0]
-        sstptb = sst[:,np.newaxis] + tp
-        # sst[sst < sstmin] = sstmin
-        # sst[(sst.data<sstmin)*(msk==1)] = sstmin
-        # sstmin = mf * sss.data
-        tmin = ptc.t2pott(mf*s.data-nf*depth[:,np.newaxis,np.newaxis], s.data, p0)
-        sstmin = tmin[:,0]
-        sstptbmin = np.tile(sstmin[:,np.newaxis], (1,50,1,1))
+                if sityp == 'default':
+                    sicptb = sio[:,np.newaxis] + ip
+                else:        
+                    sio = np.maximum(np.minimum(0.5*(-bc-np.sqrt(np.maximum(bc*bc-4*ac*(cc-sst), 0.)))/ac, 1), 0)
+                    sio[sst>cc] = 0.
+                    sio[bc*bc-4*ac*(cc-sst) < 0.] = 0.                        
+                    msk0 = 1-sio.mask.astype(float)            
+                    sio = sio.data*msk0
+                    sio = np.ma.masked_array(sio, mask = (sst.mask))
 
-        if sityp == 'default':
-            sicptb = sio[:,np.newaxis] + ip
-        else:        
-            sio = np.maximum(np.minimum(0.5*(-bc-np.sqrt(np.maximum(bc*bc-4*ac*(cc-sst), 0.)))/ac, 1), 0)
-            sio[sst>cc] = 0.
-            sio[bc*bc-4*ac*(cc-sst) < 0.] = 0.                        
-            msk0 = 1-sio.mask.astype(float)            
-            sio = sio.data*msk0
-            sio = np.ma.masked_array(sio, mask = (sst.mask))
+                    sicptb = np.maximum(np.minimum(0.5*(-bc[:,np.newaxis]-np.sqrt(np.maximum(bc[:,np.newaxis]*bc[:,np.newaxis]-4*ac[:,np.newaxis]*(cc[:,np.newaxis]-sstptb), 0.)))/ac[:,np.newaxis], 1), 0)
+                    sicptb[sstptb>cc[:,np.newaxis]] = 0.
+                    sicptb[bc[:,np.newaxis]*bc[:,np.newaxis]-4*ac[:,np.newaxis]*(cc[:,np.newaxis]-sstptb) < 0.] = 0.                        
+                    msk0 = 1-sicptb.mask.astype(float)
+                    if sityp == 'nwm':
+                        sio[:,:90] = np.ma.vstack((sic[year-ybgn,-1:,:90],sic[year-ybgn+1,:,:90],sic[year-ybgn+2,:1,:90]))
+                        sicptb[:,:,:90] = sio[:,np.newaxis,:90] + ip[:,:,:90]
+                    sicptb = sicptb.data*msk0
+                    sicptb = np.ma.masked_array(sicptb, mask = (sstptb.mask))                        
+                    ip = sicptb - sio[:,np.newaxis]                                                
+                    
 
-            sicptb = np.maximum(np.minimum(0.5*(-bc[:,np.newaxis]-np.sqrt(np.maximum(bc[:,np.newaxis]*bc[:,np.newaxis]-4*ac[:,np.newaxis]*(cc[:,np.newaxis]-sstptb), 0.)))/ac[:,np.newaxis], 1), 0)
-            sicptb[sstptb>cc[:,np.newaxis]] = 0.
-            sicptb[bc[:,np.newaxis]*bc[:,np.newaxis]-4*ac[:,np.newaxis]*(cc[:,np.newaxis]-sstptb) < 0.] = 0.                        
-            msk0 = 1-sicptb.mask.astype(float)
-            sicptb = sicptb.data*msk0
-            sicptb = np.ma.masked_array(sicptb, mask = (sstptb.mask))
-            ip = sicptb - sio[:,np.newaxis]                
+                sst[(sst.data<sstmin)*(msk==1)] = sstmin[(sst.data<sstmin)*(msk==1)]
+                sst[(sio.data>0.99)*(msk==1)] = sstmin[(sio.data>0.99)*(msk==1)]
 
-        sst[(sst.data<sstmin)*(msk==1)] = sstmin[(sst.data<sstmin)*(msk==1)]
-        sst[(sio.data>0.99)*(msk==1)] = sstmin[(sio.data>0.99)*(msk==1)]
+                sstptb[(sstptb.data<sstptbmin)*(msk==1)] = sstptbmin[(sstptb.data<sstptbmin)*(msk==1)]
+                sstptb[(sicptb.data>0.99)*(msk==1)] = sstptbmin[(sicptb.data>0.99)*(msk==1)]        
 
-        sstptb[(sstptb.data<sstptbmin)*(msk==1)] = sstptbmin[(sstptb.data<sstptbmin)*(msk==1)]
-        sstptb[(sicptb.data>0.99)*(msk==1)] = sstptbmin[(sicptb.data>0.99)*(msk==1)]        
+                tp = sstptb - sst[:,np.newaxis]
+                tp[(sicptb.data>0.)*(msk==1)] = 0.
+                t[(t.data<tmin)*(msk==1)] = tmin[(t.data<tmin)*(msk==1)]
+                t[:,0] = sst
 
-        tp = sstptb - sst[:,np.newaxis]
-        tp[(sicptb.data>0.)*(msk==1)] = 0.
-        t[(t.data<tmin)*(msk==1)] = tmin[(t.data<tmin)*(msk==1)]
-        t[:,0] = sst
-        
-        go.grbts(fodir+dirname+'/ProjD-7.5_1x1_'+str(year)+'.grb2', year, lon, lat, depth, t, s)        
-        go.grbsi(fodir+dirname+'/cobe-sic2_1x1_'+str(year)+'.grb2', year, lon, lat, sio)     
-        go.grbptb(fodir+dirname+'/cobe-sst2_ptb_1x1_'+str(year)+'.grb2', year, lon, lat, tp, kpara =1, prec=0.001)        
-        go.grbptb(fodir+dirname+'/cobe-sic2_ptb_1x1_'+str(year)+'.grb2', year, lon, lat, ip, kpara = 191, prec=0.01)        
+                for fbase in fbases:
+                    outputfile = fodir + dirname + fbase + str(year) + '.grb2'
+                    inputfile = outputfile.replace(varsrv.datausername(), user0)
+                    if renew or (os.path.isfile(outputfile) == False):
+                        if os.path.isfile(outputfile):
+                            subprocess.run('rm '+outputfile, shell=True)
+                        if os.path.isfile(inputfile) * ccp0:
+                            subprocess.run('cp '+inputfile+' '+outputfile, shell=True)
+                        else:
+                            if os.path.isfile(inputfile) * clnk:
+                                subprocess.run('ln -sfn '+inputfile+' '+outputfile, shell=True)                                
+                            else:
+                                if '/ProjD-7.5_1x1_' in outputfile:
+                                    go.grbts(outputfile, year, lon, lat, depth, t, s)
+                                if '/cobe-sic2_1x1_' in outputfile:                                    
+                                    go.grbsi(outputfile, year, lon, lat, sio)                    
+                                if '/cobe-sst2_ptb_1x1_' in outputfile:                                    
+                                    go.grbptb(outputfile, year, lon, lat, tp, kpara =1, prec=0.001)
+                                if '/cobe-sst2_ptb_1x1_' in outputfile:                                    
+                                    go.grbptb(outputfile, year, lon, lat, ip, kpara = 191, prec=0.01)                                            
+                
+                # go.grbts(fodir+dirname+'/ProjD-7.5_1x1_'+str(year)+'.grb2', year, lon, lat, depth, t, s)        
+                # go.grbsi(fodir+dirname+'/cobe-sic2_1x1_'+str(year)+'.grb2', year, lon, lat, sio)     
+                # go.grbptb(fodir+dirname+'/cobe-sst2_ptb_1x1_'+str(year)+'.grb2', year, lon, lat, tp, kpara =1, prec=0.001)        
+                # go.grbptb(fodir+dirname+'/cobe-sic2_ptb_1x1_'+str(year)+'.grb2', year, lon, lat, ip, kpara = 191, prec=0.01)        
+                
+                taa = tab.copy()
+                saa = sab.copy()
+                tpa = tpb.copy()
+                ipa = ipb.copy()
+                
+                tab = tac.copy()
+                sab = sac.copy()
+                tpb = tpc.copy()
+                ipb = ipc.copy()
 
-        taa = tab.copy()
-        saa = sab.copy()
-        tpa = tpb.copy()
-        ipa = ipb.copy()
 
-        tab = tac.copy()
-        sab = sac.copy()
-        tpb = tpc.copy()
-        ipb = ipc.copy()
-
-
-def nwmspn_sss_cbst(dirname, ybgn, yend, ybgnr, yendr, ybgnt = -9999, yendt = -9999, ybgno = 1955, yendo = 2020, ytrna = 1958, ytrnb = 2018, dytrn = 2, mtrns = 5, cbias = True, fodir = varsrv.datadirname()+'/TSE-C/input/', fbias0 = '/data38/theme-C/usijimay/TSE-C/BIAS/FORA-Proj/hs_@v@_bias.1982-2016', fbtrn0 = '/data38/theme-C/usijimay/TSE-C/CMIP_trend/EMS09/ssp245/varname_tospcsprj_scl_10ycutoff_1st_butter_LP_5edge_Omon_EMS09_ssp245_101EM_1x1_1855-2030_r1961-2020.', fdanm0 = '/data38/theme-C/usijimay/TSE-C/IntVrb/EMS09_1855-2030/', delty = -9999):
+def nwmspn_sss_cbst(dirname, ybgn, yend, ybgnr, yendr, ybgnt = -9999, yendt = -9999, ybgno = 1955, yendo = 2020, ytrna = 1958, ytrnb = 2018, dytrn = 2, mtrns = 5, cbias = True, fodir = varsrv.datadirname()+'/TSE-C/input/', fbias0 = varsrv.datadirname()+'/TSE-C/BIAS/FORA-Proj/hs_@v@_bias.1982-2016', fbtrn0 = varsrv.datadirname()+'/TSE-C/CMIP_trend/EMS09/ssp245/varname_tospcsprj_scl_10ycutoff_1st_butter_LP_5edge_Omon_EMS09_ssp245_101EM_1x1_1855-2030_r1961-2020.', fdanm0 = varsrv.datadirname()+'/TSE-C/IntVrb/EMS09_1855-2030/', delty = -9999, renew = False, ccp0 = False, clnk = False, user0 = 'usijimay'):
 
 
     if os.path.isdir(fodir+dirname) == False:
         os.makedirs(fodir+dirname)
 
+    renew0 = renew
+    ccp00 = ccp0
+    clnk0 = clnk
+    for year in range(ybgn, yend+1):
+        outputfile = fodir+dirname+'/ProjD-7.5_sss_1x1.'+str(year)
+        if os.path.isfile(outputfile) == False:
+            renew0 = True
+        inputfile = outputfile.replace(varsrv.datausername(), user0)            
+        if os.path.isfile(inputfile) == False:
+            ccp00 = False
+            clnk0 = False            
 
-    lon, lat, depth, sc = rts.ReadProjClim(ybgnr, yendr, varname = 'so', version=73, cptn = True, cmg = True, cout = True)
-    if cbias:
-        msk = rm.read_mskB()[:52] 
-        fsbias = fbias0.replace('@v@', 's')    
-        nc = netCDF4.Dataset(fsbias, 'r')
-        sb = nc.variables['so'][:]
-        sb = vf.vfill(sb, lon, lat, msk)  
+    if renew0:
+        if ccp00 or clnk0:
+            for year in range(ybgn, yend+1):
+                outputfile = fodir+dirname+'/ProjD-7.5_sss_1x1.'+str(year)                
+                inputfile = outputfile.replace(varsrv.datausername(), user0)                            
+                if os.path.isfile(outputfile):
+                    subprocess.run('rm '+outputfile, shell=True)  
+                if ccp00:
+                    subprocess.run('cp '+inputfile+' '+outputfile, shell=True)
+                else:
+                    subprocess.run('ln -sfn '+inputfile+' '+outputfile, shell=True)
+        else:                        
+            lon, lat, depth, sc = rts.ReadProjClim(ybgnr, yendr, varname = 'so', version=73, cptn = True, cmg = True, cout = True)
+            if cbias:
+                msk = rm.read_mskB()[:52] 
+                fsbias = fbias0.replace('@v@', 's')    
+                nc = netCDF4.Dataset(fsbias, 'r')
+                sb = nc.variables['so'][:]
+                sb = vf.vfill(sb, lon, lat, msk)  
 
-        scbst = cb.clmbst4d(sc+sb) 
-    else:
-        scbst = cb.clmbst4d(sc) 
+                scbst = cb.clmbst4d(sc+sb) 
+            else:
+                scbst = cb.clmbst4d(sc) 
 
-    dsc = scbst[:,0]-sc[:,0]
+            dsc = scbst[:,0]-sc[:,0]
 
-    msk = rm.read_mskB()[0] 
+            msk = rm.read_mskB()[0] 
     
-    st = ReadDataHstClm(fbtrn0.replace('varname', 'so'),     'so',     1850, 1899, cout = True)            
-    print(ybgn)
-    for year in range(ybgn, yend+1):        
-        if delty == -9999:
-            yeara = ya(year, ybgnr = ybgnr, yendr = yendr, ybgnt = ybgnt, yendt = yendt)
-        else:
-            yeara = year+delty
-        print(year, yeara)
-        sa = ReadDataSpn(fdanm0+'sala.', 'so', yeara, ytrna, ytrnb, dytrn, mtrns)
+            st = ReadDataHstClm(fbtrn0.replace('varname', 'so'),     'so',     1850, 1899, cout = True)            
+            print(ybgn)
+            for year in range(ybgn, yend+1):        
+                if delty == -9999:
+                    yeara = ya(year, ybgnr = ybgnr, yendr = yendr, ybgnt = ybgnt, yendt = yendt)
+                else:
+                    yeara = year+delty
+                print(year, yeara)
+                sa = ReadDataSpn(fdanm0+'sala.', 'so', yeara, ytrna, ytrnb, dytrn, mtrns)
         
-        sss = st[:,0] + sa[:,0] + dsc
-        sss = sss.data
-        sss = msk * sss + (1-msk) * 1.e31
-        sss.reshape(-1).astype('<f').tofile(fodir+dirname+'/ProjD-7.5_sss_1x1.'+str(year))
+                sss = st[:,0] + sa[:,0] + dsc
+                sss = sss.data
+                sss = msk * sss + (1-msk) * 1.e31
+ 
+                outputfile = fodir+dirname+'/ProjD-7.5_sss_1x1.'+str(year)                
+                inputfile = outputfile.replace(varsrv.datausername(), user0)
+                if renew or (os.path.isfile(outputfile) == False):
+                    if os.path.isfile(outputfile):
+                        subprocess.run('rm '+outputfile, shell=True)
+                    if os.path.isfile(inputfile) * ccp0:
+                        subprocess.run('cp '+inputfile+' '+outputfile, shell=True)
+                    else:
+                        if os.path.isfile(inputfile) * clnk:
+                            subprocess.run('ln -sfn '+inputfile+' '+outputfile, shell=True)                                
+                        else:               
+                            sss.reshape(-1).astype('<f').tofile(outputfile)
 
 
 def ya(year, ybgnr = 1961, yendr = 2020, ybgnt = -9999, yendt = -9999):
@@ -698,8 +873,8 @@ if __name__ == '__main__':
 # dirname = 'SPN_BIAS/FORA-Proj_5514'; ybgn = 1850; yend = 1957; ybgnr = 1955; yendr = 2014; ybgnt = 1850; yendt = -9999; ytrna = 1955: ytrnb = 2015
 # spn_tssiptb_cbst(dirname, ybgn, yend, ybgnr, yendr, ybgnt = ybgnt, yendt = yendt, ytrna = ytrna, ytrnb = ytrnb)
 # dirname = 'SPN_BIAS/FORA-Proj_6120_5525_dy1'; ybgn = 1845; yend = 1961; ybgnr = 1961; yendr = 2020; ybgnt =1961; yendt = -9999; ytrna = 1961; ytrnb = 2021; ybgno = 9999; dytrn = 1; mtrns = 1
-# fbtrn0 = '/data38/theme-C/usijimay/TSE-C/CMIP_trend/EMS09/ssp245/varname_tospcsprj_scl_10ycutoff_1st_butter_LP_5edge_Omon_EMS09_ssp245_101EM_1x1_1855-2025_r1961-2020.'
-# fdanm0 = '/data38/theme-C/usijimay/TSE-C/IntVrb/EMS09_1855-2025/'
+# fbtrn0 = varsrv.datadirname()+'/TSE-C/CMIP_trend/EMS09/ssp245/varname_tospcsprj_scl_10ycutoff_1st_butter_LP_5edge_Omon_EMS09_ssp245_101EM_1x1_1855-2025_r1961-2020.'
+# fdanm0 = varsrv.datadirname()+'/TSE-C/IntVrb/EMS09_1855-2025/'
 # spn_tssiptb_cbst(dirname, ybgn, yend, ybgnr, yendr, ybgnt = ybgnt, yendt = yendt, ybgno = ybgno, ytrna = ytrna, ytrnb = ytrnb, dytrn=dytrn, mtrns = mtrns, fbtrn0=fbtrn0, fdanm0 = fdanm0)
 
 

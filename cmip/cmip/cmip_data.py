@@ -3,38 +3,39 @@ import sys
 import numpy as np
 import netCDF4
 import socket
+sys.path.append(os.path.dirname(os.path.abspath(__file__))+"/../../machine")
+import varsrv
 
+def datadirbase(regrid = True, mipera = 6, crpublic = False, vartyp = 'O', user = varsrv.datausername()):
 
-def datadirbase(regrid = True, mipera = 6, crpublic = False, vartyp = 'O'):
-    # sys.path.append("../../machine")
-    sys.path.append(os.path.dirname(os.path.abspath(__file__))+"/../../machine")
-    import varsrv
     if regrid:
-        dirbase = varsrv.datadirname()+'/CMIP/regrid/woa1x1/CMIP'+str(mipera)+'/'
+        dirbase = varsrv.datadirname(user = user)+'/CMIP/regrid/woa1x1/CMIP'+str(mipera)+'/'
         if crpublic:
             if (vartyp[0] == 'O') or (vartyp[0] == 'o') or (vartyp[0] == 'S') or (vartyp[0] == 's'):
                 dirbase='/Public/CMIPs/regrid/CMIP6/100deg-360x180/'            
             else:
                 dirbase='/Public/CMIPs/regrid/CMIP6/250deg-144x73/'            
     else:
-        if 'asteroid' in socket.gethostname():            
+        # if 'asteroid' in socket.gethostname():
+        if 'artemis' in socket.gethostname():                        
             dirbase = '/Public/CMIPs/CMIP'+str(mipera)+'/'
         elif 'glb' in socket.gethostname():
             dirbase = '/net/NasB2019/NasB2019_2/cmip/CMIP6_old/'
 
+        # # if 'asteroid' in socket.gethostname():
+        # if 'artemis' in socket.gethostname():
+        #     if regrid:
+        #         # dirbase='/Public/CMIPs/regrid/CMIP6/100deg-360x180/'
+        #         dirbase = '/data16/theme-C/usijimay/CMIP/regrid/woa1x1/CMIP6/'
+        #     else:
+        #         dirbase='/Public/CMIPs/CMIP6/'                 
+        # elif 'glb' in socket.gethostname():
+        #     if regrid:
+        #         dirbase = '/nas/personal/usijimay/CMIP/regrid/woa1x1/CMIP6/'
+        #     else:
+        #         dirbase = '/net/NasB2019/NasB2019_2/cmip/CMIP6_old/'
 
-        if 'asteroid' in socket.gethostname():
-            if regrid:
-                # dirbase='/Public/CMIPs/regrid/CMIP6/100deg-360x180/'
-                dirbase = '/data38/theme-C/usijimay/CMIP/regrid/woa1x1/CMIP6/'
-            else:
-                dirbase='/Public/CMIPs/CMIP6/'                 
-        elif 'glb' in socket.gethostname():
-            if regrid:
-                dirbase = '/nas/personal/usijimay/CMIP/regrid/woa1x1/CMIP6/'
-            else:
-                dirbase = '/net/NasB2019/NasB2019_2/cmip/CMIP6_old/'
-
+                
     return dirbase
 
 def modeldir(varname, model, expid, dirbase = '',  regrid = False, mipera = 6, interval = 'mon'):

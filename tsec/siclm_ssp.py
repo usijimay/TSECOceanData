@@ -1,5 +1,6 @@
 import os
 import sys
+import subprocess
 import numpy as np
 import netCDF4 
 tsdir = os.path.dirname(os.path.abspath(__file__)) + '/'
@@ -13,7 +14,8 @@ sys.path.append(tsdir+"../obs")
 import obs.read_sst_module as rs
 import obs.read_ts_module as rts
 sys.path.append(tsdir+"../cmip")
-# import cmip.cmip_data as cd
+import cmip.cmip_data as cd
+import cmip.configulations as cc
 # import var2d_eof_em_em_out as vout
 import siareascl as sias
 import esms_user as em    
@@ -63,135 +65,211 @@ fbias0 = '/data38/theme-C/usijimay/TSE-C/BIAS/FORA-Proj/hs_@v@_bias.1982-2016'
 # ybgn = 2021; yend = 2100; ybgnp = 1995; yendp = 2095; ycedgp = 5; ybgnr = 1961; yendr = 2020; ybgnr2 = 1995; yendr2 = 2014
 ybgn = 2021; yend = 2100; ybgnp = 1995; yendp = 2095; ycedgp = 5; ybgnr = 1961; yendr = 2020; ybgnr2 = 2005; yendr2 = 2014
 fnameice = ''; fnameirs = ''
-def MultiModel(models, scenario, esmsem, ybgn, yend, ybgnp, yendp, ybgnr, yendr, ycedgp = 5, ybgnr2 = 1995, yendr2 = 2014, cbias = True, fbias0 = '/data38/theme-C/usijimay/TSE-C/BIAS/FORA-Proj/hs_@v@_bias.1982-2016', fnameice = '', fnameirs = '', sstmin = -1.85, clp = True, lpt = 'butter', order=1, coy = 10., cscl = False, modelscls = [], mrcmod = True, nesmem0 = 0, cem = True):
+def MultiModel(models, scenario, esmsem, ybgn, yend, ybgnp, yendp, ybgnr, yendr, ycedgp = 5, ybgnr2 = 1995, yendr2 = 2014, cbias = True, fbias0 = '/data38/theme-C/usijimay/TSE-C/BIAS/FORA-Proj/hs_@v@_bias.1982-2016', fnameice = '', fnameirs = '', sstmin = -1.85, clp = True, lpt = 'butter', order=1, coy = 10., cscl = False, modelscls = [], mrcmod = True, nesmem0 = 0, cem = True, renew = False, ccp0 = False, clnk = False, user0 = 'usijimay'):
 
     if cscl:
-        MultiModelScl(models, scenario, esmsem, ybgn, yend, ybgnp, yendp, ybgnr, yendr, ycedgp = ycedgp, ybgnr2 = ybgnr2, yendr2 = yendr2, cbias = cbias, fbias0 = fbias0, fnameice = fnameice, fnameirs = fnameirs, sstmin = sstmin, clp = clp, lpt = lpt, order=order, coy = coy, cscl = cscl, modelscls = modelscls, nesmem0 = nesmem0, cem = cem, mrcmod = mrcmod)    
+        MultiModelScl(models, scenario, esmsem, ybgn, yend, ybgnp, yendp, ybgnr, yendr, ycedgp = ycedgp, ybgnr2 = ybgnr2, yendr2 = yendr2, cbias = cbias, fbias0 = fbias0, fnameice = fnameice, fnameirs = fnameirs, sstmin = sstmin, clp = clp, lpt = lpt, order=order, coy = coy, cscl = cscl, modelscls = modelscls, nesmem0 = nesmem0, cem = cem, mrcmod = mrcmod, renew = renew, ccp0 = ccp0, clnk = clnk, user0 = user0)    
     else:            
         for model in models:
             fbtrn0 = e2cs.outputbase(model, scenario, esmsem[model], 'thetao', ybgnp, yendp, ybgnr2, yendr2, ycedgp = ycedgp, cscl = cscl, clp = clp, lpt = lpt, order=order, coy = coy).replace('thetao', 'varname')
-            ssp_tssi_clm_cbst(model, scenario, esmsem[model], ybgn, yend, ybgnr, yendr, ybgnr2 = ybgnr2, yendr2 = yendr2, cbias = cbias, fbias0 = fbias0, fbtrn0 = fbtrn0, fnameice = fnameice, fnameirs = fnameirs, clp = clp, lpt = lpt, order=order, coy = coy, esmsem = esmsem, mrcmod = mrcmod, modelscls = modelscls)
+            ssp_tssi_clm_cbst(model, scenario, esmsem[model], ybgn, yend, ybgnr, yendr, ybgnr2 = ybgnr2, yendr2 = yendr2, cbias = cbias, fbias0 = fbias0, fbtrn0 = fbtrn0, fnameice = fnameice, fnameirs = fnameirs, clp = clp, lpt = lpt, order=order, coy = coy, esmsem = esmsem, mrcmod = mrcmod, modelscls = modelscls, cscl = cscl, renew = renew, ccp0 = ccp0, clnk = clnk, user0 = user0)
 
 
-def MultiModelScl(models, scenario, esmsem, ybgn, yend, ybgnp, yendp, ybgnr, yendr, ycedgp = 5, ybgnr2 = 1995, yendr2 = 2014, cbias = True, fbias0 = '/data38/theme-C/usijimay/TSE-C/BIAS/FORA-Proj/hs_@v@_bias.1982-2016', fnameice = '', fnameirs = '', sstmin = -1.85, clp = True, lpt = 'butter', order=1, coy = 10., cscl = True, mrcmod = True, modelscls = [], nesmem0 = 0, cem = True):
+def MultiModelScl(models, scenario, esmsem, ybgn, yend, ybgnp, yendp, ybgnr, yendr, ycedgp = 5, ybgnr2 = 1995, yendr2 = 2014, cbias = True, fbias0 = '/data38/theme-C/usijimay/TSE-C/BIAS/FORA-Proj/hs_@v@_bias.1982-2016', fnameice = '', fnameirs = '', sstmin = -1.85, clp = True, lpt = 'butter', order=1, coy = 10., cscl = True, mrcmod = True, modelscls = [], nesmem0 = 0, cem = True, renew = False, ccp0 = False, clnk = False, user0 = 'usijimay'):
 
-    lon, lat, depth, tc = rts.ReadProjClim(ybgnr, yendr, varname = 'thetao', version=73, cptn = True, cmg = True, cout = True)
-    lon, lat, depth, sc = rts.ReadProjClim(ybgnr, yendr, varname = 'so', version=73, cptn = True, cmg = True, cout = True)
-    sstc = tc[:,0]
-    sssc = sc[:,0]
-    if cbias:
-        msk = rm.read_mskB()[0] 
-        ftbias = fbias0.replace('@v@', 't')
-        nc = netCDF4.Dataset(ftbias, 'r')
-        tb = nc.variables['thetao'][:]
-        sstb = tb[:,0]
-        sstb = vf.vfill(sstb, lon, lat, msk)  
-        fsbias = fbias0.replace('@v@', 's')    
-        nc = netCDF4.Dataset(fsbias, 'r')
-        sb = nc.variables['so'][:]
-        sssb = sb[:,0]
-        sssb = vf.vfill(sssb, lon, lat, msk)  
 
-        sstcbst = cb.clmbst3d(sstc+sstb) 
-        ssscbst = cb.clmbst3d(sssc+sssb) 
-    else:
-        sstcbst = cb.clmbst3d(sstc) 
-        ssscbst = cb.clmbst3d(sssc) 
+    renew0 = renew
+    ccp00 = ccp0
+    clnk0 = clnk
 
-    dtc = sstcbst-sstc
-    dsc = ssscbst-sssc
-
-    msk = rm.read_mskB()[0]
-    if cscl or mrcmod:
-        if np.size(modelscls) == 0:
-            modelscls = models.copy()
-        sisclsmm, sisclnmm = sias.MultiModelMean(modelscls, scenario, esmsem, ybgn, yend, ybgnr2, yendr2, varname = 'siconc', clp = clp, lpt = lpt, order=order, coy = coy)        
-        if mrcmod*('MIROC6' in modelscls):
-            modelsclmrcmods = modelscls.copy()
-            modelsclmrcmods.remove('MIROC6')                  
-            sisclsmm, dummy = sias.MultiModelMean(modelscls, scenario, esmsem, ybgn, yend, ybgnr2, yendr2, varname = 'siconc', clp = clp, lpt = lpt, order=order, coy = coy)       
-
-    lon, lat, sstr = rs.read_COBESST2_clim(ybgnr2, yendr2, cmg = True)
-    # sstr = vf.vfill(sstr, lon, lat, msk)  
-    lon, lat, sicr = rs.read_COBESST2_clim(ybgnr2, yendr2, filename = fnameice, varname = 'siconc', cmg = True)    
-    # sicr = vf.vfill(sicr, lon, lat, msk)  
-    area = msk * np.cos(np.deg2rad(np.array(lat)))[:,np.newaxis]
-    siarsr = np.sum(sicr.T[:,:90].data.T * area[:90], axis=(-2,-1))
-    siarnr = np.sum(sicr.T[:,90:].data.T * area[90:], axis=(-2,-1))
-                
-    # nesmem = 0
-    nesmem = nesmem0
     nms = np.size(models)
     if cem:
-        nms = nms + 1
+        nms = nms + 1    
     for nm in range(nms):
-        if nm == np.size(models):            
-            fbtrn0 = e2cs.outputbaseEM(modelscls, scenario, nesmem, 'thetao', ybgnp, yendp, ybgnr2, yendr2, ycedgp = ycedgp, cscl = cscl, clp = clp, lpt = lpt, order=order, coy = coy).replace('thetao', 'varname')
-            sisclsm = sisclsmm.copy()
-            sisclnm = sisclnmm.copy()            
-        else:
-            model = models[nm]            
-            esms = esmsem[model]        
-            fbtrn0 = e2cs.outputbase(model, scenario, esms, 'thetao', ybgnp, yendp, ybgnr2, yendr2, ycedgp = ycedgp, cscl = cscl, clp = clp, lpt = lpt, order=order, coy = coy).replace('thetao', 'varname')
-            if nesmem0 == 0:
-                nesmem += np.size(esms)
-            
-            if cscl:
-                sisclsm = sisclsmm.copy()
-                sisclnm = sisclnmm.copy()
+        for year in range(ybgn, yend+1):
+            if nm == np.size(models):
+                if np.size(modelscls) == 0:
+                    modelscls = models.copy()                
+                ofclm = outputbaseEM(modelscls, scenario, nesmem, 'siconc', ybgnr2, yendr2, cscl = cscl, clp = clp, lpt = lpt, order=order, coy = coy) + str(year)
             else:
-                sisclsm, sisclnm = sias.siscales(model, scenario, ybgn, yend, ybgnr2, yendr2, varname = 'siconc', esms = esms, clp = clp, lpt = lpt, order=order, coy = coy)       
-                if mrcmod*(model == 'MIROC6'):
-                    sisclsm = sisclsmm.copy()                
+                model = models[nm]
+                esms = esmsem[model]                        
+                ofclm = outputbase(model, scenario, esms, 'siconc', ybgnr2, yendr2, cscl = cscl, clp = clp, lpt = lpt, order=order, coy = coy) + str(year)
+                ifclm = ofclm.replace(cc.TSECCMIPTrndDir(), cc.TSECCMIPTrndDir(user=user0))
+            if os.path.isfile(ofclm) == False:
+                renew0 = True
+            if os.path.isfile(ifclm) == False:
+                ccp00 = False
+                clnk0 = False                            
+                
+            ofcef = ofclm.replace('siconc', 'siconcn_cef')
+            ifcef = ifclm.replace('siconc', 'siconcn_cef')            
+            
+            if os.path.isfile(ofcef) == False:
+                renew0 = True
+            if os.path.isfile(ifcef) == False:
+                ccp00 = False
+                clnk0 = False                            
+
+    if renew0:
+        if ccp00 or clnk0:
+            for nm in range(nms):
+                for year in range(ybgn, yend+1):
+                    if nm == np.size(models):
+                        if np.size(modelscls) == 0:
+                            modelscls = models.copy()                
+                        ofclm = outputbaseEM(modelscls, scenario, nesmem, 'siconc', ybgnr2, yendr2, cscl = cscl, clp = clp, lpt = lpt, order=order, coy = coy) + str(year)
+                    else:
+                        model = models[nm]
+                        esms = esmsem[model]                        
+                        ofclm = outputbase(model, scenario, esms, 'siconc', ybgnr2, yendr2, cscl = cscl, clp = clp, lpt = lpt, order=order, coy = coy) + str(year)
+                    ifclm = ofclm.replace(cc.TSECCMIPTrndDir(), cc.TSECCMIPTrndDir(user=user0))
+                
+                    ofcef = ofclm.replace('siconc', 'siconcn_cef')
+                    ifcef = ifclm.replace('siconc', 'siconcn_cef')                
+                    if os.path.isfile(ofclm):
+                        subprocess.run('rm '+ofclm, shell=True)
+                    if os.path.isfile(ofcef):
+                        subprocess.run('rm '+ofcef, shell=True)
+                    if ccp00:
+                        subprocess.run('cp '+ifclm+' '+ofclm, shell=True)
+                        subprocess.run('cp '+ifcef+' '+ofcef, shell=True)
+                    else:
+                        subprocess.run('ln -sfn '+ifclm+' '+ofclm, shell=True)
+                        subprocess.run('ln -sfn '+ifcef+' '+ofcef, shell=True)
+        else:                
+            lon, lat, depth, tc = rts.ReadProjClim(ybgnr, yendr, varname = 'thetao', version=73, cptn = True, cmg = True, cout = True)
+            lon, lat, depth, sc = rts.ReadProjClim(ybgnr, yendr, varname = 'so', version=73, cptn = True, cmg = True, cout = True)
+            sstc = tc[:,0]
+            sssc = sc[:,0]
+            if cbias:
+                msk = rm.read_mskB()[0] 
+                ftbias = fbias0.replace('@v@', 't')
+                nc = netCDF4.Dataset(ftbias, 'r')
+                tb = nc.variables['thetao'][:]
+                sstb = tb[:,0]
+                sstb = vf.vfill(sstb, lon, lat, msk)  
+                fsbias = fbias0.replace('@v@', 's')    
+                nc = netCDF4.Dataset(fsbias, 'r')
+                sb = nc.variables['so'][:]
+                sssb = sb[:,0]
+                sssb = vf.vfill(sssb, lon, lat, msk)  
+                
+                sstcbst = cb.clmbst3d(sstc+sstb) 
+                ssscbst = cb.clmbst3d(sssc+sssb) 
+            else:
+                sstcbst = cb.clmbst3d(sstc) 
+                ssscbst = cb.clmbst3d(sssc) 
+                
+            dtc = sstcbst-sstc
+            dsc = ssscbst-sssc
+
+            msk = rm.read_mskB()[0]
+            if cscl or mrcmod:
+                if np.size(modelscls) == 0:
+                    modelscls = models.copy()
+                sisclsmm, sisclnmm = sias.MultiModelMean(modelscls, scenario, esmsem, ybgn, yend, ybgnr2, yendr2, varname = 'siconc', clp = clp, lpt = lpt, order=order, coy = coy)        
+                if mrcmod*('MIROC6' in modelscls):
+                    modelsclmrcmods = modelscls.copy()
+                    modelsclmrcmods.remove('MIROC6')                  
+                    sisclsmm, dummy = sias.MultiModelMean(modelscls, scenario, esmsem, ybgn, yend, ybgnr2, yendr2, varname = 'siconc', clp = clp, lpt = lpt, order=order, coy = coy)       
+
+            lon, lat, sstr = rs.read_COBESST2_clim(ybgnr2, yendr2, cmg = True)
+            # sstr = vf.vfill(sstr, lon, lat, msk)  
+            lon, lat, sicr = rs.read_COBESST2_clim(ybgnr2, yendr2, filename = fnameice, varname = 'siconc', cmg = True)    
+            # sicr = vf.vfill(sicr, lon, lat, msk)  
+            area = msk * np.cos(np.deg2rad(np.array(lat)))[:,np.newaxis]
+            siarsr = np.sum(sicr.T[:,:90].data.T * area[:90], axis=(-2,-1))
+            siarnr = np.sum(sicr.T[:,90:].data.T * area[90:], axis=(-2,-1))
+            
+            # nesmem = 0
+            nesmem = nesmem0
+            # nms = np.size(models)
+            # if cem:
+            #     nms = nms + 1
+            for nm in range(nms):
+                if nm == np.size(models):            
+                    fbtrn0 = e2cs.outputbaseEM(modelscls, scenario, nesmem, 'thetao', ybgnp, yendp, ybgnr2, yendr2, ycedgp = ycedgp, cscl = cscl, clp = clp, lpt = lpt, order=order, coy = coy).replace('thetao', 'varname')
+                    sisclsm = sisclsmm.copy()
+                    sisclnm = sisclnmm.copy()            
+                else:
+                    model = models[nm]            
+                    esms = esmsem[model]        
+                    fbtrn0 = e2cs.outputbase(model, scenario, esms, 'thetao', ybgnp, yendp, ybgnr2, yendr2, ycedgp = ycedgp, cscl = cscl, clp = clp, lpt = lpt, order=order, coy = coy).replace('thetao', 'varname')
+                    if nesmem0 == 0:
+                        nesmem += np.size(esms)
+            
+                    if cscl:
+                        sisclsm = sisclsmm.copy()
+                        sisclnm = sisclnmm.copy()
+                    else:
+                        sisclsm, sisclnm = sias.siscales(model, scenario, ybgn, yend, ybgnr2, yendr2, varname = 'siconc', esms = esms, clp = clp, lpt = lpt, order=order, coy = coy)       
+                        if mrcmod*(model == 'MIROC6'):
+                            sisclsm = sisclsmm.copy()                
 
 
     
-        a1 = -0.5*np.ones(12); a0 = -2.0*np.ones(12)
-        c1 = -1.85-a1; c0 = -0.5*np.ones(12)            
-        for m in range(12):
-            a00, c00 = np.polyfit(sicr[m,90:][0.<sicr[m,90:]]**2, sstr[m,90:][0<sicr[m,90:]], 1)
-            a1[m] = a00
-            a0[m] = a00
-            c1[m] = c00
-            c0[m] = c00
+                a1 = -0.5*np.ones(12); a0 = -2.0*np.ones(12)
+                c1 = -1.85-a1; c0 = -0.5*np.ones(12)            
+                for m in range(12):
+                    a00, c00 = np.polyfit(sicr[m,90:][0.<sicr[m,90:]]**2, sstr[m,90:][0<sicr[m,90:]], 1)
+                    a1[m] = a00
+                    a0[m] = a00
+                    c1[m] = c00
+                    c0[m] = c00
+                    
+                # a1, a0, c1, c0 = opt_ac(sstr[:,90:], area[90:], siarnr, a10 = a1, a00 = a0, c10 = c1, c00 = c0)
+                # sic = sst2sic(sstr[:,90:], a1, a0, c1, c0, a1+c1)                
             
-        # a1, a0, c1, c0 = opt_ac(sstr[:,90:], area[90:], siarnr, a10 = a1, a00 = a0, c10 = c1, c00 = c0)
-        # sic = sst2sic(sstr[:,90:], a1, a0, c1, c0, a1+c1)                
-            
-        # a1 = -0.5*np.ones(12); a0 = -2.0*np.ones(12)
-        # c1 = -1.85-a1; c0 = -0.5*np.ones(12)
-        for year in range(ybgn, yend+1):                    
-            tt = ReadDataHst(fbtrn0.replace('varname', 'thetao'), 'thetao', year)
-            st = ReadDataHst(fbtrn0.replace('varname', 'so'), 'so', year)
-            sst = tt[:,0] + dtc
-            sss = st[:,0] + dsc
+                # a1 = -0.5*np.ones(12); a0 = -2.0*np.ones(12)
+                # c1 = -1.85-a1; c0 = -0.5*np.ones(12)
+                for year in range(ybgn, yend+1):
+                    if nm == np.size(models):                        
+                        ofclm = outputbaseEM(modelscls, scenario, nesmem, 'siconc', ybgnr2, yendr2, cscl = cscl, clp = clp, lpt = lpt, order=order, coy = coy) + str(year)
+                    else:
+                        ofclm = outputbase(model, scenario, esms, 'siconc', ybgnr2, yendr2, cscl = cscl, clp = clp, lpt = lpt, order=order, coy = coy) + str(year)
 
-            a1, a0, c1, c0 = opt_ac(sst[:,90:], area[90:], siarnr*np.minimum(sisclnm[year-ybgn], 1), a10 = a1, a00 = a0, c10 = c1, c00 = c0, csss = True, sss = sss[:,90:])
-            sicn = sst2sic(sst[:,90:], a1, a0, c1, c0, a1+c1)
-            for m in range(12):            
-                if sisclsm[year-ybgn,m] > 1.e-2:
-                    lon, lat, sics = sr.read_retreat_1000(int(1.e3*np.minimum(sisclsm[year-ybgn,m],1)), ybgn = ybgnr2, yend = yendr2, cmg = True)
-                else:
-                    lon, lat, sics = sr.read_retreat_1000(10, ybgn = ybgnr2, yend = yendr2, cmg = True)
-                    sics = sisclsm[year-ybgn,m]/1.e-2*sics                    
+                    ifclm = ofclm.replace(cc.TSECCMIPTrndDir(), cc.TSECCMIPTrndDir(user=user0))                        
+                    ofcef = ofclm.replace('siconc', 'siconcn_cef')
+                    ifcef = ifclm.replace('siconc', 'siconcn_cef')
 
-                if m == 0:
-                    sic = sics[m:m+1]
-                else:
-                    sic = np.ma.vstack((sic, sics[m:m+1]))
+                    if renew or (os.path.isfile(ofclm) == False) or (os.path.isfile(ofcef) == False):
+                        if os.path.isfile(ofclm):
+                            subprocess.run('rm '+ofclm, shell=True)
+                        if os.path.isfile(ofcef):
+                            subprocess.run('rm '+ofcef, shell=True)
+                        if os.path.isfile(ifclm) * os.path.isfile(ifcef) * ccp0:
+                            subprocess.run('cp '+ifclm+' '+ofclm, shell=True)
+                            subprocess.run('cp '+ifcef+' '+ofcef, shell=True)
+                        else:
+                            if os.path.isfile(ifclm) * os.path.isfile(ifcef) * clnk:
+                                subprocess.run('ln -sfn '+ifclm+' '+ofclm, shell=True)
+                                subprocess.run('ln -sfn '+ifcef+' '+ofcef, shell=True)          
+                            else:                                                
+                                tt = ReadDataHst(fbtrn0.replace('varname', 'thetao'), 'thetao', year)
+                                st = ReadDataHst(fbtrn0.replace('varname', 'so'), 'so', year)
+                                sst = tt[:,0] + dtc
+                                sss = st[:,0] + dsc
+                    
+                                a1, a0, c1, c0 = opt_ac(sst[:,90:], area[90:], siarnr*np.minimum(sisclnm[year-ybgn], 1), a10 = a1, a00 = a0, c10 = c1, c00 = c0, csss = True, sss = sss[:,90:])
+                                sicn = sst2sic(sst[:,90:], a1, a0, c1, c0, a1+c1)
+                                for m in range(12):            
+                                    if sisclsm[year-ybgn,m] > 1.e-2:
+                                        lon, lat, sics = sr.read_retreat_1000(int(1.e3*np.minimum(sisclsm[year-ybgn,m],1)), ybgn = ybgnr2, yend = yendr2, cmg = True)
+                                    else:
+                                        lon, lat, sics = sr.read_retreat_1000(10, ybgn = ybgnr2, yend = yendr2, cmg = True)
+                                        sics = sisclsm[year-ybgn,m]/1.e-2*sics                    
+                            
+                                    if m == 0:
+                                        sic = sics[m:m+1]
+                                    else:
+                                        sic = np.ma.vstack((sic, sics[m:m+1]))
         
-            sic[:,90:] = sicn
-
-            if nm == np.size(models):                        
-                ofclm = outputbaseEM(modelscls, scenario, nesmem, 'siconc', ybgnr2, yendr2, cscl = cscl, clp = clp, lpt = lpt, order=order, coy = coy) + str(year)
-            else:
-                ofclm = outputbase(model, scenario, esms, 'siconc', ybgnr2, yendr2, cscl = cscl, clp = clp, lpt = lpt, order=order, coy = coy) + str(year)
-                
-            ofcef = ofclm.replace('siconc', 'siconcn_cef')
-            print(ofclm)
-            ncw.write_woa1x1_3d(ofclm, 1.+np.arange(12), lon, lat, sic, 'siconc')
-            print(ofcef)
-            np.array([a1, a0, c1, c0]).reshape(-1).astype('<f').tofile(ofcef)
+                                sic[:,90:] = sicn                    
+                                print(ofclm)
+                                ncw.write_woa1x1_3d(ofclm, 1.+np.arange(12), lon, lat, sic, 'siconc')
+                                print(ofcef)
+                                np.array([a1, a0, c1, c0]).reshape(-1).astype('<f').tofile(ofcef)
             
 
 
@@ -200,93 +278,151 @@ def MultiModelScl(models, scenario, esmsem, ybgn, yend, ybgnp, yendp, ybgnr, yen
 # fbtrn0 = '/data38/theme-C/usijimay/TSE-C/CMIP_trend/CESM2/ssp126/varname_tospcsprj_10ycutoff_1st_butter_LP_5edge_Omon_CESM2_ssp126_r001-011i1p1f1_004EM_1x1_1995-2095_r1995-2014.'
 # clp = True; lpt = 'butter'; order=1; coy = 10.
 # nwmspn_tssiptb_cbst(dirname, ybgn, yend, ybgnr, yendr, ybgnt = ybgnt, ytrna = ytrna, ytrnb = ytrnb, fbtrn0 = fbtrn0, fdanm0 = fdanm0)
-def ssp_tssi_clm_cbst(model, scenario, esms, ybgn, yend, ybgnr, yendr, ybgnr2 = 1995, yendr2 = 2014, cbias = True, fbias0 = '/data38/theme-C/usijimay/TSE-C/BIAS/FORA-Proj/hs_@v@_bias.1982-2016', fbtrn0 = '/data38/theme-C/usijimay/TSE-C/CMIP_trend/EMS09/ssp245/varname_tospcsprj_scl_10ycutoff_1st_butter_LP_5edge_Omon_EMS09_ssp245_101EM_1x1_1855-2030_r1961-2020.', fnameice = '', fnameirs = '', sstmin = -1.85, clp = True, lpt = 'butter', order=1, coy = 10., mrcmod = True, modelscls = [], esmsem = []):
+def ssp_tssi_clm_cbst(model, scenario, esms, ybgn, yend, ybgnr, yendr, ybgnr2 = 1995, yendr2 = 2014, cbias = True, fbias0 = '/data38/theme-C/usijimay/TSE-C/BIAS/FORA-Proj/hs_@v@_bias.1982-2016', fbtrn0 = '/data38/theme-C/usijimay/TSE-C/CMIP_trend/EMS09/ssp245/varname_tospcsprj_scl_10ycutoff_1st_butter_LP_5edge_Omon_EMS09_ssp245_101EM_1x1_1855-2030_r1961-2020.', fnameice = '', fnameirs = '', sstmin = -1.85, clp = True, lpt = 'butter', order=1, coy = 10., mrcmod = True, modelscls = [], esmsem = [], cscl = False, renew = False, ccp0 = False, clnk = False, user0 = 'usijimay'):
 
 
-    lon, lat, depth, tc = rts.ReadProjClim(ybgnr, yendr, varname = 'thetao', version=73, cptn = True, cmg = True, cout = True)
-    lon, lat, depth, sc = rts.ReadProjClim(ybgnr, yendr, varname = 'so', version=73, cptn = True, cmg = True, cout = True)
-    sstc = tc[:,0]
-    sssc = sc[:,0]
-    if cbias:
-        msk = rm.read_mskB()[0] 
-        ftbias = fbias0.replace('@v@', 't')
-        nc = netCDF4.Dataset(ftbias, 'r')
-        tb = nc.variables['thetao'][:]
-        sstb = tb[:,0]
-        sstb = vf.vfill(sstb, lon, lat, msk)  
-        fsbias = fbias0.replace('@v@', 's')    
-        nc = netCDF4.Dataset(fsbias, 'r')
-        sb = nc.variables['so'][:]
-        sssb = sb[:,0]
-        sssb = vf.vfill(sssb, lon, lat, msk)  
+    renew0 = renew
+    ccp00 = ccp0
+    clnk0 = clnk
 
-        sstcbst = cb.clmbst3d(sstc+sstb) 
-        ssscbst = cb.clmbst3d(sssc+sssb) 
-    else:
-        sstcbst = cb.clmbst3d(sstc) 
-        ssscbst = cb.clmbst3d(sssc) 
+    for year in range(ybgn, yend+1):
+        esms = esmsem[model]
+        ofclm = outputbase(model, scenario, esms, 'siconc', ybgnr2, yendr2, cscl = cscl, clp = clp, lpt = lpt, order=order, coy = coy) + str(year)
+        ifclm = ofclm.replace(cc.TSECCMIPTrndDir(), cc.TSECCMIPTrndDir(user=user0))            
+        if os.path.isfile(ofclm) == False:
+            renew0 = True
+        if os.path.isfile(ifclm) == False:
+            ccp00 = False
+            clnk0 = False                            
+            
+        ofcef = ofclm.replace('siconc', 'siconcn_cef')
+        ifcef = ifclm.replace('siconc', 'siconcn_cef')                        
+        if os.path.isfile(ofcef) == False:
+            renew0 = True
+        if os.path.isfile(ifcef) == False:
+            ccp00 = False
+            clnk0 = False                            
 
-    dtc = sstcbst-sstc
-    dsc = ssscbst-sssc
+    if renew0:
+        if ccp00 or clnk0:
+            for year in range(ybgn, yend+1):
+                esms = esmsem[model]
+                ofclm = outputbase(model, scenario, esms, 'siconc', ybgnr2, yendr2, cscl = cscl, clp = clp, lpt = lpt, order=order, coy = coy) + str(year)
+                ifclm = ofclm.replace(cc.TSECCMIPTrndDir(), cc.TSECCMIPTrndDir(user=user0))            
+                        
+                ofcef = ofclm.replace('siconc', 'siconcn_cef')
+                ifcef = ifclm.replace('siconc', 'siconcn_cef')                
+                if os.path.isfile(ofclm):
+                    subprocess.run('rm '+ofclm, shell=True)
+                if os.path.isfile(ofcef):
+                    subprocess.run('rm '+ofcef, shell=True)
+                if ccp00:
+                    subprocess.run('cp '+ifclm+' '+ofclm, shell=True)
+                    subprocess.run('cp '+ifcef+' '+ofcef, shell=True)
+                else:
+                    subprocess.run('ln -sfn '+ifclm+' '+ofclm, shell=True)
+                    subprocess.run('ln -sfn '+ifcef+' '+ofcef, shell=True)
+        else:                                
+            lon, lat, depth, tc = rts.ReadProjClim(ybgnr, yendr, varname = 'thetao', version=73, cptn = True, cmg = True, cout = True)
+            lon, lat, depth, sc = rts.ReadProjClim(ybgnr, yendr, varname = 'so', version=73, cptn = True, cmg = True, cout = True)
+            sstc = tc[:,0]
+            sssc = sc[:,0]
+            if cbias:
+                msk = rm.read_mskB()[0] 
+                ftbias = fbias0.replace('@v@', 't')
+                nc = netCDF4.Dataset(ftbias, 'r')
+                tb = nc.variables['thetao'][:]
+                sstb = tb[:,0]
+                sstb = vf.vfill(sstb, lon, lat, msk)  
+                fsbias = fbias0.replace('@v@', 's')    
+                nc = netCDF4.Dataset(fsbias, 'r')
+                sb = nc.variables['so'][:]
+                sssb = sb[:,0]
+                sssb = vf.vfill(sssb, lon, lat, msk)  
+                
+                sstcbst = cb.clmbst3d(sstc+sstb) 
+                ssscbst = cb.clmbst3d(sssc+sssb) 
+            else:
+                sstcbst = cb.clmbst3d(sstc) 
+                ssscbst = cb.clmbst3d(sssc) 
+                
+            dtc = sstcbst-sstc
+            dsc = ssscbst-sssc
 
-    msk = rm.read_mskB()[0] 
-    sisclsm, sisclnm = sias.siscales(model, scenario, ybgn, yend, ybgnr2, yendr2, varname = 'siconc', esms = esms, clp = clp, lpt = lpt, order=order, coy = coy)
-    if mrcmod*(model == 'MIROC6'):    
-        if np.size(modelscls) == 0:
-            modelscls = ['CESM2', 'CNRM-CM6-1', 'IPSL-CM6A-LR', 
-                          'MPI-ESM1-2-LR', 'MRI-ESM2-0']
-        sisclsm, dummy = sias.MultiModelMean(modelscls, scenario, esmsem, ybgn, yend, ybgnr2, yendr2, varname = 'siconc', clp = clp, lpt = lpt, order=order, coy = coy)
+            msk = rm.read_mskB()[0] 
+            sisclsm, sisclnm = sias.siscales(model, scenario, ybgn, yend, ybgnr2, yendr2, varname = 'siconc', esms = esms, clp = clp, lpt = lpt, order=order, coy = coy)
+            if mrcmod*(model == 'MIROC6'):    
+                if np.size(modelscls) == 0:
+                    modelscls = ['CESM2', 'CNRM-CM6-1', 'IPSL-CM6A-LR', 
+                                 'MPI-ESM1-2-LR', 'MRI-ESM2-0']
+                sisclsm, dummy = sias.MultiModelMean(modelscls, scenario, esmsem, ybgn, yend, ybgnr2, yendr2, varname = 'siconc', clp = clp, lpt = lpt, order=order, coy = coy)
 
     
-    lon, lat, sstr = rs.read_COBESST2_clim(ybgnr2, yendr2, cmg = True)
-    # sstr = vf.vfill(sstr, lon, lat, msk)  
-    lon, lat, sicr = rs.read_COBESST2_clim(ybgnr2, yendr2, filename = fnameice, varname = 'siconc', cmg = True)    
-    # sicr = vf.vfill(sicr, lon, lat, msk)  
-    area = msk * np.cos(np.deg2rad(np.array(lat)))[:,np.newaxis]
-    siarsr = np.sum(sicr.T[:,:90].data.T * area[:90], axis=(-2,-1))
-    siarnr = np.sum(sicr.T[:,90:].data.T * area[90:], axis=(-2,-1))
+            lon, lat, sstr = rs.read_COBESST2_clim(ybgnr2, yendr2, cmg = True)
+            # sstr = vf.vfill(sstr, lon, lat, msk)  
+            lon, lat, sicr = rs.read_COBESST2_clim(ybgnr2, yendr2, filename = fnameice, varname = 'siconc', cmg = True)    
+            # sicr = vf.vfill(sicr, lon, lat, msk)  
+            area = msk * np.cos(np.deg2rad(np.array(lat)))[:,np.newaxis]
+            siarsr = np.sum(sicr.T[:,:90].data.T * area[:90], axis=(-2,-1))
+            siarnr = np.sum(sicr.T[:,90:].data.T * area[90:], axis=(-2,-1))
 
-    a1 = -0.5*np.ones(12); a0 = -2.0*np.ones(12)
-    c1 = -1.85-a1; c0 = -0.5*np.ones(12)            
-    for m in range(12):
-        a00, c00 = np.polyfit(sicr[m,90:][0.<sicr[m,90:]]**2, sstr[m,90:][0<sicr[m,90:]], 1)
-        a1[m] = a00
-        a0[m] = a00
-        c1[m] = c00
-        c0[m] = c00
+            a1 = -0.5*np.ones(12); a0 = -2.0*np.ones(12)
+            c1 = -1.85-a1; c0 = -0.5*np.ones(12)            
+            for m in range(12):
+                a00, c00 = np.polyfit(sicr[m,90:][0.<sicr[m,90:]]**2, sstr[m,90:][0<sicr[m,90:]], 1)
+                a1[m] = a00
+                a0[m] = a00
+                c1[m] = c00
+                c0[m] = c00
             
-    # a1, a0, c1, c0 = opt_ac(sstr[:,90:], area[90:], siarnr, a10 = a1, a00 = a0, c10 = c1, c00 = c0)
-    # sic = sst2sic(sstr[:,90:], a1, a0, c1, c0, a1+c1)                
-
-    # a1 = -0.5*np.ones(12); a0 = -2.0*np.ones(12)
-    # c1 = -1.85-a1; c0 = -0.5*np.ones(12)
-    for year in range(ybgn, yend+1):        
+            # a1, a0, c1, c0 = opt_ac(sstr[:,90:], area[90:], siarnr, a10 = a1, a00 = a0, c10 = c1, c00 = c0)
+            # sic = sst2sic(sstr[:,90:], a1, a0, c1, c0, a1+c1)                
             
-        tt = ReadDataHst(fbtrn0.replace('varname', 'thetao'), 'thetao', year)
-        st = ReadDataHst(fbtrn0.replace('varname', 'so'), 'so', year)
-        sst = tt[:,0] + dtc
-        sss = st[:,0] + dsc
+            # a1 = -0.5*np.ones(12); a0 = -2.0*np.ones(12)
+            # c1 = -1.85-a1; c0 = -0.5*np.ones(12)
+            for year in range(ybgn, yend+1):        
 
-        a1, a0, c1, c0 = opt_ac(sst[:,90:], area[90:], siarnr*np.minimum(sisclnm[year-ybgn], 1), a10 = a1, a00 = a0, c10 = c1, c00 = c0, csss = True, sss = sss[:,90:])
-        sicn = sst2sic(sst[:,90:], a1, a0, c1, c0, a1+c1)
-        for m in range(12):            
-            if sisclsm[year-ybgn,m] > 1.e-2:
-                lon, lat, sics = sr.read_retreat_1000(int(1.e3*np.minimum(sisclsm[year-ybgn,m],1)), ybgn = ybgnr2, yend = yendr2, cmg = True)
-            else:
-                sics = np.zeros_like(sics)
+                ofclm = outputbase(model, scenario, esms, 'siconc', ybgnr2, yendr2, cscl = cscl, clp = clp, lpt = lpt, order=order, coy = coy) + str(year)
+                ifclm = ofclm.replace(cc.TSECCMIPTrndDir(), cc.TSECCMIPTrndDir(user=user0))                        
+                ofcef = ofclm.replace('siconc', 'siconcn_cef')
+                ifcef = ifclm.replace('siconc', 'siconcn_cef')
 
-            if m == 0:
-                sic = sics[m:m+1]
-            else:
-                sic = np.ma.vstack((sic, sics[m:m+1]))
+                if renew or (os.path.isfile(ofclm) == False) or (os.path.isfile(ofcef) == False):
+                    if os.path.isfile(ofclm):
+                        subprocess.run('rm '+ofclm, shell=True)
+                    if os.path.isfile(ofcef):
+                        subprocess.run('rm '+ofcef, shell=True)
+                    if os.path.isfile(ifclm) * os.path.isfile(ifcef) * ccp0:
+                        subprocess.run('cp '+ifclm+' '+ofclm, shell=True)
+                        subprocess.run('cp '+ifcef+' '+ofcef, shell=True)
+                    else:
+                        if os.path.isfile(ifclm) * os.path.isfile(ifcef) * clnk:
+                            subprocess.run('ln -sfn '+ifclm+' '+ofclm, shell=True)
+                            subprocess.run('ln -sfn '+ifcef+' '+ofcef, shell=True)          
+                        else:                                                
+                            tt = ReadDataHst(fbtrn0.replace('varname', 'thetao'), 'thetao', year)
+                            st = ReadDataHst(fbtrn0.replace('varname', 'so'), 'so', year)
+                            sst = tt[:,0] + dtc
+                            sss = st[:,0] + dsc
+                
+                            a1, a0, c1, c0 = opt_ac(sst[:,90:], area[90:], siarnr*np.minimum(sisclnm[year-ybgn], 1), a10 = a1, a00 = a0, c10 = c1, c00 = c0, csss = True, sss = sss[:,90:])
+                            sicn = sst2sic(sst[:,90:], a1, a0, c1, c0, a1+c1)
+                            for m in range(12):            
+                                if sisclsm[year-ybgn,m] > 1.e-2:
+                                    lon, lat, sics = sr.read_retreat_1000(int(1.e3*np.minimum(sisclsm[year-ybgn,m],1)), ybgn = ybgnr2, yend = yendr2, cmg = True)
+                                else:
+                                    sics = np.zeros_like(sics)
+
+                                if m == 0:
+                                    sic = sics[m:m+1]
+                                else:
+                                    sic = np.ma.vstack((sic, sics[m:m+1]))
         
-        sic[:,90:] = sicn
-        ofclm = outputbase(model, scenario, esms, 'siconc', ybgnr2, yendr2, cscl = cscl, clp = clp, lpt = lpt, order=order, coy = coy) + str(year)
-        ofcef = ofclm.replace('siconc', 'siconcn_cef')
-        print(ofclm)
-        ncw.write_woa1x1_3d(ofclm, 1.+np.arange(12), lon, lat, sic, 'siconc')
-        print(ofcef)
-        np.array([a1, a0, c1, c0]).reshape(-1).astype('<f').tofile(ofcef)
+                            sic[:,90:] = sicn
+                            print(ofclm)
+                            ncw.write_woa1x1_3d(ofclm, 1.+np.arange(12), lon, lat, sic, 'siconc')
+                            print(ofcef)
+                            np.array([a1, a0, c1, c0]).reshape(-1).astype('<f').tofile(ofcef)
 
 
 def read_clm(model, scenario, esms, year, ybgnr2 = 1995, yendr2 = 2014, clp = True, lpt = 'butter', order=1, coy = 10., cscl = False, nesmem = 0, modelscls = []):
@@ -526,9 +662,6 @@ def icetrn(sic, sic0, year, ybgno, dytrn, mtrns):
     return ice
 
 def outputbase(model, scenario, esms, varname, ybgnr, yendr, cscl = False, ctd = False, tdt = 'linear', clp = False, lpt = 'butter', order=1, coy = 10, cann = False):
-
-    import cmip.cmip_data as cd
-    import cmip.configulations as cc
 
     yearcr = str(ybgnr) +'-'+ str(yendr)
 

@@ -11,21 +11,21 @@ import obs.dirbaseobs as dbo
 # sys.path.append(obsdir+"../machine")
 # import varsrv
 
-def COBESST2(ybgn, yend, url = '', fnameo = '', clnk = False, lnkfile = '', renew = False):
+def COBESST2(ybgn, yend, url = '', fnameo = '', clnk = False, lnkfile = '', renew = False, ccp0 = False, user0 = 'usijimay'):
 
     if url == '':
         url='https://climate.mri-jma.go.jp/pub/ocean//cobe-sst2/cobe-sst2.YYYY.grb2'
     if fnameo == '':
         fnameo = dbo.DirbaseDefault()+'/SST/COBESST2_CLIMSRV/grib2/cobe-sst2.YYYY.grb2'
     if lnkfile == '':
-        lnkfile = fnameo.replace(dbo.DirbaseDefault(), dbo.DirbaseDefaultDev())  
+        lnkfile = fnameo.replace(dbo.DirbaseDefault(), dbo.DirbaseDefaultDev(user = user0))
 
-    DownloadRequestYear(url, fnameo, ybgn, yend, clnk = clnk, lnkfile = lnkfile, renew = renew)
-    DownloadRequest(url.replace('.YYYY.grb2', '.ctl'), fnameo.replace('.YYYY.grb2', '.ctl'), clnk = clnk, lnkfile = lnkfile.replace('.YYYY.grb2', '.ctl'), renew = renew)
-    DownloadRequest(url.replace('.YYYY.grb2', '.idx'), fnameo.replace('.YYYY.grb2', '.idx'), clnk = clnk, lnkfile = lnkfile.replace('.YYYY.grb2', '.idx'), renew = renew)
+    DownloadRequestYear(url, fnameo, ybgn, yend, clnk = clnk, lnkfile = lnkfile, renew = renew, ccp0 = ccp0)
+    DownloadRequest(url.replace('.YYYY.grb2', '.ctl'), fnameo.replace('.YYYY.grb2', '.ctl'), clnk = clnk, lnkfile = lnkfile.replace('.YYYY.grb2', '.ctl'), renew = renew, ccp0 = ccp0)
+    DownloadRequest(url.replace('.YYYY.grb2', '.idx'), fnameo.replace('.YYYY.grb2', '.idx'), clnk = clnk, lnkfile = lnkfile.replace('.YYYY.grb2', '.idx'), renew = renew, ccp0 = ccp0)
 
 
-def ProjD73(ybgn, yend, varnames = ['temp', 'sal'], url0 = '', fnameo0 = '', clnk = False, lnkfile0 = '', renew = False):
+def ProjD73(ybgn, yend, varnames = ['temp', 'sal'], url0 = '', fnameo0 = '', clnk = False, lnkfile0 = '', renew = False, ccp0 = False, user0 = 'usijimay'):
 
     for varname in varnames:
         url = url0
@@ -43,14 +43,14 @@ def ProjD73(ybgn, yend, varnames = ['temp', 'sal'], url0 = '', fnameo0 = '', cln
 
         lnkfile = lnkfile0
         if lnkfile0 == '':
-            lnkfile = fnameo.replace(dbo.DirbaseDefault(), dbo.DirbaseDefaultDev())  
+            lnkfile = fnameo.replace(dbo.DirbaseDefault(), dbo.DirbaseDefaultDev(user = user0))  
 
-        DownloadRequestYear(url, fnameo, ybgn, yend, clnk = clnk, lnkfile = lnkfile, renew = renew)
-        DownloadRequest(url.replace('.YYYY.grb2', '.ctl'), fnameo.replace('.YYYY.grb2', '.ctl'), clnk = clnk, lnkfile = lnkfile.replace('.YYYY.grb2', '.ctl'), renew = renew)
-        DownloadRequest(url.replace('.YYYY.grb2', '.idx'), fnameo.replace('.YYYY.grb2', '.idx'), clnk = clnk, lnkfile = lnkfile.replace('.YYYY.grb2', '.idx'), renew = renew)
+        DownloadRequestYear(url, fnameo, ybgn, yend, clnk = clnk, lnkfile = lnkfile, renew = renew, ccp0 = ccp0)
+        DownloadRequest(url.replace('.YYYY.grb2', '.ctl'), fnameo.replace('.YYYY.grb2', '.ctl'), clnk = clnk, lnkfile = lnkfile.replace('.YYYY.grb2', '.ctl'), renew = renew, ccp0 = ccp0)
+        DownloadRequest(url.replace('.YYYY.grb2', '.idx'), fnameo.replace('.YYYY.grb2', '.idx'), clnk = clnk, lnkfile = lnkfile.replace('.YYYY.grb2', '.idx'), renew = renew, ccp0 = ccp0)
     
         
-def DownloadRequest(url, fnameo, clnk = False, lnkfile = '', renew = False):
+def DownloadRequest(url, fnameo, clnk = False, lnkfile = '', renew = False, ccp0 = False):
 
     fodir = os.path.dirname(fnameo)
     if os.path.isdir(fodir) == False:
@@ -59,18 +59,21 @@ def DownloadRequest(url, fnameo, clnk = False, lnkfile = '', renew = False):
     if (renew==False)*(os.path.isfile(fnameo)):
         print(fnameo + ' already exists')
     else:
-        if clnk*(os.path.isfile(lnkfile)):
-            LinkData(lnkfile, fnameo)
+        if ccp0*(os.path.isfile(lnkfile)):
+            CpData(lnkfile, fnameo)
         else:
-            data = urllib.request.urlopen(url).read()
-            with open(fnameo, mode = "wb") as f:
-                f.write(data)    
+            if clnk*(os.path.isfile(lnkfile)):
+                LinkData(lnkfile, fnameo)
+            else:
+                data = urllib.request.urlopen(url).read()
+                with open(fnameo, mode = "wb") as f:
+                    f.write(data)    
 
 
-def DownloadRequestYear(url, fnameo, ybgn, yend, clnk = False, lnkfile = '', renew = False):
+def DownloadRequestYear(url, fnameo, ybgn, yend, clnk = False, lnkfile = '', renew = False, ccp0 = False):
 
     for year in range(ybgn, yend+1):
-        DownloadRequest(url.replace('YYYY', str(year).zfill(4)), fnameo.replace('YYYY', str(year).zfill(4)), clnk = clnk, lnkfile = lnkfile.replace('YYYY', str(year).zfill(4)), renew = renew)
+        DownloadRequest(url.replace('YYYY', str(year).zfill(4)), fnameo.replace('YYYY', str(year).zfill(4)), clnk = clnk, lnkfile = lnkfile.replace('YYYY', str(year).zfill(4)), renew = renew, ccp0 = ccp0)
 
 
 def LinkData(fnamei, fnameo, renew = False):
@@ -81,13 +84,16 @@ def LinkData(fnamei, fnameo, renew = False):
     
     if os.path.isfile(fnamei):
         if (renew==False)*os.path.isfile(fnameo):
-            print(fnameo + ' already exists')
+            # print(fnameo + ' already exists')
+            pass
         elif os.path.isfile(fnameo)*(os.path.islink(fnameo)==False):
-            print(fnameo + ' already exists and is not linked file')
+            # print(fnameo + ' already exists and is not linked file')
+            pass
         else:
             subprocess.run('ln -sfn '+fnamei+' '+fnameo, shell=True)   
     else:
-        print(fnamei + ' does not exist')        
+        # print(fnamei + ' does not exist')
+        pass
 
 def LinkDataYear(fnamei, fnameo, ybgn, yend, renew = False):
 
@@ -95,5 +101,34 @@ def LinkDataYear(fnamei, fnameo, ybgn, yend, renew = False):
         if os.path.isfile(fnamei.replace('YYYY', str(year).zfill(4))):
             LinkData(fnamei.replace('YYYY', str(year).zfill(4)), fnameo.replace('YYYY', str(year).zfill(4)), renew = renew)
         else:
-            print(fnamei.replace('YYYY', str(year).zfill(4)) + ' does not exist')
+            # print(fnamei.replace('YYYY', str(year).zfill(4)) + ' does not exist')
+            pass
 
+def CpData(fnamei, fnameo, renew = False):
+
+    fodir = os.path.dirname(fnameo)
+    if os.path.isdir(fodir) == False:
+        os.makedirs(fodir)
+    
+    if os.path.isfile(fnamei):
+        if (renew==False)*os.path.isfile(fnameo):
+            # print(fnameo + ' already exists')
+            pass
+        else:
+            if os.path.isfile(fnameo)*os.path.islink(fnameo):
+                subprocess.run('rm '+fnameo, shell=True)
+            subprocess.run('cp '+fnamei+' '+fnameo, shell=True)   
+    else:
+        # print(fnamei + ' does not exist')
+        pass
+
+def CpDataYear(fnamei, fnameo, ybgn, yend, renew = False):
+
+    for year in range(ybgn, yend+1):
+        if os.path.isfile(fnamei.replace('YYYY', str(year).zfill(4))):
+            CpData(fnamei.replace('YYYY', str(year).zfill(4)), fnameo.replace('YYYY', str(year).zfill(4)), renew = renew)
+        else:
+            # print(fnamei.replace('YYYY', str(year).zfill(4)) + ' does not exist')
+            pass
+
+            

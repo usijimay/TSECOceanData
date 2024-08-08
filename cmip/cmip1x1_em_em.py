@@ -4,22 +4,22 @@ import cmip1x1_em_em_3D as em3
 
 
 
-def main(model, scenario, varname, esms = [], nesm = -1, nbgn = 1, order = 2, ybgn = -9999, yend = -9999):
+def main(model, scenario, varname, esms = [], nesm = -1, nbgn = 1, order = 2, ybgn = -9999, yend = -9999, renew = True, ccp0 = False, clnk = False, user0 = 'usijimay'):
     # global var, varM, model, nesm, nbgn, nend
     global var, varM
 
     if order == 2:
-        em2.main(model, scenario, varname, esms = esms, nesm = nesm, nbgn = nbgn, ybgn = ybgn, yend = yend)
+        em2.main(model, scenario, varname, esms = esms, nesm = nesm, nbgn = nbgn, ybgn = ybgn, yend = yend, renew = renew, ccp0 = ccp0, clnk = clnk, user0 = user0)
     elif order == 3:
-        em3.main(model, scenario, varname, esms = esms, nesm = nesm, nbgn = nbgn, ybgn = ybgn, yend = yend)    
+        em3.main(model, scenario, varname, esms = esms, nesm = nesm, nbgn = nbgn, ybgn = ybgn, yend = yend, renew = renew, ccp0 = ccp0, clnk = clnk, user0 = user0)    
 
 
-def MultiModel(models, scenarios, varnames, esmsem, order = 2, ybgn = -9999, yend = -9999):
+def MultiModel(models, scenarios, varnames, esmsem, order = 2, ybgn = -9999, yend = -9999, renew = True, ccp0 = False, clnk = False, user0 = 'usijimay'):
     for model in models:
         esms = esmsem[model]
         for scenario in scenarios:
             for varname in varnames:
-                main(model, scenario, varname, esms = esms, order = order, ybgn = ybgn, yend = yend)
+                main(model, scenario, varname, esms = esms, order = order, ybgn = ybgn, yend = yend, renew = renew, ccp0 = ccp0, clnk = clnk, user0 = user0)
                 
 
 

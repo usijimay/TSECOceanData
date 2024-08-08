@@ -1,5 +1,6 @@
 import os
 import sys
+import subprocess
 import numpy as np
 import netCDF4 
 tsdir = os.path.dirname(os.path.abspath(__file__)) + '/'

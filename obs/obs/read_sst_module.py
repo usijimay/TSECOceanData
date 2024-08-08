@@ -147,7 +147,8 @@ def read_COBESST2_GM(ybgn, yend, fbase = '', cann = False):
 
     if fbase == '':
         dirbase =  dbo.DirbaseDefault()
-        fbase = dirbase + '/SST/COBESST2_CLIMSRV/global_mean/cobe-glb.'
+        # fbase = dirbase + '/SST/COBESST2_CLIMSRV/global_mean/cobe-glb.'
+        fbase = dirbase + '/SST/COBESST2_CLIMSRV/global_mean/sstgm.'        
 
     for year in range(ybgn, yend+1):
         # if os.path.isdir(fbase+str(year)) == False:

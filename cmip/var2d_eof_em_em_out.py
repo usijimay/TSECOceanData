@@ -1,5 +1,6 @@
 import os
 import sys
+import subprocess
 import numpy as np
 cmdir = os.path.dirname(os.path.abspath(__file__)) + '/'
 sys.path.append(cmdir + "../ANL/filter")
@@ -42,52 +43,94 @@ cann = False
 cout = True
 
 
-def main(model, varname, scenario, ybgn, yend, ctd = False, tdt = 'linear', clp = False, lpt = 'butter', order=1, coy = 10., cann = False, cout = False, ycedg = 0, esms = []):
+def main(model, varname, scenario, ybgn, yend, ctd = False, tdt = 'linear', clp = False, lpt = 'butter', order=1, coy = 10., cann = False, cout = False, ycedg = 0, esms = [], renew = False, ccp0 = False, clnk = False, user0 = 'usijimay'):
 
-    ybgnr = np.maximum(ybgn-ycedg, 1850)
-    if 'ssp' in scenario:
-        yendr = np.minimum(yend+ycedg, 2100)
-    else:
-        yendr = np.minimum(yend+ycedg, 2014)
 
-    esms, lon, lat, tosM = ReadData(varname, model, scenario, ybgnr, yendr, esms = esms)    
+    ofegv, ofscr, ofptn, ofclm = outputfiles(model, varname, scenario, esms, ybgn, yend, ctd = ctd, tdt = tdt, clp = clp, lpt = lpt, order=order, coy = coy, cann = cann, ycedg = ycedg)
+    ifegv, ifscr, ifptn, ifclm = outputfiles(model, varname, scenario, esms, ybgn, yend, ctd = ctd, tdt = tdt, clp = clp, lpt = lpt, order=order, coy = coy, cann = cann, ycedg = ycedg, user = user0)
 
-    if clp:
-        tosM = lp.lowpass(tosM, coy, filttyp = lpt)
 
-    if ycedg > 0:
-        if ybgn >= 1850 + ycedg:
-            tosM = tosM[ycedg:]
-        if yend <= 2100 - ycedg:
-            tosM = tosM[:-ycedg]      
+    if (os.path.isfile(ofegv)*os.path.isfile(ofscr)*os.path.isfile(ofptn)*os.path.isfile(ofclm)) == False:
+        renew = True
+        
+    if (os.path.isfile(ifegv)*os.path.isfile(ifscr)*os.path.isfile(ifptn)*os.path.isfile(ifclm)) == False:
+        ccp0 = False
+        clnk = False        
+ 
+    if renew:
+        ofiles = [ofegv, ofscr, ofptn, ofclm]
+        ifiles  = [ifegv, ifscr, ifptn, ifclm]
+        if cout:                    
+            for n in range(np.size(ofiles)):
+                outputfile = ofiles[n]
+                if os.path.isfile(outputfile):
+                    subprocess.run('rm '+outputfile, shell=True)
 
-    egvm, pcnm, cvnm, tosMM = eof.CalcEofMon2D(lon, lat, tosM, cann = cann)
-
-    if cann:
-        time = 1+np.arange(yend-ybgn+1)
-        time0 = np.arange(1)
-    else:
-        time = 1+np.arange(12*(yend-ybgn+1))
-        time0 = 1+np.arange(12)
-
-    if cout:
-        ofegv, ofscr, ofptn, ofclm = outputfiles(model, varname, scenario, esms, ybgn, yend, ctd = ctd, tdt = tdt, clp = clp, lpt = lpt, order=order, coy = coy, cann = cann, ycedg = ycedg)
-
-        egvm.reshape(-1).astype('<f').tofile(ofegv)
-        pcnm.reshape(-1).astype('<f').tofile(ofscr)
-        ncw.write_woa1x1_3d(ofptn, time, lon, lat,  cvnm.reshape(-1,180,360), varname)       
-        ncw.write_woa1x1_3d(ofclm, time0, lon, lat, tosMM.reshape(-1,180,360), varname)       
-        print(ofegv)
-        print(ofscr)
-        print(ofptn)
-        print(ofclm)
-    else:
-        if cann:
-            return lon, lat, egvm[:,0], pcnm[:,0], cvnm[:,0], tosMM[0]
+        if ccp0:                    
+            if cout:                    
+                for n in range(np.size(ofiles)):
+                    inputfile  = ifiles[n]
+                    outputfile = ofiles[n]                                     
+                    subprocess.run('cp '+inputfile+' '+outputfile, shell=True)
+            else:
+                lon, lat, egvm, pcnm, cvnm, tosMM = ReadFile(ifegv, ifscr, ifptn, ifclm, varname)
+                return lon, lat, egvm, pcnm, cvnm, tosMM   
         else:
-            return lon, lat, egvm, pcnm, cvnm, tosMM
+            if clnk:
+                if cout:                
+                    for n in range(np.size(ofiles)):
+                        inputfile  = ifiles[n]
+                        outputfile = ofiles[n]
+                        subprocess.run('ln -sfn '+inputfile+' '+outputfile, shell=True)
+                else:
+                    lon, lat, egvm, pcnm, cvnm, tosMM = ReadFile(ifegv, ifscr, ifptn, ifclm, varname)
+                    return lon, lat, egvm, pcnm, cvnm, tosMM                               
+            else:                                
+                ybgnr = np.maximum(ybgn-ycedg, 1850)
+                if 'ssp' in scenario:
+                    yendr = np.minimum(yend+ycedg, 2100)
+                else:
+                    yendr = np.minimum(yend+ycedg, 2014)
+                esms, lon, lat, tosM = ReadData(varname, model, scenario, ybgnr, yendr, esms = esms)    
+                if clp:
+                    tosM = lp.lowpass(tosM, coy, filttyp = lpt)
 
-def outputfiles(model, varname, scenario, esms, ybgn, yend, ctd = False, tdt = 'linear', clp = False, lpt = 'butter', order=1, coy = 10., cann = False, ycedg = 0):
+                if ycedg > 0:
+                    if ybgn >= 1850 + ycedg:
+                        tosM = tosM[ycedg:]
+                    if yend <= 2100 - ycedg:
+                        tosM = tosM[:-ycedg]      
+
+                egvm, pcnm, cvnm, tosMM = eof.CalcEofMon2D(lon, lat, tosM, cann = cann)
+
+                if cann:
+                    time = 1+np.arange(yend-ybgn+1)
+                    time0 = np.arange(1)
+                else:
+                    time = 1+np.arange(12*(yend-ybgn+1))
+                    time0 = 1+np.arange(12)
+
+                if cout:        
+                    egvm.reshape(-1).astype('<f').tofile(ofegv)
+                    pcnm.reshape(-1).astype('<f').tofile(ofscr)
+                    ncw.write_woa1x1_3d(ofptn, time, lon, lat,  cvnm.reshape(-1,180,360), varname)       
+                    ncw.write_woa1x1_3d(ofclm, time0, lon, lat, tosMM.reshape(-1,180,360), varname)       
+                    print(ofegv)
+                    print(ofscr)
+                    print(ofptn)
+                    print(ofclm)
+                else:
+                    if cann:
+                        return lon, lat, egvm[:,0], pcnm[:,0], cvnm[:,0], tosMM[0]
+                    else:
+                        return lon, lat, egvm, pcnm, cvnm, tosMM
+    else:
+        if cout == False:
+            lon, lat, egvm, pcnm, cvnm, tosMM = ReadFile(ofegv, ofscr, ofptn, ofclm, varname)
+            return lon, lat, egvm, pcnm, cvnm, tosMM               
+
+
+def outputfiles(model, varname, scenario, esms, ybgn, yend, ctd = False, tdt = 'linear', clp = False, lpt = 'butter', order=1, coy = 10., cann = False, ycedg = 0, user = ''):
 
     sys.path.append(os.path.dirname(os.path.abspath(__file__))+"/../machine")
     import varsrv
@@ -112,7 +155,12 @@ def outputfiles(model, varname, scenario, esms, ybgn, yend, ctd = False, tdt = '
         if ycedg > 0.:
             fnadd = fnadd + '_' + str(ycedg) + 'edge'
 
-    ofdir = varsrv.datadirname()+'/TSE-C/CMIP_trend/'+model+'/'+scenario+'/'
+    if user == '':
+        ofdir = varsrv.datadirname()+'/TSE-C/CMIP_trend/'+model+'/'+scenario+'/'
+    else:
+        ofdir = varsrv.datadirname(user = user)+'/TSE-C/CMIP_trend/'+model+'/'+scenario+'/'
+        
+        
     if os.path.isdir(ofdir) == False:
         os.makedirs(ofdir)
         
@@ -192,14 +240,12 @@ def ReadFile(ofegv, ofscr, ofptn, ofclm, varname):
     return rlon, rlat, regvm, rpcnm, rcvnm, rclmm
 
 
-def MultiModel(models, scenarios, varnames, ybgn, yend, ctd = False, tdt = 'linear', clp = False, lpt = 'butter', order=1, coy = 10., cann = False, cout = False, ycedg = 0, esmsem = []):
+def MultiModel(models, scenarios, varnames, ybgn, yend, ctd = False, tdt = 'linear', clp = False, lpt = 'butter', order=1, coy = 10., cann = False, cout = False, ycedg = 0, esmsem = [], renew = False, ccp0 = False, clnk = True, user0 = 'usijimay'):
     for model in models:
         esms = esmsem[model]
         for scenario in scenarios:
             for varname in varnames:
-                main(model, varname, scenario, ybgn, yend, ctd = ctd, tdt = tdt, clp = clp, lpt = lpt, order=order, coy = coy, cann = cann, cout = cout, ycedg = ycedg, esms = esms)        
-
-                
+                main(model, varname, scenario, ybgn, yend, ctd = ctd, tdt = tdt, clp = clp, lpt = lpt, order=order, coy = coy, cann = cann, cout = cout, ycedg = ycedg, esms = esms, renew = renew, ccp0 = ccp0, clnk = clnk, user0 = user0)        
     
     
 

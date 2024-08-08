@@ -4,5 +4,6 @@ ctl/hs_t_woa1x1_*
 ctl/hs_s_woa1x1_*
 *.exe
 *.dat
+*.txt
 a.out
 fsrc/a.out

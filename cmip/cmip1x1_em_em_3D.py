@@ -1,5 +1,6 @@
 import os
 import sys
+import subprocess
 import numpy as np
 import cmip.cmip_data as cd
 cmdir = os.path.dirname(os.path.abspath(__file__)) + '/'
@@ -9,7 +10,7 @@ import resource
 from memory_profiler import profile
 
 @profile()
-def main(model, scenario, varname, esms = [], nesm = -1, nbgn = 1, ybgn = -9999, yend = -9999):
+def main(model, scenario, varname, esms = [], nesm = -1, nbgn = 1, ybgn = -9999, yend = -9999, renew = False, ccp0 = False, clnk = False, user0 = 'usijimay', km0 = 27):
     # global var, varM
 
     if ybgn == -9999:
@@ -32,25 +33,12 @@ def main(model, scenario, varname, esms = [], nesm = -1, nbgn = 1, ybgn = -9999,
     else:
         nesm = np.size(esms)   
 
+    dirbase0 = cd.datadirbase(regrid = True, crpublic = True)
+
     nend = nbgn + nesm - 1
-    for n in range(nbgn-1, nend):
-        esm = esms[n]
-        print(n, esm, nesm)
-        fnameins = cd.datafile(varname, model, scenario, ybgn = ybgn, yend = yend, regrid = True, pforcingdir = esm, spf = True)
-
-        fnameints = list(map(lambda x: x.replace('_Omon', 'top_Omon').replace('L32', ''), fnameins))
-        lon, lat, depth, time, var = cd.ReadData3d(fnameins, varname, ybgn, yend)
-        lon, lat, time, vartop = cd.ReadData2d(fnameints, varname+'top', ybgn, yend)
-
-        km0 = np.where(depth == 3000.)[0][0] + 1
-        depth = np.r_[0, depth[:km0]]
-        var = np.ma.concatenate([vartop[:,np.newaxis], var[:,:km0]], axis=1)
-
-        if n == nbgn-1:
-            varM = var/nesm
-        else:
-            varM = varM + var/nesm
-            
+    n = nend-1
+    esm = esms[n]
+    fnameins = cd.datafile(varname, model, scenario, ybgn = ybgn, yend = yend, regrid = True, pforcingdir = esm, spf = True, dirbase = dirbase0)     
     esmout = cd.EsmEMout(esms)
     esm0 = esm
     
@@ -60,11 +48,50 @@ def main(model, scenario, varname, esms = [], nesm = -1, nbgn = 1, ybgn = -9999,
 
     # outputfile = fnameins[-1][:-16].replace(esm0, esmout+'_'+str(nesm).zfill(3)+'EM') + str(ybgn)+'01-'+str(yend)+'12.nc'
     outputfile = fnameins[-1][:-16].replace(esm0, esmout+'_'+str(nesm).zfill(3)+'EM').replace('L32', 'L'+str(km0+1)) + str(ybgn)+'01-'+str(yend)+'12.nc'
+    outputfile = outputfile.replace(dirbase0, cd.datadirbase(regrid = True))    
     outputdir = os.path.dirname(outputfile)
     if os.path.isdir(outputdir) == False:
         os.makedirs(outputdir)
     print(outputfile)
-    ncw.write_woa1x1_4d(outputfile, time, depth, lon, lat, varM, varname)
+
+    if os.path.isfile(outputfile) == False:
+        renew = True
+    
+    inputfile = outputfile.replace(cd.datadirbase(regrid = True), cd.datadirbase(regrid = True, user = user0))
+    if os.path.isfile(inputfile) == False:
+        ccp0 = False
+        clnk = False
+    
+    if renew:
+        if os.path.isfile(outputfile):
+            subprocess.run('rm '+outputfile, shell=True)         
+        if ccp0:
+            subprocess.run('cp '+inputfile+' '+outputfile, shell=True)
+        else:
+            if clnk:
+                subprocess.run('ln -sfn '+inputfile+' '+outputfile, shell=True)
+            else:     
+                nend = nbgn + nesm - 1
+                for n in range(nbgn-1, nend):
+                    esm = esms[n]
+                    print(n, esm, nesm)
+                    # fnameins = cd.datafile(varname, model, scenario, ybgn = ybgn, yend = yend, regrid = True, pforcingdir = esm, spf = True)
+                    fnameins = cd.datafile(varname, model, scenario, ybgn = ybgn, yend = yend, regrid = True, pforcingdir = esm, spf = True, dirbase = dirbase0)     
+                    
+                    fnameints = list(map(lambda x: x.replace('_Omon', 'top_Omon').replace('L32', ''), fnameins))
+                    lon, lat, depth, time, var = cd.ReadData3d(fnameins, varname, ybgn, yend)
+                    lon, lat, time, vartop = cd.ReadData2d(fnameints, varname+'top', ybgn, yend)
+                    
+                    km0 = np.where(depth == 3000.)[0][0] + 1
+                    depth = np.r_[0, depth[:km0]]
+                    var = np.ma.concatenate([vartop[:,np.newaxis], var[:,:km0]], axis=1)
+                    
+                    if n == nbgn-1:
+                        varM = var/nesm
+                    else:
+                        varM = varM + var/nesm
+            
+                ncw.write_woa1x1_4d(outputfile, time, depth, lon, lat, varM, varname)
     
 
 if __name__ == '__main__':

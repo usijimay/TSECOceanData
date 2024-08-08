@@ -16,6 +16,11 @@ import lowpass as lp
 sys.path.append(cmdir+"../io_interface")
 import io_interface.nc_write as ncw
 sys.path.append(cmdir+"../map")
+sys.path.append(cmdir+"../machine")
+import varsrv
+sys.path.append(cmdir+"../obs")    
+import obs.read_sst_module as rs    
+
 
 ybgn = 1850; yend = 2100
 ybgnt = 1961; yendt = 2020
@@ -76,7 +81,7 @@ cann = False
 # nes0 = -999
 nes0 = 2
 
-def main(tgt, models, scenario, ybgnp, yendp, ycedgp = ycedgp, ybgn = 1850, yend =2100, ybgnt = 1961, yendt = 2020, cscl = True, cem = True, ctd = False, tdt = 'linear', clp = False, lpt = 'butter', order=1, coy = 10, cann = False, esmsem = [], nes0 = -999):
+def main(tgt, models, scenario, ybgnp, yendp, ycedgp = ycedgp, ybgn = 1850, yend =2100, ybgnt = 1961, yendt = 2020, cscl = True, cem = True, ctd = False, tdt = 'linear', clp = False, lpt = 'butter', order=1, coy = 10, cann = False, esmsem = [], nes0 = -999, renew = False, ccp0 = False, clnk = False, user0 = 'usijimay'):
 
     ordfnc = (lambda n: "%d%s" % (n, "tsnrhtdd"[(n / 10 % 10 != 1) * (n % 10 < 4) * n % 10::4]))
     nms = np.size(models)    
@@ -91,57 +96,159 @@ def main(tgt, models, scenario, ybgnp, yendp, ycedgp = ycedgp, ybgn = 1850, yend
             nes = em.neof_user(tgt, scenario, model)  
         else:
             nes = nes0
-            
-        ifscr, ifptn, ifclm, lon, lat, pcnm, cvnm, tosMM, area = ReadEOF(model, scenario, esms, ybgnp, yendp, -999, ctd = ctd, tdt = tdt, clp = clp, lpt = lpt, order=order, coy = coy, ycedg = ycedgp, cout = cout, cann = cann)
+
+        ifegv,  ifscr,  ifptn,  ifclm  = vout.outputfiles(model, 'tos', scenario, esms, ybgnp, yendp, ctd = ctd, tdt = tdt, clp = clp, lpt = lpt, order=order, coy = coy, cann = cann, ycedg = ycedgp)
         ofscr = ifscr.replace('.dat', '_extend_'+str(ybgn)+'-'+str(yend)+'.dat')
-
-        tosM = ReadTos(model, scenario, esms, ybgn, yend, cann = cann)
-        prjt = PrjTTos(-999, tosM, tosMM, cvnm, area)
-        prjt[:,ybgnp-ybgn:yendp+1-ybgn] = pcnm
-
-        print(ofscr)
-        prjt.data.reshape(-1).astype('<f').tofile(ofscr)
-        
-        depth, km0 = depthkm0()
+        if os.path.isfile(ofscr) == False:
+            renew = True        
         for varname in ['thetao', 'so']:
             ofclm = ifclm.replace('tos', varname)
-
-            ptn, varMM = PrjS3D(model, scenario, varname, esms, ybgnp, yendp, nes, pcnm, km0, ctd = ctd, tdt = tdt, clp = clp, lpt = lpt, order=order, coy = coy, ycedg = ycedgp, cann = cann)
-
-            if cann:
-                for ne in range(nes):
-                    # ofptn = ifptn.replace('tos_eofs', varname+'_tospcsprj')
-                    ofptn = ifptn.replace('tos_eofs', varname+'_tospc'+str(ne+1)+'prj')
-                    print(ofptn)
-                    ncw.write_woa1x1_4d(ofptn, 1+np.arange(1), depth[:km0], lon, lat, ptn.reshape(nes,km0,180,360)[ne:ne+1], varname)    
-
-                print(ofclm)
-                ncw.write_woa1x1_4d(ofclm, 1+np.arange(1), depth[:km0], lon, lat, varMM.reshape(1,km0,180,360), varname)       
-            else:
-                for ne in range(nes):
-                    ofptn = ifptn.replace('tos_eofs', varname+'_tospc'+str(ne+1)+'prj')
-                    print(ofptn)
-                    ncw.write_woa1x1_4d(ofptn, 1+np.arange(12), depth[:km0], lon, lat, ptn[ne], varname)
-                print(ofclm)
-                ncw.write_woa1x1_4d(ofclm, 1+np.arange(12), depth[:km0], lon, lat, varMM.reshape(12,km0,180,360), varname)       
-        
+            if os.path.isfile(ofclm) == False:
+                renew = True
+            for ne in range(nes):                
+                ofptn = ifptn.replace('tos_eofs', varname+'_tospc'+str(ne+1)+'prj')                        
+                if os.path.isfile(ofptn) == False:
+                    renew = True
         if cscl:
             if tgt == 'hist':
-                tosgaM = ReadANNGMEM(scenario, model, 'tos', esms, ybgn, yend)
-                fct0 = ScalingFactorHist(ybgnt, yendt, tosgaM[ybgnt-ybgn:yendt-ybgn+1])
                 ofscl = ifscr.replace('scr', 'sclfct_'+str(ybgnt)+'-'+str(yendt)+'_obstrnd')
             elif 'ssp' in tgt:
-                fct0 = ScalingFactorSSP(scenario, model, esms)
                 ofscl = ifscr.replace('scr', 'sclfct_aw')
+            if os.path.isfile(ofscl) == False:
+                renew = True            
+                    
+
+        ifegv0, ifscr0, ifptn0, ifclm0 = vout.outputfiles(model, 'tos', scenario, esms, ybgnp, yendp, ctd = ctd, tdt = tdt, clp = clp, lpt = lpt, order=order, coy = coy, cann = cann, ycedg = ycedgp, user = user0)
+        ofscr0 = ifscr0.replace('.dat', '_extend_'+str(ybgn)+'-'+str(yend)+'.dat')        
+
+        if os.path.isfile(ofscr0) == False:
+            ccp0 = False
+            clnk = False
+
+        for varname in ['thetao', 'so']:
+            ofclm0 = ifclm0.replace('tos', varname)
+            if os.path.isfile(ofclm0) == False:
+                ccp0 = False
+                clnk = False
+                
+            for ne in range(nes):                
+                ofptn0 = ifptn0.replace('tos_eofs', varname+'_tospc'+str(ne+1)+'prj')                        
+                if os.path.isfile(ofptn0) == False:
+                    ccp0 = False
+                    clnk = False
+                    
+        if cscl:
+            if tgt == 'hist':
+                ofscl0 = ifscr0.replace('scr', 'sclfct_'+str(ybgnt)+'-'+str(yendt)+'_obstrnd')
+            elif 'ssp' in tgt:
+                ofscl0 = ifscr0.replace('scr', 'sclfct_aw')
+            if os.path.isfile(ofscl0) == False:
+                ccp0 = False
+                clnk = False
+
+        if renew:
+            if os.path.isfile(ofscr):
+                subprocess.run('rm '+ofscr, shell=True)                                
+            for varname in ['thetao', 'so']:
+                ofclm = ifclm.replace('tos', varname)
+                if os.path.isfile(ofclm):
+                    subprocess.run('rm '+ofclm, shell=True) 
+                for ne in range(nes):                
+                    ofptn = ifptn.replace('tos_eofs', varname+'_tospc'+str(ne+1)+'prj')                        
+                    if os.path.isfile(ofptn):
+                        subprocess.run('rm '+ofptn, shell=True)
+            if cscl:
+                if tgt == 'hist':
+                    ofscl = ifscr.replace('scr', 'sclfct_'+str(ybgnt)+'-'+str(yendt)+'_obstrnd')
+                elif 'ssp' in tgt:
+                    ofscl = ifscr.replace('scr', 'sclfct_aw')
+                if os.path.isfile(ofscl):
+                    subprocess.run('rm '+ofscl, shell=True)                    
+                        
+            if ccp0:
+                subprocess.run('cp '+ofscr0+' '+ofscr, shell=True)    
+                for varname in ['thetao', 'so']:
+                    ofclm  =  ifclm.replace('tos', varname)
+                    ofclm0 = ifclm0.replace('tos', varname)
+                    subprocess.run('cp '+ofclm0+' '+ofclm, shell=True)    
+                    for ne in range(nes):                
+                        ofptn  =  ifptn.replace('tos_eofs', varname+'_tospc'+str(ne+1)+'prj')                        
+                        ofptn0 = ifptn0.replace('tos_eofs', varname+'_tospc'+str(ne+1)+'prj')   
+                        subprocess.run('cp '+ofptn0+' '+ofptn, shell=True)
+                if cscl:
+                    if tgt == 'hist':
+                        ofscl  =  ifscr.replace('scr', 'sclfct_'+str(ybgnt)+'-'+str(yendt)+'_obstrnd')
+                        ofscl0 = ifscr0.replace('scr', 'sclfct_'+str(ybgnt)+'-'+str(yendt)+'_obstrnd')                        
+                    elif 'ssp' in tgt:
+                        ofscl  =  ifscr.replace('scr', 'sclfct_aw')
+                        ofscl0 = ifscr0.replace('scr', 'sclfct_aw')                        
+                    subprocess.run('cp '+ofscl0+' '+ofscl, shell=True)                            
+            else:
+                if clnk:
+                    subprocess.run('ln -sfn '+ofscr0+' '+ofscr, shell=True)    
+                    for varname in ['thetao', 'so']:
+                        ofclm  =  ifclm.replace('tos', varname)
+                        ofclm0 = ifclm0.replace('tos', varname)
+                        subprocess.run('ln -sfn '+ofclm0+' '+ofclm, shell=True)    
+                        for ne in range(nes):                
+                            ofptn  =  ifptn.replace('tos_eofs', varname+'_tospc'+str(ne+1)+'prj')                        
+                            ofptn0 = ifptn0.replace('tos_eofs', varname+'_tospc'+str(ne+1)+'prj')   
+                            subprocess.run('ln -sfn '+ofptn0+' '+ofptn, shell=True)
+                    if cscl:
+                        if tgt == 'hist':
+                            ofscl  =  ifscr.replace('scr', 'sclfct_'+str(ybgnt)+'-'+str(yendt)+'_obstrnd')
+                            ofscl0 = ifscr0.replace('scr', 'sclfct_'+str(ybgnt)+'-'+str(yendt)+'_obstrnd')                        
+                        elif 'ssp' in tgt:
+                            ofscl  =  ifscr.replace('scr', 'sclfct_aw')
+                            ofscl0 = ifscr0.replace('scr', 'sclfct_aw')                        
+                        subprocess.run('ln -sfn '+ofscl0+' '+ofscl, shell=True)                              
+                else:            
+                    ifscr, ifptn, ifclm, lon, lat, pcnm, cvnm, tosMM, area = ReadEOF(model, scenario, esms, ybgnp, yendp, -999, ctd = ctd, tdt = tdt, clp = clp, lpt = lpt, order=order, coy = coy, ycedg = ycedgp, cout = cout, cann = cann)
+
+                    tosM = ReadTos(model, scenario, esms, ybgn, yend, cann = cann)
+                    prjt = PrjTTos(-999, tosM, tosMM, cvnm, area)
+                    prjt[:,ybgnp-ybgn:yendp+1-ybgn] = pcnm
+                    print(ofscr)
+                    prjt.data.reshape(-1).astype('<f').tofile(ofscr)
+        
+                    depth, km0 = depthkm0()
+                    for varname in ['thetao', 'so']:
+                        ofclm = ifclm.replace('tos', varname)
+
+                        ptn, varMM = PrjS3D(model, scenario, varname, esms, ybgnp, yendp, nes, pcnm, km0, ctd = ctd, tdt = tdt, clp = clp, lpt = lpt, order=order, coy = coy, ycedg = ycedgp, cann = cann)
+
+                        if cann:
+                            for ne in range(nes):
+                                # ofptn = ifptn.replace('tos_eofs', varname+'_tospcsprj')
+                                ofptn = ifptn.replace('tos_eofs', varname+'_tospc'+str(ne+1)+'prj')
+                                print(ofptn)
+                                ncw.write_woa1x1_4d(ofptn, 1+np.arange(1), depth[:km0], lon, lat, ptn.reshape(nes,km0,180,360)[ne:ne+1], varname)    
+
+                            print(ofclm)
+                            ncw.write_woa1x1_4d(ofclm, 1+np.arange(1), depth[:km0], lon, lat, varMM.reshape(1,km0,180,360), varname)       
+                        else:
+                            for ne in range(nes):
+                                ofptn = ifptn.replace('tos_eofs', varname+'_tospc'+str(ne+1)+'prj')
+                                print(ofptn)
+                                ncw.write_woa1x1_4d(ofptn, 1+np.arange(12), depth[:km0], lon, lat, ptn[ne], varname)
+                            print(ofclm)
+                            ncw.write_woa1x1_4d(ofclm, 1+np.arange(12), depth[:km0], lon, lat, varMM.reshape(12,km0,180,360), varname)       
+        
+                    if cscl:
+                        if tgt == 'hist':
+                            tosgaM = ReadANNGMEM(scenario, model, 'tos', esms, ybgn, yend)
+                            fct0 = ScalingFactorHist(ybgnt, yendt, tosgaM[ybgnt-ybgn:yendt-ybgn+1])
+                            ofscl = ifscr.replace('scr', 'sclfct_'+str(ybgnt)+'-'+str(yendt)+'_obstrnd')
+                        elif 'ssp' in tgt:
+                            fct0 = ScalingFactorSSP(scenario, model, esms)
+                            ofscl = ifscr.replace('scr', 'sclfct_aw')
             
-            print(ofscl)
-            fct0.reshape(-1).astype('<f').tofile(ofscl)
+                        print(ofscl)
+                        fct0.reshape(-1).astype('<f').tofile(ofscl)
 
 
 def ScalingFactorHist(ybgnt, yendt, sstglbm, cann = True):
     import calendar
-    sys.path.append("../obs")    
-    import read_sst_module as rs    
     
     day = calendar.mdays[1:]    
     
