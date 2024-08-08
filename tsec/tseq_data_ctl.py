@@ -48,23 +48,23 @@ cann = False
 def CreateData():
     # # hstdir = 'PAST_BIAS/FORA-Proj_6120_5525_dy1_test'; ybgn = 1962; yend = 2020; clnk = False
     # hstdir = 'PAST_BIAS/FORA-Proj_6120_5525_dy1_test'; ybgn = 1962; yend = 2020; clnk = True
-    hstdir = 'PAST_BIAS/FORA-Proj_6120_5525_dy1_mod_20240123'; ybgn = 1962; yend = 2020
-    renew = False; ccp0 = False; clnk = True
-    CreateDataObs(hstdir, ybgn, yend, renew = renew, ccp0 = ccp0, clnk = clnk)
-    # nwsdir = 'NWMSPN_BIAS/FORA-Proj_6120_5525_dy1_test'; nwmdir = 'NWM_BIAS/FORA-Proj_6120_5525_dy1_test'; spndir = 'SPN_BIAS/FORA-Proj_6120_5525_dy1_test'
-    nwsdir = 'NWMSPN_BIAS/FORA-Proj_6120_5525_dy1'; nwmdir = 'NWM_BIAS/FORA-Proj_6120_5525_dy1_nwm'; spndir = 'SPN_BIAS/FORA-Proj_6120_5525_dy1'    
-    CreateDataHst(nwsdir = nwsdir, nwmdir = nwmdir, spndir = spndir, hstdir = hstdir, renew = renew, ccp0 = ccp0, clnk = clnk)
-    CreateDataSSP(renew = renew, ccp0 = ccp0, clnk = clnk)            
+    # hstdir = 'PAST_BIAS/FORA-Proj_6120_5525_dy1_mod_20240123'; ybgn = 1962; yend = 2020
+    # renew = False; ccp0 = False; clnk = True
+    # CreateDataObs(hstdir, ybgn, yend, renew = renew, ccp0 = ccp0, clnk = clnk)
+    # # nwsdir = 'NWMSPN_BIAS/FORA-Proj_6120_5525_dy1_test'; nwmdir = 'NWM_BIAS/FORA-Proj_6120_5525_dy1_test'; spndir = 'SPN_BIAS/FORA-Proj_6120_5525_dy1_test'
+    # nwsdir = 'NWMSPN_BIAS/FORA-Proj_6120_5525_dy1'; nwmdir = 'NWM_BIAS/FORA-Proj_6120_5525_dy1_nwm'; spndir = 'SPN_BIAS/FORA-Proj_6120_5525_dy1'    
+    # CreateDataHst(nwsdir = nwsdir, nwmdir = nwmdir, spndir = spndir, hstdir = hstdir, renew = renew, ccp0 = ccp0, clnk = clnk)
+    # CreateDataSSP(renew = renew, ccp0 = ccp0, clnk = clnk)            
 
 
     # # renew = False; ccp0 = False; clnk = True
     # # renew = False; ccp0 = True; clnk = False
-    # renew = False; ccp0 = False; clnk = False        
-    # hstdir = 'PAST_BIAS/FORA-Proj_6120_5525_dy1_mod_20240123'; ybgn = 1962; yend = 2020
-    # CreateDataObs(hstdir, ybgn, yend, renew = renew, ccp0 = ccp0, clnk = clnk)
-    # nwsdir = 'NWMSPN_BIAS/FORA-Proj_6120_5525_dy1'; nwmdir = 'NWM_BIAS/FORA-Proj_6120_5525_dy1_defsi'; spndir = 'SPN_BIAS/FORA-Proj_6120_5525_dy1'
-    # CreateDataHst(nwsdir = nwsdir, nwmdir = nwmdir, spndir = spndir, hstdir = hstdir, renew = renew, ccp0 = ccp0, clnk = clnk)
-    # CreateDataSSP(renew = renew, ccp0 = ccp0, clnk = clnk)        
+    renew = False; ccp0 = False; clnk = False        
+    hstdir = 'PAST_BIAS/FORA-Proj_6120_5525_dy1_mod_20240123'; ybgn = 1962; yend = 2020
+    CreateDataObs(hstdir, ybgn, yend, renew = renew, ccp0 = ccp0, clnk = clnk)
+    nwsdir = 'NWMSPN_BIAS/FORA-Proj_6120_5525_dy1'; nwmdir = 'NWM_BIAS/FORA-Proj_6120_5525_dy1_nwm'; spndir = 'SPN_BIAS/FORA-Proj_6120_5525_dy1'
+    CreateDataHst(nwsdir = nwsdir, nwmdir = nwmdir, spndir = spndir, hstdir = hstdir, renew = renew, ccp0 = ccp0, clnk = clnk)
+    CreateDataSSP(renew = renew, ccp0 = ccp0, clnk = clnk)        
     # pass
     
 

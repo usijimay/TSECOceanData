@@ -227,7 +227,7 @@ def spn_tssiptb_cbst(dirname, ybgn, yend, ybgnr, yendr, ybgnt = -9999, yendt = -
                                     go.grbsi(outputfile, year, lon, lat, sio)                    
                                 if '/cobe-sst2_ptb_1x1_' in outputfile:                                    
                                     go.grbptb(outputfile, year, lon, lat, tp, kpara =1, prec=0.001)
-                                if '/cobe-sst2_ptb_1x1_' in outputfile:                                    
+                                if '/cobe-sst2_sic_1x1_' in outputfile:                                    
                                     go.grbptb(outputfile, year, lon, lat, ip, kpara = 191, prec=0.01)                                            
                                     
                 # go.grbts(fodir+dirname+'/ProjD-7.5_1x1_'+str(year)+'.grb2', year, lon, lat, depth, t, s)                
@@ -562,7 +562,7 @@ def nwmspn_tssiptb_cbst(dirname, ybgn, yend, ybgnr, yendr, ybgnt = -9999, yendt 
                                     go.grbsi(outputfile, year, lon, lat, sio)                    
                                 if '/cobe-sst2_ptb_1x1_' in outputfile:                                    
                                     go.grbptb(outputfile, year, lon, lat, tp, kpara =1, prec=0.001)
-                                if '/cobe-sst2_ptb_1x1_' in outputfile:                                    
+                                if '/cobe-sic2_ptb_1x1_' in outputfile:                                    
                                     go.grbptb(outputfile, year, lon, lat, ip, kpara = 191, prec=0.01)                                            
                 
                 # go.grbts(fodir+dirname+'/ProjD-7.5_1x1_'+str(year)+'.grb2', year, lon, lat, depth, t, s)        
