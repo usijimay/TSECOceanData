@@ -49,8 +49,8 @@ def CreateData():
     # # hstdir = 'PAST_BIAS/FORA-Proj_6120_5525_dy1_test'; ybgn = 1962; yend = 2020; clnk = False
     # hstdir = 'PAST_BIAS/FORA-Proj_6120_5525_dy1_test'; ybgn = 1962; yend = 2020; clnk = True
     hstdir = 'PAST_BIAS/FORA-Proj_6120_5525_dy1_mod_20240123'; ybgn = 1962; yend = 2020
-    # renew = False; ccp0 = False; clnk = True
-    renew = False; ccp0 = False; clnk = False    
+    renew = False; ccp0 = False; clnk = True
+    # renew = False; ccp0 = False; clnk = False    
     CreateDataObs(hstdir, ybgn, yend, renew = renew, ccp0 = ccp0, clnk = clnk)
     # # nwsdir = 'NWMSPN_BIAS/FORA-Proj_6120_5525_dy1_test'; nwmdir = 'NWM_BIAS/FORA-Proj_6120_5525_dy1_test'; spndir = 'SPN_BIAS/FORA-Proj_6120_5525_dy1_test'
     nwsdir = 'NWMSPN_BIAS/FORA-Proj_6120_5525_dy1'; nwmdir = 'NWM_BIAS/FORA-Proj_6120_5525_dy1_nwm'; spndir = 'SPN_BIAS/FORA-Proj_6120_5525_dy1'    
@@ -273,10 +273,12 @@ def CreateDataSSP(ctd = False, tdt = 'linear', clp = True, lpt = 'butter', order
             cscl = False
             ybgnts = [1961, 1971, 1981, 1991, 2001, 2011]
         ybgnp, yendp, ycedgp = EofYearDefaults(tgt)        
-        ta2g.MultiModel(models, np.r_['historical', scenarios], ['tas'])
 
         esmsem = em.EsmsUserMultiModel()  # Ensemble member lists of each model
 
+        if cscl:
+            ta2g.MultiModel(models, np.r_[['historical'], scenarios], ['tas'], esmsem)
+        
         print('Create ensemble mean SST data of each model for ' + tgt) 
         # # Create ensemble mean SST data of each model
         cem.MultiModel(models, scenarios, ['tos'], esmsem, order = 2, renew = renew, ccp0 = ccp0, clnk = clnk, user0 = user0)        
