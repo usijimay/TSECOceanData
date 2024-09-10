@@ -48,24 +48,25 @@ cann = False
 def CreateData():
     # # hstdir = 'PAST_BIAS/FORA-Proj_6120_5525_dy1_test'; ybgn = 1962; yend = 2020; clnk = False
     # hstdir = 'PAST_BIAS/FORA-Proj_6120_5525_dy1_test'; ybgn = 1962; yend = 2020; clnk = True
-    # hstdir = 'PAST_BIAS/FORA-Proj_6120_5525_dy1_mod_20240123'; ybgn = 1962; yend = 2020
-    # renew = False; ccp0 = False; clnk = True
-    # CreateDataObs(hstdir, ybgn, yend, renew = renew, ccp0 = ccp0, clnk = clnk)
-    # # nwsdir = 'NWMSPN_BIAS/FORA-Proj_6120_5525_dy1_test'; nwmdir = 'NWM_BIAS/FORA-Proj_6120_5525_dy1_test'; spndir = 'SPN_BIAS/FORA-Proj_6120_5525_dy1_test'
-    # nwsdir = 'NWMSPN_BIAS/FORA-Proj_6120_5525_dy1'; nwmdir = 'NWM_BIAS/FORA-Proj_6120_5525_dy1_nwm'; spndir = 'SPN_BIAS/FORA-Proj_6120_5525_dy1'    
-    # CreateDataHst(nwsdir = nwsdir, nwmdir = nwmdir, spndir = spndir, hstdir = hstdir, renew = renew, ccp0 = ccp0, clnk = clnk)
-    # CreateDataSSP(renew = renew, ccp0 = ccp0, clnk = clnk)            
-
-
-    # # renew = False; ccp0 = False; clnk = True
-    # # renew = False; ccp0 = True; clnk = False
-    renew = False; ccp0 = False; clnk = False        
     hstdir = 'PAST_BIAS/FORA-Proj_6120_5525_dy1_mod_20240123'; ybgn = 1962; yend = 2020
+    # renew = False; ccp0 = False; clnk = True
+    renew = False; ccp0 = False; clnk = False    
     CreateDataObs(hstdir, ybgn, yend, renew = renew, ccp0 = ccp0, clnk = clnk)
-    nwsdir = 'NWMSPN_BIAS/FORA-Proj_6120_5525_dy1'; nwmdir = 'NWM_BIAS/FORA-Proj_6120_5525_dy1_nwm'; spndir = 'SPN_BIAS/FORA-Proj_6120_5525_dy1'
+    # # nwsdir = 'NWMSPN_BIAS/FORA-Proj_6120_5525_dy1_test'; nwmdir = 'NWM_BIAS/FORA-Proj_6120_5525_dy1_test'; spndir = 'SPN_BIAS/FORA-Proj_6120_5525_dy1_test'
+    nwsdir = 'NWMSPN_BIAS/FORA-Proj_6120_5525_dy1'; nwmdir = 'NWM_BIAS/FORA-Proj_6120_5525_dy1_nwm'; spndir = 'SPN_BIAS/FORA-Proj_6120_5525_dy1'    
     CreateDataHst(nwsdir = nwsdir, nwmdir = nwmdir, spndir = spndir, hstdir = hstdir, renew = renew, ccp0 = ccp0, clnk = clnk)
-    CreateDataSSP(renew = renew, ccp0 = ccp0, clnk = clnk)        
-    # pass
+    CreateDataSSP(renew = renew, ccp0 = ccp0, clnk = clnk)            
+
+
+    # # # renew = False; ccp0 = False; clnk = True
+    # # # renew = False; ccp0 = True; clnk = False
+    # renew = False; ccp0 = False; clnk = False        
+    # hstdir = 'PAST_BIAS/FORA-Proj_6120_5525_dy1_mod_20240123'; ybgn = 1962; yend = 2020
+    # CreateDataObs(hstdir, ybgn, yend, renew = renew, ccp0 = ccp0, clnk = clnk)
+    # nwsdir = 'NWMSPN_BIAS/FORA-Proj_6120_5525_dy1'; nwmdir = 'NWM_BIAS/FORA-Proj_6120_5525_dy1_nwm'; spndir = 'SPN_BIAS/FORA-Proj_6120_5525_dy1'
+    # CreateDataHst(nwsdir = nwsdir, nwmdir = nwmdir, spndir = spndir, hstdir = hstdir, renew = renew, ccp0 = ccp0, clnk = clnk)
+    # CreateDataSSP(renew = renew, ccp0 = ccp0, clnk = clnk)        
+    # # pass
     
 
 # hstdir = 'PAST_BIAS/FORA-Proj_6120'; ybgn = 1958; yend = 2020; ybgnts = 1955; yendts = 2021; ybgns = 1850; yends = 2021; ybgnc = 1961; yendc = 2020; clnk = True
@@ -221,8 +222,12 @@ def CreateDataHst(ctd = False, tdt = 'linear', clp = True, lpt = 'butter', order
     
 
     print('Create data for pre-industrical condition')
-    ispn.nwmspn_tssiptb_cbst(nwmdir, ybgnr, yendr, ybgnr, yendr, ybgnt = ybgnr, ytrna = ytrna, ytrnb = ytrnb, fbtrn0 = fbtrn0, fdanm0 = fdanm0, cbias = cbias, fbias0 = fbias0, dytrn = dytrn, mtrns= mtrns, renew = renew, ccp0 = ccp0, clnk = clnk, user0 = user0, sityp = 'nwm')    
-    ispn.nwmspn_sss_cbst(nwmdir, ybgnr, yendr, ybgnr, yendr, ybgnt = ybgnr, ytrna = ytrna, ytrnb = ytrnb, fbtrn0 = fbtrn0, fdanm0 = fdanm0, cbias = cbias, fbias0 = fbias0, dytrn = dytrn, mtrns= mtrns, renew = renew, ccp0 = ccp0, clnk = clnk, user0 = user0)
+    ispn.nwmspn_tssiptb_cbst(nwmdir, ybgnr-1, yendr, ybgnr, yendr, ybgnt = ybgnr, ytrna = ytrna, ytrnb = ytrnb, fbtrn0 = fbtrn0, fdanm0 = fdanm0, cbias = cbias, fbias0 = fbias0, dytrn = dytrn, mtrns= mtrns, renew = renew, ccp0 = ccp0, clnk = clnk, user0 = user0, sityp = 'nwm')    
+    ispn.nwmspn_sss_cbst(nwmdir, ybgnr-1, yendr, ybgnr, yendr, ybgnt = ybgnr, ytrna = ytrna, ytrnb = ytrnb, fbtrn0 = fbtrn0, fdanm0 = fdanm0, cbias = cbias, fbias0 = fbias0, dytrn = dytrn, mtrns= mtrns, renew = renew, ccp0 = ccp0, clnk = clnk, user0 = user0)
+
+    # ispn.nwmspn_tssiptb_cbst(nwmdir, ybgnr-1, ybgnr, ybgnr, yendr, ybgnt = ybgnr, ytrna = ytrna, ytrnb = ytrnb, fbtrn0 = fbtrn0, fdanm0 = fdanm0, cbias = cbias, fbias0 = fbias0, dytrn = dytrn, mtrns= mtrns, renew = renew, ccp0 = ccp0, clnk = clnk, user0 = user0, sityp = 'nwm')    
+    # ispn.nwmspn_sss_cbst(nwmdir, ybgnr-1, ybgnr, ybgnr, yendr, ybgnt = ybgnr, ytrna = ytrna, ytrnb = ytrnb, fbtrn0 = fbtrn0, fdanm0 = fdanm0, cbias = cbias, fbias0 = fbias0, dytrn = dytrn, mtrns= mtrns, renew = renew, ccp0 = ccp0, clnk = clnk, user0 = user0)    
+
         
     # if yendo-1 >= ytrnb:
     #     ispn.nwmspn_tssiptb_cbst(nwmdir, ytrnb, yendo-1, ybgnr, yendr, ybgnt = ybgnr, delty = 0, ytrna = ytrna, ytrnb = 9999, fbtrn0 = fbtrn0, fdanm0 = fdanm0, cbias = cbias, fbias0 = fbias0, renew = renew, ccp0 = ccp0, clnk = clnk, user0 = user0)
@@ -268,7 +273,7 @@ def CreateDataSSP(ctd = False, tdt = 'linear', clp = True, lpt = 'butter', order
             cscl = False
             ybgnts = [1961, 1971, 1981, 1991, 2001, 2011]
         ybgnp, yendp, ycedgp = EofYearDefaults(tgt)        
-        # ta2g.MultiModel(models, np.r_['historical', scenarios], ['tas'])
+        ta2g.MultiModel(models, np.r_['historical', scenarios], ['tas'])
 
         esmsem = em.EsmsUserMultiModel()  # Ensemble member lists of each model
 
@@ -290,7 +295,7 @@ def CreateDataSSP(ctd = False, tdt = 'linear', clp = True, lpt = 'butter', order
         cem.MultiModel(models, scenarios, ['siconc'], esmsem, order = 2, renew = renew, ccp0 = ccp0, clnk = clnk, user0 = user0)
 
         print('Create siconc retreat data')            
-        # create the bias-correction data
+        # # create the bias-correction data
         sr.retreat_1000(ybgnr, yendr, renew = renew, clnk = clnk, ccp0 = ccp0, user0 = user0)    
         
         if cbias:
@@ -323,12 +328,15 @@ def CreateDataSSP(ctd = False, tdt = 'linear', clp = True, lpt = 'butter', order
             print('Create ' + scenario + ' climatological siconc data')
             sics.MultiModel(models, scenario, esmsem, 2021, 2100, ybgnp, yendp, ybgnrh, yendrh, ybgnr2 = ybgnr, yendr2 = yendr, ycedgp = ycedgp, cbias = True, clp = clp, lpt = lpt, order=order, coy = coy, cscl = cscl, renew = renew, ccp0 = ccp0, clnk = clnk, user0 = user0)
 
-            print('Create input data for 2021-2100')                            
-            issp.MultiModel(models, scenario, esmsem, 2021, 2100, ybgnrh, yendrh, ybgnr2 = ybgnr, yendr2 = yendr, ycedgp = ycedgp, ybgnts = ybgnts, cbias = True, clp = clp, lpt = lpt, order=order, coy = coy, cscl = cscl, sityp = sityp)
-
+            print('Create input data for 2021-2100')
+            if cscl:
+                models = np.r_[models, ['EMS'+str(np.size(models)).zfill(2)]]
+                issp.MultiModel(models, scenario, esmsem, 2021, 2100, ybgnrh, yendrh, ybgnr2 = ybgnr, yendr2 = yendr, ycedgp = ycedgp, ybgnts = ybgnts, cbias = True, clp = clp, lpt = lpt, order=order, coy = coy, cscl = cscl, sityp = sityp, modelscls = models[:-1])
+            else: 
+                issp.MultiModel(models, scenario, esmsem, 2021, 2100, ybgnrh, yendrh, ybgnr2 = ybgnr, yendr2 = yendr, ycedgp = ycedgp, ybgnts = ybgnts, cbias = True, clp = clp, lpt = lpt, order=order, coy = coy, cscl = cscl, sityp = sityp)               
             for model in models:
                 for ybgnt in ybgnts:                
-                    dirname = scenario.upper()+biasn+siname+'/'+model+'_v'+str(int((ybgnt-ybgnrh)/10)+1).zfill(2)                
+                    dirname = scenario.upper()+biasn+siname+'/'+model+'_v'+str(int((ybgnt-ybgnrh))).zfill(2)      
                     CpCnst(['ocnsgm_2004-2018.grb2', 'ocnsgm_2004-2018.ctl'], dirname)
                 
             
@@ -458,6 +466,7 @@ def ModelsDefaults(tgt):
         models = ['ACCESS-CM2', 'CESM2', 'CNRM-CM6-1', 'CanESM5', 
                   'IPSL-CM6A-LR', 'MIROC6', 
                   'MPI-ESM1-2-LR', 'MRI-ESM2-0', 'UKESM1-0-LL']
+        # models = ['EMS09']        
     else:
         models = ['CESM2', 'CNRM-CM6-1', 'IPSL-CM6A-LR', 
                   'MIROC6', 'MPI-ESM1-2-LR', 'MRI-ESM2-0']
@@ -476,3 +485,4 @@ def EofYearDefaults(tgt):
 
 if __name__ == '__main__':
     CreateData()
+    # pass

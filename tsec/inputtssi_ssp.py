@@ -25,9 +25,9 @@ import varsrv
 sys.path.append(tsdir + "../ANL/filter")
 import lowpass as lp
 
-scenario = 'ssp126'
+# scenario = 'ssp126'
 # scenario = 'ssp245'
-# scenario = 'ssp585'
+scenario = 'ssp585'
 sityp = 'default'
 # sityp = 'cobe'
 # sityp = 'cobem'
@@ -68,7 +68,7 @@ else:
     nesmem0 = 0    
     
 esmsem = em.EsmsUserMultiModel()  # Ensemble member lists of each model
-clp = True; lpt = 'butter'; order=1; coy = 10.; cscl = False
+clp = True; lpt = 'butter'; order=1; coy = 10.# ; cscl = False
 cbias = True; fbias0 = '/data38/theme-C/usijimay/TSE-C/BIAS/FORA-Proj/hs_@v@_bias.1982-2016'
 fdanm0 = '/data38/theme-C/usijimay/TSE-C/IntVrb/EMS09_1855-2025_r1961-2020/'
 fodir = varsrv.datadirname()+'/TSE-C/input/'
@@ -99,7 +99,8 @@ def MultiModel(models, scenario, esmsem, ybgn, yend, ybgnr, yendr, ycedgp = 5, y
             esms = em.esms_user(scenario, model, ybgn, yend)
             if nesmem0 == 0:
                 nesmem += np.size(esms)
-            
+
+        print(fbtrn0)
         for ybgnt in ybgnts:                
             if cbias:
                 biasn = '_BIAS_FORA-Proj'
@@ -120,7 +121,8 @@ def MultiModel(models, scenario, esmsem, ybgn, yend, ybgnr, yendr, ycedgp = 5, y
             if model[:3] == 'EMS':            
                 ssp_tssiptb_cbst(model, scenario, '', dirname, ybgn, yend, ybgnr, yendr, ybgnr2 = ybgnr2, yendr2 = yendr2, ybgnt = ybgnt, ytrna = ytrna, ytrnb = ytrnb, dytrn = dytrn, mtrns = mtrns, cbias = cbias, fodir = fodir, fbias0 = fbias0, fbtrn0 = fbtrn0, fdanm0 = fdanm0, fnameice = fnameice, fnameptb = fnameptb, mf = mf, nf = nf, clp = clp, lpt = lpt, order=order, coy = coy, cip = cip, sityp = sityp, nesmem = nesmem, modelscls = modelscls)
             else:
-                ssp_tssiptb_cbst(model, scenario, esmsem[model], dirname, ybgn, yend, ybgnr, yendr, ybgnr2 = ybgnr2, yendr2 = yendr2, ybgnt = ybgnt, ytrna = ytrna, ytrnb = ytrnb, dytrn = dytrn, mtrns = mtrns, cbias = cbias, fodir = fodir, fbias0 = fbias0, fbtrn0 = fbtrn0, fdanm0 = fdanm0, fnameice = fnameice, fnameptb = fnameptb, mf = mf, nf = nf, clp = clp, lpt = lpt, order=order, coy = coy, cip = cip, sityp = sityp)
+                print('skp')
+                # ssp_tssiptb_cbst(model, scenario, esmsem[model], dirname, ybgn, yend, ybgnr, yendr, ybgnr2 = ybgnr2, yendr2 = yendr2, ybgnt = ybgnt, ytrna = ytrna, ytrnb = ytrnb, dytrn = dytrn, mtrns = mtrns, cbias = cbias, fodir = fodir, fbias0 = fbias0, fbtrn0 = fbtrn0, fdanm0 = fdanm0, fnameice = fnameice, fnameptb = fnameptb, mf = mf, nf = nf, clp = clp, lpt = lpt, order=order, coy = coy, cip = cip, sityp = sityp)
 
 
 # model = 'CESM2'; scenario = 'ssp126'; dirname = 'SSP126_BIAS_FORA-Proj/CESM2_m02'; ybgn = 2021; yend = 2100; ybgnr = 1961; yendr = 2020; ybgnt = 1971; ytrna = 1961; ytrnb = 2021
@@ -654,8 +656,8 @@ def datacef():
 
 
 if __name__ == '__main__':
-    # pass
-    MultiModel(models, scenario, esmsem, ybgn, yend, ybgnr, yendr, ybgnts = ybgnts, cscl = cscl, cip = True, sityp = sityp, nesmem0 = nesmem0, modelscls = modelscls)    
+    pass
+    # MultiModel(models, scenario, esmsem, ybgn, yend, ybgnr, yendr, ybgnts = ybgnts, cscl = cscl, cip = True, sityp = sityp, nesmem0 = nesmem0, modelscls = modelscls)    
     # MultiModel(models, scenario, esmsem, ybgn, yend, ybgnr, yendr, ybgnts = ybgnts, cscl = cscl, cip = True, sityp = 'default', nesmem0 = nesmem0, modelscls = modelscls)    
     # MultiModel(models, scenario, esmsem, ybgn, yend, ybgnr, yendr, ybgnts = ybgnts, cscl = cscl, cip = True, sityp = 'cobe', nesmem0 = nesmem0, modelscls = modelscls)
     # MultiModel(models, scenario, esmsem, ybgn, yend, ybgnr, yendr, ybgnts = ybgnts, cscl = cscl, cip = True, sityp = 'cobem', nesmem0 = nesmem0, modelscls = modelscls)

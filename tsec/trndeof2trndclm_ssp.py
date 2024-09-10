@@ -186,16 +186,16 @@ def main(tgt, models, scenario, varname, ybgnp, yendp, ybgnr, yendr, ycedgp = 5,
                                     varsf = (a * vara.T + b * (fct*varb+varr).T).T
 
                             ncw.write_woa1x1_4d(outputfile, np.arange(1,13), depth, lon, lat, var.reshape(12,52,180,360), varname)    
-                        if cscl:
-                            outputfile = fbasenamescls[model] + str(year)
-                            if os.path.islink(outputfile):
-                                os.unlink(outputfile)
-                            ncw.write_woa1x1_4d(outputfile, np.arange(1,13), depth, lon, lat, varsf.reshape(12,52,180,360), varname)    
+                            if cscl:
+                                outputfile = fbasenamescls[model] + str(year)
+                                if os.path.islink(outputfile):
+                                    os.unlink(outputfile)
+                                ncw.write_woa1x1_4d(outputfile, np.arange(1,13), depth, lon, lat, varsf.reshape(12,52,180,360), varname)    
 
-                            if nm == 0:
-                                varM = varsf/nms
-                            else:
-                                varM = varM + varsf/nms
+                                if nm == 0:
+                                    varM = varsf/nms
+                                else:
+                                    varM = varM + varsf/nms
 
                             
         if cscl:
