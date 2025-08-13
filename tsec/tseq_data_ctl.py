@@ -261,7 +261,9 @@ def CreateDataHst(ctd = False, tdt = 'linear', clp = True, lpt = 'butter', order
 # ybgnt = 2021; yendt = 2025; mont = 1; ybgnr = 1995; yendr = 2014
 def CreateDataSSP(ctd = False, tdt = 'linear', clp = True, lpt = 'butter', order=1, coy = 10., cann = False, ybgnt = 2021, yendt = 2025, mont = 1, ybgnr = 1995, yendr = 2014, ybgnrh = 1961, yendrh = 2020, sityp = 'default', cbias = True, renew = False, ccp0 = False, clnk = False, user0 = 'usijimay'):
     
-    tgts = ['ssps', 'ssp585']
+    # tgts = ['ssps', 'ssp585']
+    tgts = ['ssps']
+    tgts = ['ssp585']        
     for tgt in tgts:
         models = ModelsDefaults(tgt)  # Models to create the future data
         if '585' in tgt:
@@ -317,7 +319,7 @@ def CreateDataSSP(ctd = False, tdt = 'linear', clp = True, lpt = 'butter', order
         nesmemh = np.sum(list(map(lambda x: np.size(esmsem[x]), modelsh)))     
         ybgnph, yendph, ycedgph = EofYearDefaults('hist')   
         for scenario in scenarios:
-            # # Create ensemble mean TS data projected by PCs of ensemble mean SST of each model
+            # Create ensemble mean TS data projected by PCs of ensemble mean SST of each model
             print('Create ensemble mean TS data projected by PCs of ensemble mean SST of each model for ' + scenario)     
             tos23d.main(tgt, models, scenario, ybgnp, yendp, ycedgp = ycedgp, ybgn = 1850, yend = 2100, cscl = cscl, clp = clp, lpt = lpt, order=order, coy = coy, cann = cann, esmsem = esmsem, nes0 = 2, renew = renew, ccp0 = ccp0, clnk = clnk, user0 = user0)
 

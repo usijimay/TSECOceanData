@@ -84,18 +84,28 @@ def MultiModelScl(models, scenario, esmsem, ybgn, yend, ybgnp, yendp, ybgnr, yen
 
     nms = np.size(models)
     if cem:
-        nms = nms + 1    
+        nms = nms + 1
+        # nesmem = 0
+        nesmem = nesmem0
+
+        
     for nm in range(nms):
         for year in range(ybgn, yend+1):
             if nm == np.size(models):
                 if np.size(modelscls) == 0:
-                    modelscls = models.copy()                
+                    modelscls = models.copy()
+                if nesmem0 != 0:
+                    nesmem = nesmem0
                 ofclm = outputbaseEM(modelscls, scenario, nesmem, 'siconc', ybgnr2, yendr2, cscl = cscl, clp = clp, lpt = lpt, order=order, coy = coy) + str(year)
             else:
                 model = models[nm]
                 esms = esmsem[model]                        
                 ofclm = outputbase(model, scenario, esms, 'siconc', ybgnr2, yendr2, cscl = cscl, clp = clp, lpt = lpt, order=order, coy = coy) + str(year)
                 ifclm = ofclm.replace(cc.TSECCMIPTrndDir(), cc.TSECCMIPTrndDir(user=user0))
+                if nesmem0 == 0:
+                    nesmem += np.size(esms)
+
+                
             if os.path.isfile(ofclm) == False:
                 renew0 = True
             if os.path.isfile(ifclm) == False:
@@ -182,11 +192,6 @@ def MultiModelScl(models, scenario, esmsem, ybgn, yend, ybgnp, yendp, ybgnr, yen
             siarsr = np.sum(sicr.T[:,:90].data.T * area[:90], axis=(-2,-1))
             siarnr = np.sum(sicr.T[:,90:].data.T * area[90:], axis=(-2,-1))
             
-            # nesmem = 0
-            nesmem = nesmem0
-            # nms = np.size(models)
-            # if cem:
-            #     nms = nms + 1
             for nm in range(nms):
                 if nm == np.size(models):            
                     fbtrn0 = e2cs.outputbaseEM(modelscls, scenario, nesmem, 'thetao', ybgnp, yendp, ybgnr2, yendr2, ycedgp = ycedgp, cscl = cscl, clp = clp, lpt = lpt, order=order, coy = coy).replace('thetao', 'varname')
@@ -196,8 +201,6 @@ def MultiModelScl(models, scenario, esmsem, ybgn, yend, ybgnp, yendp, ybgnr, yen
                     model = models[nm]            
                     esms = esmsem[model]        
                     fbtrn0 = e2cs.outputbase(model, scenario, esms, 'thetao', ybgnp, yendp, ybgnr2, yendr2, ycedgp = ycedgp, cscl = cscl, clp = clp, lpt = lpt, order=order, coy = coy).replace('thetao', 'varname')
-                    if nesmem0 == 0:
-                        nesmem += np.size(esms)
             
                     if cscl:
                         sisclsm = sisclsmm.copy()

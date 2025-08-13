@@ -121,8 +121,7 @@ def MultiModel(models, scenario, esmsem, ybgn, yend, ybgnr, yendr, ycedgp = 5, y
             if model[:3] == 'EMS':            
                 ssp_tssiptb_cbst(model, scenario, '', dirname, ybgn, yend, ybgnr, yendr, ybgnr2 = ybgnr2, yendr2 = yendr2, ybgnt = ybgnt, ytrna = ytrna, ytrnb = ytrnb, dytrn = dytrn, mtrns = mtrns, cbias = cbias, fodir = fodir, fbias0 = fbias0, fbtrn0 = fbtrn0, fdanm0 = fdanm0, fnameice = fnameice, fnameptb = fnameptb, mf = mf, nf = nf, clp = clp, lpt = lpt, order=order, coy = coy, cip = cip, sityp = sityp, nesmem = nesmem, modelscls = modelscls)
             else:
-                print('skp')
-                # ssp_tssiptb_cbst(model, scenario, esmsem[model], dirname, ybgn, yend, ybgnr, yendr, ybgnr2 = ybgnr2, yendr2 = yendr2, ybgnt = ybgnt, ytrna = ytrna, ytrnb = ytrnb, dytrn = dytrn, mtrns = mtrns, cbias = cbias, fodir = fodir, fbias0 = fbias0, fbtrn0 = fbtrn0, fdanm0 = fdanm0, fnameice = fnameice, fnameptb = fnameptb, mf = mf, nf = nf, clp = clp, lpt = lpt, order=order, coy = coy, cip = cip, sityp = sityp)
+                ssp_tssiptb_cbst(model, scenario, esmsem[model], dirname, ybgn, yend, ybgnr, yendr, ybgnr2 = ybgnr2, yendr2 = yendr2, ybgnt = ybgnt, ytrna = ytrna, ytrnb = ytrnb, dytrn = dytrn, mtrns = mtrns, cbias = cbias, fodir = fodir, fbias0 = fbias0, fbtrn0 = fbtrn0, fdanm0 = fdanm0, fnameice = fnameice, fnameptb = fnameptb, mf = mf, nf = nf, clp = clp, lpt = lpt, order=order, coy = coy, cip = cip, sityp = sityp)
 
 
 # model = 'CESM2'; scenario = 'ssp126'; dirname = 'SSP126_BIAS_FORA-Proj/CESM2_m02'; ybgn = 2021; yend = 2100; ybgnr = 1961; yendr = 2020; ybgnt = 1971; ytrna = 1961; ytrnb = 2021
@@ -189,7 +188,7 @@ def ssp_tssiptb_cbst(model, scenario, esms, dirname, ybgn, yend, ybgnr, yendr, y
     tta = ReadDataHst(fbtrn0.replace('varname', 'thetao'), 'thetao', np.maximum(ybgn-1, 1850))
     sta = ReadDataHst(fbtrn0.replace('varname', 'so'), 'so', np.maximum(ybgn-1, 1850))
     # ica = ReadIceDataSsps(model, scenario, esms, fnameice, ybgn-1, ytrna, ytrnb, dytrn, mtrns, tta[:,0]+taa[:,0]+dtc[1:-1,0], ybgnr = ybgnr2, yendr = yendr2, ybgnt = ybgnt, clp = clp, lpt = lpt, order=order, coy = coy)
-    ica, ipa = ReadIceIPDataSsps(model, scenario, esms, fnameice, ybgn-1, ytrna, ytrnb, dytrn, mtrns, tta[:,0]+taa[:,0]+dtc[1:-1,0], tpa, ipa, ybgnr = ybgnr2, yendr = yendr2, ybgnt = ybgnt, clp = clp, lpt = lpt, order=order, coy = coy, sityp = sityp, ac = ac, bc = bc, cc = cc, nesmem = nesmem, modelscls = modelscls)    
+    ica, ipa = ReadIceIPDataSsps(model, scenario, esms, fnameice, ybgn-1, ytrna, ytrnb, dytrn, mtrns, tta[:,0]+taa[:,0]+dtc[1:-1,0], tpa, ipa, ybgnr = ybgnr2, yendr = yendr2, ybgnt = ybgnt, clp = clp, lpt = lpt, order=order, coy = coy, sityp = sityp, ac = ac, bc = bc, cc = cc, cscl = cscl, nesmem = nesmem, modelscls = modelscls)    
     
 
 
@@ -197,7 +196,7 @@ def ssp_tssiptb_cbst(model, scenario, esms, dirname, ybgn, yend, ybgnr, yendr, y
     ttb = ReadDataHst(fbtrn0.replace('varname', 'thetao'), 'thetao', np.maximum(ybgn, 1850))
     stb = ReadDataHst(fbtrn0.replace('varname', 'so'), 'so', np.maximum(ybgn, 1850))
     # icb = ReadIceDataSsps(model, scenario, esms, fnameice, ybgn, ytrna, ytrnb, dytrn, mtrns, ttb[:,0]+tab[:,0]+dtc[1:-1,0], ybgnr = ybgnr2, yendr = yendr2, ybgnt = ybgnt, clp = clp, lpt = lpt, order=order, coy = coy)
-    icb, ipb = ReadIceIPDataSsps(model, scenario, esms, fnameice, ybgn, ytrna, ytrnb, dytrn, mtrns, ttb[:,0]+tab[:,0]+dtc[1:-1,0], tpb, ipb, ybgnr = ybgnr2, yendr = yendr2, ybgnt = ybgnt, clp = clp, lpt = lpt, order=order, coy = coy, sityp = sityp, ac = ac, bc = bc, cc = cc, nesmem = nesmem, modelscls = modelscls)    
+    icb, ipb = ReadIceIPDataSsps(model, scenario, esms, fnameice, ybgn, ytrna, ytrnb, dytrn, mtrns, ttb[:,0]+tab[:,0]+dtc[1:-1,0], tpb, ipb, ybgnr = ybgnr2, yendr = yendr2, ybgnt = ybgnt, clp = clp, lpt = lpt, order=order, coy = coy, sityp = sityp, ac = ac, bc = bc, cc = cc, cscl =cscl, nesmem = nesmem, modelscls = modelscls)    
 
     for year in range(ybgn, yend+1):        
         print(year)
@@ -205,7 +204,7 @@ def ssp_tssiptb_cbst(model, scenario, esms, dirname, ybgn, yend, ybgnr, yendr, y
         ttc = ReadDataHst(fbtrn0.replace('varname', 'thetao'), 'thetao', np.minimum(year+1, 2100))
         stc = ReadDataHst(fbtrn0.replace('varname', 'so'), 'so', np.minimum(year+1, 2100))
         # icc = ReadIceDataSsps(model, scenario, esms, fnameice, np.minimum(year+1, 2100), ytrna, ytrnb, dytrn, mtrns, ttc[:,0]+tac[:,0]+dtc[1:-1,0], ybgnr = ybgnr2, yendr = yendr2, ybgnt = ybgnt, clp = clp, lpt = lpt, order=order, coy = coy)
-        icc, ipc = ReadIceIPDataSsps(model, scenario, esms, fnameice, np.minimum(year+1, 2100), ytrna, ytrnb, dytrn, mtrns, ttc[:,0]+tac[:,0]+dtc[1:-1,0], tpc, ipc, ybgnr = ybgnr2, yendr = yendr2, ybgnt = ybgnt, clp = clp, lpt = lpt, order=order, coy = coy, sityp = sityp, ac = ac, bc = bc, cc = cc, nesmem = nesmem, modelscls = modelscls)     
+        icc, ipc = ReadIceIPDataSsps(model, scenario, esms, fnameice, np.minimum(year+1, 2100), ytrna, ytrnb, dytrn, mtrns, ttc[:,0]+tac[:,0]+dtc[1:-1,0], tpc, ipc, ybgnr = ybgnr2, yendr = yendr2, ybgnt = ybgnt, clp = clp, lpt = lpt, order=order, coy = coy, sityp = sityp, ac = ac, bc = bc, cc = cc, cscl =cscl, nesmem = nesmem, modelscls = modelscls)     
 
         t = np.ma.vstack((taa[-1:]+tta[-1:], tab+ttb, tac[:1]+ttc[:1])) + dtc
         s = np.ma.vstack((saa[-1:]+sta[-1:], sab+stb, sac[:1]+stc[:1])) + dsc
