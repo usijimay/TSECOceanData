@@ -214,6 +214,147 @@ def MultiPlotTime(pngfile0, models, varga, ybgn, yend, mbgn, mend, varga0 = [], 
         plt.savefig(pngfile)    
         plt.close()
 
+        
+# def MultiPlot2DESSD(pngfile, models, nesem, lon, lat, pcnem, cvnem, ybgn, yend, nrms = [], cnrm = '', fnadd = '', ncols = 4, hratio0 = 8, fontsize = 10, fontsizec = 10, xmin = 1850, xmax = 2025, xticks = [], yticks = [], vr = [], rt = 10, cem = False, ctime = True, lonticks = np.linspace(0, 360, 3), latticks = np.linspace(-90, 90, 3), fsizex0 = 8, fsizey0 = 1.5):
+def MultiPlot2DSD(pngfile, models, nesem, lon, lat, pcnem, cvnem, ybgn, yend, nrms = [], cnrm = '', fnadd = '', ncols = 4, hratio0 = 8, fontsize = 10, fontsizec = 10, xmin = 1850, xmax = 2025, xticks = [], yticks = [], vr = [], rt = 10, cem = False, ctime = True, lonticks = np.linspace(0, 360, 3), latticks = np.linspace(-90, 90, 3), fsizex0 = 8, fsizey0 = 1.5, dpi = None):    
+
+    print(pngfile)
+    nmdls = np.size(models)
+    if cem:
+        nmadd = 1
+    else:
+        nmadd = 0
+
+    if ctime:
+        nt = 1
+    else:
+        nt = 0
+        
+    model9 = ['ACCESS-CM2', 'CESM2', 'CNRM-CM6-1', 'CanESM5', 
+              'IPSL-CM6A-LR', 'MIROC6', 
+              'MPI-ESM1-2-LR', 'MRI-ESM2-0', 'UKESM1-0-LL']
+
+    mn = 'MMM'    
+    model10 = np.r_[np.array(model9).astype(object), np.array([mn]).astype(object)]
+    cols = {}    
+    for nm in range(np.size(model10)):
+        model = model10[nm]
+        cols[model] = cm.viridis(nm/9)
+        
+    nrows = int((nmdls+nmadd+2-1)/ncols+1)
+    nncols = ncols
+    nnrows = 2*(nrows+1)
+    projection = mc.projection_type_ctp('PlateCarree', 180, 0)
+    # hratio = hratio0*np.ones(nnrows); hratio[-1] = 1
+    hratio = hratio0*np.ones(nnrows); hratio[nrows] = 1; hratio[-1] = 1    
+    gs_kw = dict(height_ratios = hratio) 
+    wdt = 1/nncols
+
+    nes = np.max(nesem)
+    figdir = os.path.dirname(pngfile)
+    if os.path.isdir(figdir) == False:
+        os.makedirs(figdir)
+
+    plt.rcParams['font.size'] = fontsize
+    plt.rcParams["axes.titlesize"]  = plt.rcParams["font.size"]
+    plt.rcParams["legend.fontsize"] = plt.rcParams["font.size"]
+    plt.rcParams["axes.labelsize"]  = plt.rcParams["font.size"]
+    plt.rcParams["xtick.labelsize"] = plt.rcParams["font.size"]
+    plt.rcParams["ytick.labelsize"] = plt.rcParams["font.size"]    
+    
+    # lntyp, cols = LineDefault(nmdls, linecolor = cm.viridis, cem = cem)
+
+    fig = plt.figure(figsize = (fsizex0, 2*fsizey0*nrows))
+    ax = fig.subplots(nnrows, nncols, subplot_kw = dict(projection = projection), gridspec_kw=gs_kw).reshape(nnrows, nncols)        
+    for ne in range(nes):
+        if np.size(np.shape(vr)) > 1:
+            vr0 = vr[ne]
+        else:
+            vr0 = vr.copy()
+
+        for nmdl in range(nmdls):
+            if nesem[nmdl] < ne+1:
+                ax[int(nmdl/ncols), np.mod(nmdl,ncols)].remove()
+                continue
+            # cformy = True
+            cformx = True
+            if np.mod(nmdl, ncols) == 0:
+                cformy = True
+            else:
+                cformy = False
+
+            nr = (nrows+1)*ne+int(nmdl/ncols)
+            nc = np.mod(nmdl,ncols)
+            ax[nr, nc].add_feature(cfeature.LAND, color = 'w')
+            ax[nr, nc].coastlines(lw=0.5)
+            ax[nr, nc] = mc.ax_setgrd(ax[nr,nc], cformx = cformx, cformy = cformy, lw_ax=0.25, lon_interval=90)
+            ax0, image0, vtick0, vticklabel0 = mc.imcf(ax[nr,nc], lon, lat, cvnem[nmdl][ne], vr=vr0, cmap = cmo.balance)
+            ax[nr,nc] = ax0
+                
+            if len(nrms) == 0:
+                ax[nr,nc].set_title('('+chr(ord('a')+ne*(nmdls+nt)+nmdl)+') ' + models[nmdl])
+            else:
+                ax[nr,nc].set_title('('+chr(ord('a')+ne*(nmdls+nt)+nmdl)+') ' + models[nmdl]+' ('+'{:.2f}'.format(nrms[nmdl][ne])+')')
+
+        # print(0.5*(ne+1)*(0.9*(1-(np.sum(hratio[:-1])+0.9*hratio[-1])/np.sum(hratio)+0.1)))
+        # cax = fig.add_axes([0.05+0.1*wdt, 0.5*(1-ne)+(0.9*(1-(np.sum(hratio[:-1])+0.9*hratio[-1])/np.sum(hratio)+0.1)), 0.9*(ncols-0.2)*wdt, 0.5*0.9*0.3*hratio[-1]/np.sum(hratio)])
+        if nrows == 3:
+            # y0 = 0.5*(1-ne)+(0.9*(1-(np.sum(hratio[:nrows])+0.9*hratio[-1])/np.sum(hratio[:nrows+1])+0.04))
+            # dy = 0.5*0.9*0.3*hratio[-1]/np.sum(hratio)
+            y0 = 0.5*(1-ne) + 0.04
+            dy = 0.01*3/nrows
+        else:
+            y0 = 0.5*(1-ne) + 0.045
+            dy = 0.01*3/nrows
+            
+        cax = fig.add_axes([0.05+0.1*wdt, y0, 0.9*(ncols-0.2)*wdt, dy])        
+        cbar = plt.colorbar(image0, cax = cax, orientation = 'horizontal', ticks = vtick0)
+
+        if nrows == 3:
+            # y0 = 0.5*(1-ne)+(0.9*(1-(np.sum(hratio[:nrows-1])+(0.9-0.15*nrows)*hratio[nrows-1])/np.sum(hratio[:nrows+1])))
+            # dy = 0.5*0.9*0.55*hratio[-2]/np.sum(hratio)
+            y0 = 0.5*(1-ne) + 0.082
+            dy = 0.27*hratio[-2]/np.sum(hratio[:nrows+1])            
+        else:
+            y0 = 0.5*(1-ne) + 0.11
+            dy = 0.285*hratio[-2]/np.sum(hratio[:nrows+1])  
+        # dx = 0.9*0.7*wdt
+        dx = 0.8*wdt        
+        if ctime:
+            axadd = fig.add_axes([0.075+0.9*(np.mod(nmdls,ncols)/nncols+0.15*wdt), y0, dx, dy])            
+
+            for nmdl in range(nmdls):
+                # if nesms[nmdl] > 0:
+                if nesem[nmdl] > ne:
+                    # axadd.plot(np.arange(ybgn,yend+1), pcnem[nmdl][ne], color = cols[nmdl], linestyle = lntyp[nmdl], label = models[nmdl][:2])
+                    axadd.plot(np.arange(ybgn,yend+1), pcnem[nmdl][ne], color = cols[models[nmdl]], label = models[nmdl][:2])                    
+            # axadd.plot(np.arange(ybgn,yend+1), pcnem[nmdl,ne], color = cols[nmdl], linestyle = lntyp[nmdl], label = models[nmdl])
+            # axadd.set_xlim(xticks[0], xticks[-1])
+            axadd.set_xlim(xmin, xmax)            
+            axadd.set_ylim(yticks[0], yticks[-1]) 
+            # axadd.set_xticks(np.linspace(xmin,xmax,xint)) 
+            axadd.set_xticks(xticks) 
+            axadd.set_yticks(yticks) 
+            axadd.set_title('('+chr(ord('a')+(ne+1)*(nmdls+nt)-1)+') ' + 'time series of PCs')
+            if np.mod(nmdls, ncols)  > 1:
+                axadd.legend(loc='lower left', bbox_to_anchor=(1.15, -0.3, 0.7, 1.4), ncol = 1, fontsize=fontsizec, labelspacing = 0.25)
+            else:
+                # axadd.legend(loc='lower left', bbox_to_anchor=(1.05, -0.1, 0.9, 1), ncol = 2, fontsize=fontsizec)
+                axadd.legend(loc='lower left', bbox_to_anchor=(1.15, -0.3, 0.9, 1), ncol = 2, fontsize=fontsizec, labelspacing = 0.25)                
+        
+        for nc in range(ncols):
+            ax[(ne+1)*(nrows+1)-1,nc].remove()
+            if nc > np.mod(nmdl,ncols):
+                ax[(ne+1)*(nrows+1)-2,nc].remove()
+
+    plt.tight_layout()
+    # plt.savefig(pngfile)
+    if dpi is None:
+        plt.savefig(pngfile)
+    else:
+        plt.savefig(pngfile, dpi = dpi)    
+    plt.close()
+        
 
 def MultiPlot2D(pngfile0, models, nesem, lon, lat, pcnem, cvnem, ybgn, yend, mbgn, mend, nrms = [], cnrm = '', fnadd = '', ncols = 4, hratio0 = 8, fontsize = 11, fontsizec = 11, xticks = [], yticks = [], vr = [], rt = 10, cem = False, ctime = True, lonticks = np.linspace(0, 360, 3), latticks = np.linspace(-90, 90, 3), fsizex0 = 13, fsizey0 = 2.5, monnames = ['']):
 
@@ -334,6 +475,8 @@ def MultiPlot2D(pngfile0, models, nesem, lon, lat, pcnem, cvnem, ybgn, yend, mbg
             plt.savefig(pngfile)    
             plt.close()
 
+
+            
 
 def MultiPlot2DClim(pngfile, models, lon, lat, varM, nrms = [], ncols = 4, hratio0 = 8, fontsize = 11, fontsizec = 11, vr = [], rt = 10, lonticks = np.linspace(0, 360, 3), latticks = np.linspace(-90, 90, 3), fsizex0 = 13, fsizey0 = 2.5, cmap = cmo.balance):
 

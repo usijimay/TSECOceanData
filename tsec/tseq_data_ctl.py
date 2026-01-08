@@ -36,6 +36,7 @@ import siclm_ssp as sics
 import inputtssi_spnnwms as ispn
 import inputtssi_hist as ihst
 import inputtssi_ssp as issp
+import inputtssi_wml as iwml
 
 ctd = False; tdt = 'linear'
 clp = True
@@ -55,7 +56,8 @@ def CreateData():
     # # nwsdir = 'NWMSPN_BIAS/FORA-Proj_6120_5525_dy1_test'; nwmdir = 'NWM_BIAS/FORA-Proj_6120_5525_dy1_test'; spndir = 'SPN_BIAS/FORA-Proj_6120_5525_dy1_test'
     nwsdir = 'NWMSPN_BIAS/FORA-Proj_6120_5525_dy1'; nwmdir = 'NWM_BIAS/FORA-Proj_6120_5525_dy1_nwm'; spndir = 'SPN_BIAS/FORA-Proj_6120_5525_dy1'    
     CreateDataHst(nwsdir = nwsdir, nwmdir = nwmdir, spndir = spndir, hstdir = hstdir, renew = renew, ccp0 = ccp0, clnk = clnk)
-    CreateDataSSP(renew = renew, ccp0 = ccp0, clnk = clnk)            
+    CreateDataSSP(renew = renew, ccp0 = ccp0, clnk = clnk)
+    CreateDataWL(renew = renew, ccp0 = ccp0, clnk = clnk)                
 
 
     # # # renew = False; ccp0 = False; clnk = True
@@ -342,7 +344,55 @@ def CreateDataSSP(ctd = False, tdt = 'linear', clp = True, lpt = 'butter', order
                 for ybgnt in ybgnts:                
                     dirname = scenario.upper()+biasn+siname+'/'+model+'_v'+str(int((ybgnt-ybgnrh))).zfill(2)      
                     CpCnst(['ocnsgm_2004-2018.grb2', 'ocnsgm_2004-2018.ctl'], dirname)
-                
+
+
+def CreateDataWL(ctd = False, tdt = 'linear', clp = True, lpt = 'butter', order=1, coy = 10., cann = False, ybgnt = 2021, yendt = 2025, mont = 1, ybgnr = 1995, yendr = 2014, ybgnrh = 1961, yendrh = 2020, sityp = 'default', cbias = True, renew = False, ccp0 = False, clnk = False, user0 = 'usijimay'):
+    
+    tgt = 'ssp585'
+    models = ModelsDefaults(tgt)  # Models to create the future data
+    scenario = 'ssp585'
+    cscl = True
+    
+    ybgnp, yendp, ycedgp = EofYearDefaults(tgt)    
+    esmsem = em.EsmsUserMultiModel()  # Ensemble member lists of each model
+    
+    if cbias:
+        biasn = '_BIAS_FORA-Proj'
+    else:
+        biasn = ''
+    if sityp == 'default':
+        siname = '_defsi'
+    elif sityp == 'cobe':
+        siname = '_cobesi'
+    elif sityp == 'cobem':
+        siname = '_cobesim'
+    else:
+        siname = ''
+        
+    modelsh = ModelsDefaults('hist')
+    nesmemh = np.sum(list(map(lambda x: np.size(esmsem[x]), modelsh)))     
+    ybgnph, yendph, ycedgph = EofYearDefaults('hist')   
+        
+    print('Create input data for WL')
+    for nwl in range(1,2):
+        if nwl == 0:
+            WL = 'WL2K'; ybgn = 2036; yend = 2055
+        elif nwl == 1:
+            WL = 'WL3K'; ybgn = 2058; yend = 2077
+        elif nwl == 2:
+            WL = 'WL4K'; ybgn = 2078; yend = 2097
+
+
+        # print('Create ' + scenario + ' climatological siconc data')
+        sics.MultiModelWL(models, scenario, esmsem, ybgn, yend, ybgnp, yendp, ybgnrh, yendrh, ybgnr2 = ybgnr, yendr2 = yendr, ycedgp = ycedgp, cbias = True, clp = clp, lpt = lpt, order=order, coy = coy, cscl = cscl, renew = renew, ccp0 = ccp0, clnk = clnk, user0 = user0)
+
+        modelmms = np.r_[models, ['EMS'+str(np.size(models)).zfill(2)]]        
+        iwml.MultiModel(WL, modelmms, scenario, esmsem, ybgn, yend, ybgnrh, yendrh, ybgnr2 = ybgnr, yendr2 = yendr, ycedgp = ycedgp, cbias = True, clp = clp, lpt = lpt, order=order, coy = coy, cscl = cscl, sityp = sityp, modelscls = modelmms[:-1])    
+        
+        for model in modelmms:
+            dirname = scenario.upper()+biasn+siname+'/'+model+'_v00'
+            CpCnst(['ocnsgm_2004-2018.grb2', 'ocnsgm_2004-2018.ctl'], dirname)
+        
             
 def CreateDataNW():
     pass
@@ -488,5 +538,5 @@ def EofYearDefaults(tgt):
 
 
 if __name__ == '__main__':
-    CreateData()
-    # pass
+    # CreateData()
+    pass

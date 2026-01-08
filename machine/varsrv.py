@@ -5,8 +5,8 @@ import socket
 def datausername():
 
     uname = ''   # describe your user name for data output
-    # uname = 'usijimay'
-    uname = 'd0112'
+    uname = 'usijimay'
+    # uname = 'd0112'
     # uname = 'usijimay_ln'
     # uname = 'usijimay_cp'
     # uname = 'usijimay_new'            

@@ -6,6 +6,8 @@ import subprocess
 import calendar
 from memory_profiler import profile
 tsdir = os.path.dirname(os.path.abspath(__file__)) + '/'
+sys.path.append(tsdir+"../machine")
+import varsrv
 import trndeof2trndclm_hist as th
 # import tsec.vfill as vf
 import tsec.vfillf90 as vf
@@ -62,7 +64,7 @@ tdt = 'linear'
 cout = False
 # cscl = True
 
-def main(tgt, models, scenario, varname, ybgnp, yendp, ybgnr, yendr, ycedgp = 5, ybgn = 1850, yend = 2100, ybgnf = 2021, yendf = 2100, cscl = True, cem = True, ctd = False, tdt = 'linear', clp = False, lpt = 'butter', order=1, coy = 10, ybgnt = 2021, yendt = 2025, mont = 1, fbase0 = '/data38/theme-C/usijimay/TSE-C/CMIP_trend/EMS09/ssp245/varname_tospcsprj_scl_10ycutoff_1st_butter_LP_5edge_Omon_EMS09_ssp245_101EM_1x1_1855-2025_r1961-2020.', renew = False, ccp0 = False, clnk = False, user0 = 'usijimay'):
+def main(tgt, models, scenario, varname, ybgnp, yendp, ybgnr, yendr, ycedgp = 5, ybgn = 1850, yend = 2100, ybgnf = 2021, yendf = 2100, cscl = True, cem = True, ctd = False, tdt = 'linear', clp = False, lpt = 'butter', order=1, coy = 10, ybgnt = 2021, yendt = 2025, mont = 1, fbase0 = varsrv.datadirname()+'/TSE-C/CMIP_trend/EMS09/ssp245/varname_tospcsprj_scl_10ycutoff_1st_butter_LP_5edge_Omon_EMS09_ssp245_101EM_1x1_1855-2025_r1961-2020.', renew = False, ccp0 = False, clnk = False, user0 = 'usijimay'):
 
     
     varr = ReadDataClm(fbase0.replace('varname', varname), varname, ybgnr, yendr)

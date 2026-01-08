@@ -300,7 +300,7 @@ def cbs(fig, ax, images, nrows, ncols, vticks, sngl_cbar = False, vticklabels = 
 
     
     
-def ax_setgrd(ax, projection_type='PlateCarree', xlim = [0., 359.9], ylim = [-90., 90.], lon_interval = 60, lat_interval = 30, lw_ax = 1., cformx = False, cformy = False, clon = 180., clat = 90.):
+def ax_setgrd(ax, projection_type='PlateCarree', xlim = [0., 359.9], ylim = [-90., 90.], lon_interval = 60, lat_interval = 30, lw_ax = 1., cformx = False, cformy = False, clon = 180., clat = 90., cusr = False):
 
     
     gl = ax.gridlines(crs=ccrs.PlateCarree(), linewidth = lw_ax, color = 'k')
@@ -329,13 +329,26 @@ def ax_setgrd(ax, projection_type='PlateCarree', xlim = [0., 359.9], ylim = [-90
     # gl.ylabels_right = False
 
     if cformx:
-        # gl.xformatter = LONGITUDE_FORMATTER        
-        # gl.xlabels_bottom = True
-        # print(gl.xlabel_style)
-        ax.set_xticks(xticks, crs=ccrs.PlateCarree())
-        # lonfmt=LongitudeFormatter(zero_direction_label=True)
-        lonfmt=LongitudeFormatter()
-        ax.xaxis.set_major_formatter(lonfmt)
+        if cusr:
+            for xx in xticks:
+                xc = np.mod(xx, 360)
+                if xc == 0:
+                    ax.text(xx, 1.00*ylim[0]-0.00*ylim[1], str(int(xc))+r'$^{\circ}$', ha = 'center', va = 'top', transform = ccrs.PlateCarree())
+                elif xc == 180:
+                    ax.text(xx, 1.00*ylim[0]-0.00*ylim[1], str(int(xc))+r'$^{\circ}$', ha = 'center', va = 'top' , transform = ccrs.PlateCarree())                    
+                elif xc < 180:
+                    ax.text(xx, 1.00*ylim[0]-0.00*ylim[1], str(int(xc))+r'$^{\circ}$E', ha = 'center', va = 'top', transform = ccrs.PlateCarree())
+                else:
+                    ax.text(xx, 1.00*ylim[0]-0.00*ylim[1], str(int(360-xc))+r'$^{\circ}$W', ha = 'center', va = 'top', transform = ccrs.PlateCarree())            
+        else:
+            # gl.xformatter = LONGITUDE_FORMATTER        
+            # gl.xlabels_bottom = True
+            # print(gl.xlabel_style)
+            ax.set_xticks(xticks, crs=ccrs.PlateCarree())
+            # lonfmt=LongitudeFormatter(zero_direction_label=True)
+            lonfmt=LongitudeFormatter()
+            ax.xaxis.set_major_formatter(lonfmt)
+                    
     if cformy:
         ax.set_yticks(yticks,crs=ccrs.PlateCarree())
         latfmt=LatitudeFormatter()
