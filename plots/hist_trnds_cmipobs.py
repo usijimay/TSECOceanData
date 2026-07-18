@@ -163,8 +163,12 @@ def main(dpi = None, nf = 9):
         ax = mc.ax_setgrd(ax, cformx = cformx, cformy = cformy, lw_ax=0.25, lon_interval=90)
         ax0, image0, vtick0, vticklabel0 = mc.imcf(ax, lon, lat, varf[nn], vr=vr, cmap = cmo.balance)
         ax = ax0                
-        ax.set_title(label[nn]+' ('+'{:.2f}'.format(nrmf[nn])+')')                    
-
+        # ax.set_title(label[nn]+' ('+'{:.2f}'.format(nrmf[nn])+')')                    
+        if np.abs(nrmf[nn]) >= 1.e-1:
+            ax.set_title(label[nn]+' ('+'{:.2f}'.format(nrmf[nn])+r"$\!{}^\circ\!\mathrm{C}$"+")")
+        elif np.abs(nrmf[nn]) >= 1.e-2:
+            ax.set_title(label[nn]+' ('+'{:.3f}'.format(nrmf[nn])+r"$\!{}^\circ\!\mathrm{C}$"+")")      
+            
     cax = fig.add_axes([0.2,0.1,0.6,0.02])    
     cbar = plt.colorbar(image0, cax = cax, orientation = 'horizontal', ticks = np.linspace(vr[0],vr[1],vr[2]))
     fig.subplots_adjust(top=0.98, bottom=0.12, left = 0.08, right=0.98, hspace = -0.2, wspace=0.1)            
@@ -173,7 +177,11 @@ def main(dpi = None, nf = 9):
     # ax.set_position([0.9*pos.x0+0.1*pos.x1, 0.8*pos.y0+0.2*pos.y1, 0.9*pos.width, pos.height * 0.6])
     ax.set_position([0.9*pos.x0+0.1*pos.x1, 0.8*pos.y0+0.2*pos.y1, 0.6*pos.width, pos.height * 0.6])        
     for nn in range(5):
-        ax.plot(np.arange(1855,2016), vart[nn], color = cols[nn], label = '('+chr(ord('a')+nn)+')')
+        if nn == 3:
+            ax.plot(np.arange(1855,2016), vart[nn], color = cols[nn], linewidth = 1, label = '('+chr(ord('a')+nn)+')')
+        else:
+            ax.plot(np.arange(1855,2016), vart[nn], color = cols[nn], linewidth = 2, label = '('+chr(ord('a')+nn)+')')
+            
     ax.set_xlim(1850,2015)
     ax.set_xticks(np.arange(1850,2025,50))
     ax.set_ylim(yr[0],yr[1])

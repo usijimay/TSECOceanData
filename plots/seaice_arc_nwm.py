@@ -37,9 +37,9 @@ from cartopy.mpl.ticker import LatitudeFormatter,LongitudeFormatter
 
 dpi = None
 # dpi = 900
-nf = 16
+nf = 17
 
-def main(dpi = None, nf = 16):
+def main(dpi = None, nf = 17):
 
     figdir = ff.figdir(dpi = dpi)
     
@@ -53,8 +53,9 @@ def main(dpi = None, nf = 16):
     expdir = 'NWM_BIAS/'
     model = 'FORA-Proj_6120_5525_dy1_nwm'
 
-    fbase0 = '/data16/theme-C/usijimay/TSE-C/input/'+expdir0+model0+'/cobe-sic2_1x1'
-    fbase  = '/data16/theme-C/usijimay/TSE-C/input/'+expdir +model +'/cobe-sic2_1x1'        
+
+    fbase0 = varsrv.datadirname()+'/TSE-C/input/'+expdir0+model0+'/cobe-sic2_1x1'
+    fbase  = varsrv.datadirname()+'/TSE-C/input/'+expdir +model +'/cobe-sic2_1x1'                        
     for year in years:
         print(year)
         grbf0 = pygrib.open(fbase0+ '_' +str(year)+'.grb2')

@@ -263,9 +263,9 @@ def CreateDataHst(ctd = False, tdt = 'linear', clp = True, lpt = 'butter', order
 # ybgnt = 2021; yendt = 2025; mont = 1; ybgnr = 1995; yendr = 2014
 def CreateDataSSP(ctd = False, tdt = 'linear', clp = True, lpt = 'butter', order=1, coy = 10., cann = False, ybgnt = 2021, yendt = 2025, mont = 1, ybgnr = 1995, yendr = 2014, ybgnrh = 1961, yendrh = 2020, sityp = 'default', cbias = True, renew = False, ccp0 = False, clnk = False, user0 = 'usijimay'):
     
-    # tgts = ['ssps', 'ssp585']
-    tgts = ['ssps']
-    tgts = ['ssp585']        
+    tgts = ['ssps', 'ssp585']
+    # tgts = ['ssps']
+    # tgts = ['ssp585']        
     for tgt in tgts:
         models = ModelsDefaults(tgt)  # Models to create the future data
         if '585' in tgt:
@@ -374,7 +374,7 @@ def CreateDataWL(ctd = False, tdt = 'linear', clp = True, lpt = 'butter', order=
     ybgnph, yendph, ycedgph = EofYearDefaults('hist')   
         
     print('Create input data for WL')
-    for nwl in range(1,2):
+    for nwl in range(3):
         if nwl == 0:
             WL = 'WL2K'; ybgn = 2036; yend = 2055
         elif nwl == 1:
@@ -383,14 +383,14 @@ def CreateDataWL(ctd = False, tdt = 'linear', clp = True, lpt = 'butter', order=
             WL = 'WL4K'; ybgn = 2078; yend = 2097
 
 
-        # print('Create ' + scenario + ' climatological siconc data')
+        print('Create ' + scenario + ' climatological siconc data')
         sics.MultiModelWL(models, scenario, esmsem, ybgn, yend, ybgnp, yendp, ybgnrh, yendrh, ybgnr2 = ybgnr, yendr2 = yendr, ycedgp = ycedgp, cbias = True, clp = clp, lpt = lpt, order=order, coy = coy, cscl = cscl, renew = renew, ccp0 = ccp0, clnk = clnk, user0 = user0)
 
         modelmms = np.r_[models, ['EMS'+str(np.size(models)).zfill(2)]]        
         iwml.MultiModel(WL, modelmms, scenario, esmsem, ybgn, yend, ybgnrh, yendrh, ybgnr2 = ybgnr, yendr2 = yendr, ycedgp = ycedgp, cbias = True, clp = clp, lpt = lpt, order=order, coy = coy, cscl = cscl, sityp = sityp, modelscls = modelmms[:-1])    
         
         for model in modelmms:
-            dirname = scenario.upper()+biasn+siname+'/'+model+'_v00'
+            dirname = WL+'_'+scenario.upper()+biasn+siname+'/'+model+'_v00'
             CpCnst(['ocnsgm_2004-2018.grb2', 'ocnsgm_2004-2018.ctl'], dirname)
         
             
@@ -512,6 +512,7 @@ def LnkSpn(fidir, fodir, ybgn, yend, crm = False, fdir0 = varsrv.datadirname()+'
 def CpCnst(fnameins, fodir, fidir0 = varsrv.datadirname(user = 'usijimay')+'/TSE-C/cnst/', fodir0 = varsrv.datadirname()+'/TSE-C/input/'):
 
     for fname in fnameins:
+        print('cp '+fidir0+fname+' '+fodir0+fodir+'/')
         subprocess.run('cp '+fidir0+fname+' '+fodir0+fodir+'/', shell=True) 
 
 

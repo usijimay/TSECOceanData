@@ -47,8 +47,8 @@ clpp = True
 clpo = False
 
 nf = 1
-# dpi = None
-dpi = 900
+dpi = None
+# dpi = 900
 
 def main(dpi = None, nf = 1):
 
@@ -86,12 +86,6 @@ def main(dpi = None, nf = 1):
             trdMs = np.vstack((trdMs, np.mean(trd, axis=1)))
             trdSs = np.vstack((trdSs,  np.std(trd, axis=1)))
 
-
-    # # figdir = 'fig/20250919/'
-    # figdir = 'fig/20251217/'    
-    # if os.path.isdir(figdir) == False:
-    #     os.makedirs(figdir)
-        
     tosgaanno = rs.read_sst_gm(np.maximum(ybgno, 1850), np.minimum(2021, yendo), dataname = 'COBESST2', dsrv = 'CLIM', cann = True)
     tosgaanne = rs.read_sst_gm(np.maximum(ybgno, 1854), np.minimum(2022, yendo), dataname = 'ERSSTv5', cann = True)
     tosgaannh = rs.read_HadSST4_GM_csv(np.maximum(1850, ybgno), np.minimum(2022, yendo), cann = True)   
@@ -160,7 +154,10 @@ def main(dpi = None, nf = 1):
         ax.plot(np.arange(ybgn,yend+1), sf * (np.sum(tosgaeofem[nm,:nes[nm]], axis=0)-np.sum(ref[:nes[nm]])), 'g')
 
         if np.mod(nm,4)>0:
-            ax.tick_params(labelleft=False)             
+            ax.tick_params(labelleft=False)
+        else:
+            ax.text(-0.15, 1.05, r"[${}^\circ {\rm C}$]", transform=ax.transAxes, ha='center', va = 'bottom')
+
         ax.set_xlim(1850,2030)
         ax.set_xticks(np.linspace(1850,2030,4))
         ax.set_ylim(tmin1, tmax1)

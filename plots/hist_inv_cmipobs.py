@@ -213,7 +213,12 @@ def main(dpi = None, nf = 10):
         
         ax = fig.add_subplot(gs[2*nr+1,nc])                
         ax.plot(np.arange(1961, 2021), vart[nn], color = 'k')
-        ax.text(1961, 2.9, '('+chr(ord('a')+(2*nr+1)*ncols+nc)+')', ha = 'left', va = 'top')
+        # ax.text(1961, 2.9, '('+chr(ord('a')+(2*nr+1)*ncols+nc)+')', ha = 'left', va = 'top')
+        if np.abs(nrmf[nn]) >= 1.e-1:
+            ax.text(1961, 2.9, '('+chr(ord('a')+(2*nr+1)*ncols+nc)+') '+'{:.2f}'.format(nrmf[nn])+r"$\!{}^\circ\!\mathrm{C}$", ha = 'left', va = 'top', bbox = dict(facecolor='white', alpha=0.7, pad = 0.2))
+        elif np.abs(nrmf[nn]) >= 1.e-2:
+            ax.text(1961, 2.9, '('+chr(ord('a')+(2*nr+1)*ncols+nc)+') '+'{:.3f}'.format(nrmf[nn])+r"$\!{}^\circ\!\mathrm{C}$", ha = 'left', va = 'top', bbox = dict(facecolor='white', alpha=0.7, pad = 0.2))
+
         ax.set_xlim(1960, 2020)
         ax.set_xticks(np.arange(1960, 2020+1, 20))
         ax.set_ylim(-3,3)
@@ -227,7 +232,14 @@ def main(dpi = None, nf = 10):
         ax = mc.ax_setgrd(ax, cformx = True, cformy = cformy, lw_ax=0.25, lon_interval=90, lat_interval = 45)
         # ax.set_global()
         image = ax.contourf(lon, lat, varf[nn], np.linspace(vr[0], vr[1], (vr[2]-1)*10+1), extend = "both", cmap = cmo.balance, transform = ccrs.PlateCarree())
-        ax.text(5, 85, '('+chr(ord('a')+2*nr*ncols+nc)+')', ha = 'left', va = 'top', transform = ccrs.PlateCarree(), backgroundcolor = 'w')
+        # ax.text(5, 85, '('+chr(ord('a')+2*nr*ncols+nc)+')', ha = 'left', va = 'top', transform = ccrs.PlateCarree(), backgroundcolor = 'w')
+        ax.text(5, 85, '('+chr(ord('a')+2*nr*ncols+nc)+')', ha = 'left', va = 'top', transform = ccrs.PlateCarree(), bbox = dict(facecolor='white', alpha=0.9, pad = 0.2))        
+        # ax.text(5, 85, '('+chr(ord('a')+2*nr*ncols+nc)+')', ha = 'left', va = 'top', transform = ccrs.PlateCarree(), backgroundcolor = 'w')
+        # if np.abs(nrmf[nn]) >= 1.e-1:
+        #     ax.text(5, 85, '('+chr(ord('a')+2*nr*ncols+nc)+')'+'{:.2f}'.format(nrmf[nn])+r"$\!{}^\circ\!\mathrm{C}$", ha = 'left', va = 'top', transform = ccrs.PlateCarree(), backgroundcolor = 'w')            
+        # elif np.abs(nrmf[nn]) >= 1.e-2:
+        #     ax.text(5, 85, '('+chr(ord('a')+2*nr*ncols+nc)+')'+'{:.3f}'.format(nrmf[nn])+r"$\!{}^\circ\!\mathrm{C}$", ha = 'left', va = 'top', transform = ccrs.PlateCarree(), backgroundcolor = 'w')
+        
         if nr == 0:
             ax.set_title(label[nn])
 

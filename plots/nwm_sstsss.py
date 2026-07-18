@@ -45,12 +45,8 @@ nf = 11
 def main(dpi = None, nf = 11):
 
     figdir = ff.figdir(dpi = dpi)
-    
-    # figdir = 'fig/20250919/'
-    # if os.path.isdir(figdir) == False:
-    #     os.makedirs(figdir)
 
-    pngfile = figdir+'fig11.png'
+    pngfile = figdir+'fig'+str(nf)+'.png'
     print(pngfile)
     
     ybgn = 1850; yendp = 2025
@@ -108,7 +104,9 @@ def main(dpi = None, nf = 11):
     plt.rcParams["xtick.labelsize"] = plt.rcParams["font.size"]
     plt.rcParams["ytick.labelsize"] = plt.rcParams["font.size"]    
 
-    fig = plt.figure(figsize = (8, 6))
+    units = [r"[$\!{}^\circ\!\mathrm{C}$]", "[\u2030]", r"[$\!{}^\circ\!\mathrm{C}$]", r"[$\!{}^\circ\!\mathrm{C}$]"]
+    
+    fig = plt.figure(figsize = (8, 5.5))
     ax = fig.subplots(nnrows, nncols, subplot_kw = dict(projection = projection)).reshape(nnrows, nncols)
     for nn in range(4):        
         nr = int(nn/ncols)
@@ -127,148 +125,17 @@ def main(dpi = None, nf = 11):
         ax[nr, nc] = mc.ax_setgrd(ax[nr,nc], cformx = cformx, cformy = cformy, lw_ax=0.25, lon_interval=90)
         ax0, image0, vtick0, vticklabel0 = mc.imcf(ax[nr,nc], lon, lat, varf[nn], vr=vrs[nn], cmap = cmo.balance)
         ax[nr,nc] = ax0
-        cbar = plt.colorbar(image0, ax = ax[nr,nc], orientation = 'horizontal', ticks = vtick0)  
+        cbar = plt.colorbar(image0, ax = ax[nr,nc], orientation = 'horizontal', ticks = vtick0, shrink=1., fraction = 0.06)
+        cbar.ax.text(1.08, -1.5, units[nn],transform=cbar.ax.transAxes, va='center', ha='left')        
         ax[nr,nc].set_title(label[nn])
+
         
     plt.tight_layout()
-    # plt.savefig(pngfile)
     if dpi is None:
         plt.savefig(pngfile)
     else:
         plt.savefig(pngfile, dpi = dpi)    
     plt.close()
-
-
-
-    # figdir = 'fig/MIZUTA/'
-    # if os.path.isdir(figdir) == False:
-    #     os.makedirs(figdir)
-
-    # pngfile = figdir+'SST1960s.png'
-    
-
-    
-    # vr = [-2, 2, 5]
-    # vr = [-3, 3, 7]        
-    # ncols = 3
-    # y0 = 0.08
-    # dy = 0.02
-    # nncols = ncols
-    # nrows = int(6/ncols)
-    # nnrows = nrows
-    # projection = mc.projection_type_ctp('PlateCarree', 180, 0)
-    # hratio = 5*np.ones(nnrows); hratio[-1] = 1
-    # gs_kw = dict(height_ratios = hratio) 
-    # wdt = 1/nncols
-    # figdir = os.path.dirname(pngfile)
-    # if os.path.isdir(figdir) == False:
-    #     os.makedirs(figdir)
-
-    # plt.rcParams['font.size'] = 11
-
-    # fig = plt.figure(figsize = (8, 4))
-    # gs = gridspec.GridSpec(nnrows, nncols, figure=fig)        
-    # for nn in range(5):        
-    #     nr = int(nn/ncols)
-    #     nc = np.mod(nn,ncols)
-    #     if nc == 0:
-    #         cformy = True
-    #     else:
-    #         cformy = False
-    #     if nr == nrows-1:
-    #         cformx = True            
-    #     else:
-    #         cformx = False
-
-    #     ax = fig.add_subplot(gs[nr,nc], projection = projection)            
-    #     ax.add_feature(cfeature.LAND, color = 'w')
-    #     ax.coastlines(lw=0.5)
-    #     ax = mc.ax_setgrd(ax, cformx = cformx, cformy = cformy, lw_ax=0.25, lon_interval=90)
-    #     ax0, image0, vtick0, vticklabel0 = mc.imcf(ax, lon, lat, varf[nn], vr=vr, cmap = cmo.balance)
-    #     ax = ax0                
-    #     ax.set_title(label[nn]+' ('+'{:.2f}'.format(nrmf[nn])+')')                    
-
-    # cax = fig.add_axes([0.2,0.1,0.6,0.02])    
-    # cbar = plt.colorbar(image0, cax = cax, orientation = 'horizontal', ticks = np.linspace(vr[0],vr[1],vr[2]))
-    # fig.subplots_adjust(top=0.98, bottom=0.12, left = 0.08, right=0.98, hspace = -0.2, wspace=0.1)            
-    # ax = fig.add_subplot(gs[-1,-1])
-    # pos = ax.get_position()
-    # # ax.set_position([0.9*pos.x0+0.1*pos.x1, 0.8*pos.y0+0.2*pos.y1, 0.9*pos.width, pos.height * 0.6])
-    # ax.set_position([0.9*pos.x0+0.1*pos.x1, 0.8*pos.y0+0.2*pos.y1, 0.6*pos.width, pos.height * 0.6])        
-    # for nn in range(5):
-    #     ax.plot(np.arange(1855,2016), vart[nn], color = cols[nn], label = '('+chr(ord('a')+nn)+')')
-    # ax.set_xlim(1850,2015)
-    # ax.set_xticks(np.arange(1850,2025,50))
-    # ax.set_ylim(-3,3)
-    # ax.set_yticks(np.linspace(-3,3,7))
-    # ax.legend(ncol=1, loc='center left', bbox_to_anchor=(0.,0.5), handlelength=1)
-    # plt.savefig(pngfile)    
-    # plt.close()
-
-
-
-    
-    # varf = np.ma.array([cvnc[0], cvnc[1], ptngmo, cvno[0]])
-    # nrmf = np.ma.array([nrmc[0], nrmc[1], nrmgmo, nrmo[0]])
-    # label = ["Ensemble Mean EOF 1", "Ensemble Mean EOF 2", "Global Mean", "COBE-SST2 EOF1"]
-    
-    
-    # vr = [-4, 4, 5]
-    # vr = [-2, 2, 5]
-    # vr = [-3, 3, 7]        
-    # ncols = 2
-    # y0 = 0.08
-    # dy = 0.02
-    # # ncols = 4
-    # # y0 = 0.04
-    # # dy = 0.01*3/nrows    
-    # nncols = ncols
-    # nrows = int(4/ncols)
-    # nnrows = nrows+1
-    # projection = mc.projection_type_ctp('PlateCarree', 180, 0)
-    # hratio = 5*np.ones(nnrows); hratio[-1] = 1
-    # gs_kw = dict(height_ratios = hratio) 
-    # wdt = 1/nncols
-    # figdir = os.path.dirname(pngfile)
-    # if os.path.isdir(figdir) == False:
-    #     os.makedirs(figdir)
-
-    # plt.rcParams['font.size'] = 11
-
-    # fig = plt.figure(figsize = (8, 5))
-    # ax = fig.subplots(nnrows, nncols, subplot_kw = dict(projection = projection), gridspec_kw=gs_kw).reshape(nnrows, nncols)
-    # for nn in range(4):        
-    #     nr = int(nn/ncols)
-    #     nc = np.mod(nn,ncols)
-    #     if nc == 0:
-    #         cformy = True
-    #     else:
-    #         cformy = False
-    #     if nr == nrows-1:
-    #         cformx = True            
-    #     else:
-    #         cformx = False
-            
-    #     ax[nr, nc].add_feature(cfeature.LAND, color = 'w')
-    #     ax[nr, nc].coastlines(lw=0.5)
-    #     ax[nr, nc] = mc.ax_setgrd(ax[nr,nc], cformx = cformx, cformy = cformy, lw_ax=0.25, lon_interval=90)
-    #     ax0, image0, vtick0, vticklabel0 = mc.imcf(ax[nr,nc], lon, lat, varf[nn], vr=vr, cmap = cmo.balance)
-    #     ax[nr,nc] = ax0
-                
-    #     ax[nr,nc].set_title(label[nn]+' ('+'{:.2f}'.format(nrmf[nn])+')')
-        
-            
-    # cax = fig.add_axes([0.05+0.1*wdt, y0, 0.9*(ncols-0.2)*wdt, dy])        
-    # cbar = plt.colorbar(image0, cax = cax, orientation = 'horizontal', ticks = vtick0)
-        
-    # for nc in range(ncols):
-    #     ax[-1,nc].remove()
-
-    # plt.tight_layout()
-    # plt.savefig(pngfile)    
-    # plt.close()
-
-
     
 
 if __name__ == '__main__':

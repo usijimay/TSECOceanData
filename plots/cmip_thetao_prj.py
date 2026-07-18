@@ -100,7 +100,7 @@ def main(dpi = None, nf = 7):
     xmin = 1850; xmax = 2025
     fsizey0 = 1.5
 
-    FM.MultiPlot2DSD(pngfile, models, nesem, lon, lat, pcnem, cvnem, ybgnp, yendp, xmin = xmin, xmax=xmax, nrms = nrmem0, xticks = xticks, yticks = np.linspace(-3,3,7), vr = [[-2, 2, 5], [-4,4,5]], ctime = False, fsizey0 = fsizey0, dpi = dpi)
+    FM.MultiPlot2DSD(pngfile, models, nesem, lon, lat, pcnem, cvnem, ybgnp, yendp, xmin = xmin, xmax=xmax, nrms = nrmem0, xticks = xticks, yticks = np.linspace(-3,3,7), vr = [[-2, 2, 5], [-4,4,5]], ctime = False, fsizey0 = fsizey0, dpi = dpi, unit = r"$\!{}^\circ\!\mathrm{C}$")
 
     
 if __name__ == '__main__':

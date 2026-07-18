@@ -216,7 +216,7 @@ def MultiPlotTime(pngfile0, models, varga, ybgn, yend, mbgn, mend, varga0 = [], 
 
         
 # def MultiPlot2DESSD(pngfile, models, nesem, lon, lat, pcnem, cvnem, ybgn, yend, nrms = [], cnrm = '', fnadd = '', ncols = 4, hratio0 = 8, fontsize = 10, fontsizec = 10, xmin = 1850, xmax = 2025, xticks = [], yticks = [], vr = [], rt = 10, cem = False, ctime = True, lonticks = np.linspace(0, 360, 3), latticks = np.linspace(-90, 90, 3), fsizex0 = 8, fsizey0 = 1.5):
-def MultiPlot2DSD(pngfile, models, nesem, lon, lat, pcnem, cvnem, ybgn, yend, nrms = [], cnrm = '', fnadd = '', ncols = 4, hratio0 = 8, fontsize = 10, fontsizec = 10, xmin = 1850, xmax = 2025, xticks = [], yticks = [], vr = [], rt = 10, cem = False, ctime = True, lonticks = np.linspace(0, 360, 3), latticks = np.linspace(-90, 90, 3), fsizex0 = 8, fsizey0 = 1.5, dpi = None):    
+def MultiPlot2DSD(pngfile, models, nesem, lon, lat, pcnem, cvnem, ybgn, yend, nrms = [], cnrm = '', fnadd = '', ncols = 4, hratio0 = 8, fontsize = 10, fontsizec = 10, xmin = 1850, xmax = 2025, xticks = [], yticks = [], vr = [], rt = 10, cem = False, ctime = True, lonticks = np.linspace(0, 360, 3), latticks = np.linspace(-90, 90, 3), fsizex0 = 8, fsizey0 = 1.5, dpi = None, unit = ''):    
 
     print(pngfile)
     nmdls = np.size(models)
@@ -294,8 +294,22 @@ def MultiPlot2DSD(pngfile, models, nesem, lon, lat, pcnem, cvnem, ybgn, yend, nr
             if len(nrms) == 0:
                 ax[nr,nc].set_title('('+chr(ord('a')+ne*(nmdls+nt)+nmdl)+') ' + models[nmdl])
             else:
-                ax[nr,nc].set_title('('+chr(ord('a')+ne*(nmdls+nt)+nmdl)+') ' + models[nmdl]+' ('+'{:.2f}'.format(nrms[nmdl][ne])+')')
-
+                # ax[nr,nc].set_title('('+chr(ord('a')+ne*(nmdls+nt)+nmdl)+') ' + models[nmdl]+' ('+'{:.2f}'.format(nrms[nmdl][ne])+')')
+                if np.abs(nrms[nmdl][ne]) >= 1.e1:
+                    ax[nr,nc].set_title('('+chr(ord('a')+ne*(nmdls+nt)+nmdl)+')' + models[nmdl]+' ('+'{:.0f}'.format(nrms[nmdl][ne])+unit+')')
+                elif np.abs(nrms[nmdl][ne]) >= 1.e0:
+                    ax[nr,nc].set_title('('+chr(ord('a')+ne*(nmdls+nt)+nmdl)+')' + models[nmdl]+' ('+'{:.1f}'.format(nrms[nmdl][ne])+unit+')') 
+                # elif np.abs(nrms[nmdl][ne]) >= 1.e-1:
+                elif np.abs(np.round(nrms[nmdl][ne],2)) >= 1.e-1:                          
+                    ax[nr,nc].set_title('('+chr(ord('a')+ne*(nmdls+nt)+nmdl)+')' + models[nmdl]+' ('+'{:.2f}'.format(nrms[nmdl][ne])+unit+')')
+                # elif np.abs(nrms[nmdl][ne]) >= 1.e-2:
+                elif np.abs(np.round(nrms[nmdl][ne],3)) >= 1.e-2:                    
+                    ax[nr,nc].set_title('('+chr(ord('a')+ne*(nmdls+nt)+nmdl)+')' + models[nmdl]+' ('+'{:.3f}'.format(nrms[nmdl][ne])+unit+')')
+                elif np.abs(nrms[nmdl][ne]) >= 1.e-3:
+                    ax[nr,nc].set_title('('+chr(ord('a')+ne*(nmdls+nt)+nmdl)+')' + models[nmdl]+' ('+'{:.4f}'.format(nrms[nmdl][ne])+unit+')')
+                else:
+                    ax[nr,nc].set_title('('+chr(ord('a')+ne*(nmdls+nt)+nmdl)+')' + models[nmdl]+' ('+'{:.5f}'.format(nrms[nmdl][ne])+unit+')')
+                    
         # print(0.5*(ne+1)*(0.9*(1-(np.sum(hratio[:-1])+0.9*hratio[-1])/np.sum(hratio)+0.1)))
         # cax = fig.add_axes([0.05+0.1*wdt, 0.5*(1-ne)+(0.9*(1-(np.sum(hratio[:-1])+0.9*hratio[-1])/np.sum(hratio)+0.1)), 0.9*(ncols-0.2)*wdt, 0.5*0.9*0.3*hratio[-1]/np.sum(hratio)])
         if nrows == 3:

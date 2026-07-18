@@ -98,6 +98,7 @@ def main(ybgn, yend, dpi = None, nf = 2):
         
         ax.errorbar(nb/(nb+1)+np.arange(nms)+(n-1)/(nb+1)/(np.size(scenarios)+1), np.tile(tcn[n], nms), yerr = np.tile(ter[n], (nms,1)).T, fmt='o', markersize=4, ecolor='grey', markeredgecolor = "grey", capsize=3, color = 'grey')
 
+    ax.text(-0.03, 1.06, r"[${}^\circ {\rm C}$]", transform=ax.transAxes, ha='center', va = 'bottom')        
     ax.set_xlim(0, nms)
     ax.set_ylim(0, tmax)
     ax.set_yticks(np.linspace(0, tmax, tint))

@@ -29,9 +29,13 @@ import matplotlib.ticker as mticker
 import matplotlib.path as mpath
 import cmocean.cm as cmo
 
-# dpi = None
-dpi = 900
-nf = 3
+dpi = None
+# dpi = 900
+nf = 4
+
+ybgn = 1982; yend = 2016
+expdir = 'FORA-Proj/'
+filemsk = pldir+'../monitor/jpnsea/msk_jpnsea_glbgnwoa1x1_2d.dat'
 
 def main(ybgn = 1982, yend = 2016, expdir = 'FORA-Proj/', filemsk = pldir+'../monitor/jpnsea/msk_jpnsea_glbgnwoa1x1_2d.dat', dpi = None, nf = 3):
 
@@ -128,10 +132,13 @@ def main(ybgn = 1982, yend = 2016, expdir = 'FORA-Proj/', filemsk = pldir+'../mo
         ax[nn].set_title(label[nn])
 
     plt.tight_layout()
-    cax = fig.add_axes([0.2,0.08,0.6,0.02])    
+    # cax = fig.add_axes([0.2,0.08,0.6,0.02])
+    cax = fig.add_axes([0.2,0.1,0.6,0.02])        
     cbar = plt.colorbar(image0, cax = cax, orientation = 'horizontal', ticks = np.linspace(vr[0],vr[1],vr[2]))
+    cax.text(1.04, -4.5, r"[${}^\circ {\rm C}$]", transform=cax.transAxes, ha='left', va = 'bottom')                
     # ax.axis("off")    
-    fig.subplots_adjust(top=0.96, bottom=0.1, left = 0.08, right=0.95, hspace = 0.5, wspace=0.4)            
+    # fig.subplots_adjust(top=0.96, bottom=0.1, left = 0.08, right=0.95, hspace = 0.5, wspace=0.4)
+    fig.subplots_adjust(top=0.98, bottom=0.12, left = 0.08, right=0.95, hspace = 0.5, wspace=0.4)    
     # plt.savefig(pngfile)
     if dpi is None:
         plt.savefig(pngfile)

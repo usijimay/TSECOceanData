@@ -70,9 +70,9 @@ cftr = False
 
 dpi = None
 # dpi = 900
-nf = 4
+nf = 3
 
-def main(dpi = None, nf = 4):
+def main(dpi = None, nf = 3):
 
     figdir = ff.figdir(dpi = dpi)
 

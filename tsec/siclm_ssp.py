@@ -254,7 +254,11 @@ def MultiModelScl(models, scenario, esmsem, ybgn, yend, ybgnp, yendp, ybgnr, yen
                                 st = ReadDataHst(fbtrn0.replace('varname', 'so'), 'so', year)
                                 sst = tt[:,0] + dtc
                                 sss = st[:,0] + dsc
-                    
+                                # if nm == np.size(models):                                    
+                                #     print(scenario, 'MMM', year)
+                                # else:
+                                #     print(scenario, model, year)
+                                    
                                 a1, a0, c1, c0 = opt_ac(sst[:,90:], area[90:], siarnr*np.minimum(sisclnm[year-ybgn], 1), a10 = a1, a00 = a0, c10 = c1, c00 = c0, csss = True, sss = sss[:,90:])
                                 sicn = sst2sic(sst[:,90:], a1, a0, c1, c0, a1+c1)
                                 for m in range(12):            
@@ -612,7 +616,9 @@ def ssp_tssi_clm_cbst(model, scenario, esms, ybgn, yend, ybgnr, yendr, ybgnr2 = 
                             st = ReadDataHst(fbtrn0.replace('varname', 'so'), 'so', year)
                             sst = tt[:,0] + dtc
                             sss = st[:,0] + dsc
-                
+                            
+                            # print(scenario, model, year)
+                            
                             a1, a0, c1, c0 = opt_ac(sst[:,90:], area[90:], siarnr*np.minimum(sisclnm[year-ybgn], 1), a10 = a1, a00 = a0, c10 = c1, c00 = c0, csss = True, sss = sss[:,90:])
                             sicn = sst2sic(sst[:,90:], a1, a0, c1, c0, a1+c1)
                             for m in range(12):            
@@ -757,6 +763,17 @@ def opt_ac(sst, area, siar, a10 = -0.5*np.arange(12), a00 = -2.0*np.arange(12), 
             c1 = tice - a1
         else:
             break
+
+    # sicmaxtmp = 1.0
+    # for m in range(12):
+    # #     cnd0 = (sicmin0<sic.data[m])*(sic.data[m]<1.)
+    # #     cnd1 = (sicmin1<sic.data[m])*(sic.data[m]<1.)
+    # #     cnd2 = (0.<sic.data[m])*(sic.data[m]<1.)
+    # #     cnd3 = (0.<sic.data[m])
+    #     sicmaxtmp = np.minimum(sicmaxtmp)
+    #     # print(m+1, np.any(cnd0), np.max(sic[m][sic[m]<1.0]), n/(nrstmx), (np.abs(siarea-siar)/siar)[m], eps)
+    # print(np.any(cnd0), np.max(sic[sic<1.0]), n/(nrstmx), np.min(np.abs(siarea-siar)/siar), eps)        
+
     
     return a1, a0, c1, c0
 

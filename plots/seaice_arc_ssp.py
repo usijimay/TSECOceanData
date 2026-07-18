@@ -37,9 +37,9 @@ from cartopy.mpl.ticker import LatitudeFormatter,LongitudeFormatter
 
 dpi = None
 # dpi = 900
-nf = 17
+nf = 18
 
-def main(dpi = None, nf = 17):
+def main(dpi = None, nf = 18):
 
     figdir = ff.figdir(dpi = dpi)
     
@@ -55,7 +55,7 @@ def main(dpi = None, nf = 17):
     lat = np.arange(-89.5, 90.5)    
     for model in models:
         for v in vs:
-            fbase  = '/data16/theme-C/usijimay/TSE-C/input/'+expdir+model+v+'/cobe-sic2_1x1'            
+            fbase  = '/data16/theme-C/usijimay/TSE-C/input/'+expdir+model+v+'/cobe-sic2_1x1'
             grbf  = pygrib.open(fbase + '_' +str(year)+'.grb2')        
             for m in mons:
                 sic0 =  grbf.message(m+1).data()[0]

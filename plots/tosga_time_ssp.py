@@ -122,7 +122,8 @@ def main(ybgn, yend, dpi = None, nf = 15):
             ax.tick_params(labelbottom=False)         
         ax.set_ylim(ylims[0], ylims[-1])
         ax.set_yticks(ylims)
-
+        ax.text(-0.05, 1.05, r"[${}^\circ {\rm C}$]", transform=ax.transAxes, ha='center', va = 'bottom')
+        
         ax = fig.add_subplot(gs[n,1])    
         xx = 0.5+np.arange(ybgn, 2026)
         yy = np.average((thist-np.mean(thist[1961-ybgn:2020-ybgn+1], axis=0)), axis=1, weights=day)
@@ -164,7 +165,8 @@ def main(ybgn, yend, dpi = None, nf = 15):
             ax.tick_params(labelbottom=False) 
         ax.set_ylim(0.35, 0.55)
         ax.set_yticks(np.arange(0.35, 0.551, 0.1))
-        
+        ax.text(-0.18, 1.05, r"[${}^\circ {\rm C}$]", transform=ax.transAxes, ha='center', va = 'bottom')
+            
     plt.tight_layout()
     # fig.subplots_adjust(top=0.96, bottom=0.06, left = 0.06, right=0.85, hspace = 0.2, wspace=0.25)    
     # plt.savefig(pngfile)

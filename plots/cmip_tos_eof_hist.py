@@ -46,16 +46,15 @@ def main(dpi = None, nf = 5):
     #     os.makedirs(figdir)
 
     # pngfile = figdir+'fig5.png'
-    pngfile = figdir+'fig'+str(nf)+'.png'
-    
-    plot2D(pngfile, 2, 'hist', models, scenario, 'tos',  ybgnp, yendp, ybgn = 1850, yend = yendp, ycedgp = ycedgp, clp = True, nes0=2, dpi = dpi)
+    pngfile = figdir+'fig'+str(nf)+'.png'    
+    plot2D(pngfile, 2, 'hist', models, scenario, 'tos',  ybgnp, yendp, ybgn = 1850, yend = yendp, ycedgp = ycedgp, clp = True, nes0=2, dpi = dpi, unit = r"$\!{}^\circ\!\mathrm{C}$")
 
     # pngfile = figdir+'fig6.png'
     pngfile = figdir+'fig'+str(nf+1)+'.png'        
-    plot2D(pngfile, 8, 'hist', models, scenario, 'tos',  ybgnp, yendp, ybgn = 1850, yend = yendp, ycedgp = ycedgp, clp = True, nes0=2, dpi = dpi)    
+    plot2D(pngfile, 8, 'hist', models, scenario, 'tos',  ybgnp, yendp, ybgn = 1850, yend = yendp, ycedgp = ycedgp, clp = True, nes0=2, dpi = dpi, unit = r"$\!{}^\circ\!\mathrm{C}$")
     
     
-def plot2D(pngfile, mon, tgt, models, scenario, varname, ybgnp, yendp, ycedgp = 0, ybgn = 1850, yend =2100, ybgnt = 1961, yendt = 2020, cem = True, ctd = False, tdt = 'linear', clp = False, lpt = 'butter', order=1, coy = 10, cann = False, nes0 = -999, ctime = True, xticks = [], ctext = True, ncols = 4, fsizex0 = 8, fsizey0 = 1.5, fontsize = 10, cabbr = False, cformx = True, cformy = True, dpi = None):
+def plot2D(pngfile, mon, tgt, models, scenario, varname, ybgnp, yendp, ycedgp = 0, ybgn = 1850, yend =2100, ybgnt = 1961, yendt = 2020, cem = True, ctd = False, tdt = 'linear', clp = False, lpt = 'butter', order=1, coy = 10, cann = False, nes0 = -999, ctime = True, xticks = [], ctext = True, ncols = 4, fsizex0 = 8, fsizey0 = 1.5, fontsize = 10, cabbr = False, cformx = True, cformy = True, dpi = None, unit = ""):
 
     nms = np.size(models)
     for nm in range(nms):
@@ -106,7 +105,7 @@ def plot2D(pngfile, mon, tgt, models, scenario, varname, ybgnp, yendp, ycedgp = 
             xmin = 1995; xmax = 2100
             fsizey0 = 1.6
             
-    FM.MultiPlot2DSD(pngfile, models, nesem, lon, lat, pcnem, cvnem, ybgn, yend, xmin = xmin, xmax=xmax, nrms = nrmem0, xticks = xticks, yticks = np.linspace(-3,3,7), vr = [[-2, 2, 5], [-4,4,5]], ctime = True, fsizey0 = fsizey0, dpi = dpi)
+    FM.MultiPlot2DSD(pngfile, models, nesem, lon, lat, pcnem, cvnem, ybgn, yend, xmin = xmin, xmax=xmax, nrms = nrmem0, xticks = xticks, yticks = np.linspace(-3,3,7), vr = [[-2, 2, 5], [-4,4,5]], ctime = True, fsizey0 = fsizey0, dpi = dpi, unit = unit)
 
 if __name__ == '__main__':
     main(dpi = dpi, nf = nf)

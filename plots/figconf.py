@@ -2,7 +2,9 @@ import os
 
 def date():
 
-    date = '20260108'
+    # date = '20260108'
+    # date = '20260225'
+    date = '20260311'       
     
     return date
 
