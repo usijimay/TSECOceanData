@@ -300,7 +300,7 @@ def cbs(fig, ax, images, nrows, ncols, vticks, sngl_cbar = False, vticklabels = 
 
     
     
-def ax_setgrd(ax, projection_type='PlateCarree', xlim = [0., 359.9], ylim = [-90., 90.], lon_interval = 60, lat_interval = 30, lw_ax = 1., cformx = False, cformy = False, clon = 180., clat = 90., cusr = False):
+def ax_setgrd(ax, projection_type='PlateCarree', xlim = [0., 359.9], ylim = [-90., 90.], lon_interval = 60, lat_interval = 30, lw_ax = 1., cformx = False, cformy = False, clon = 180., clat = 90., cusr = False, xpad = 0, ypad = 0):
 
     
     gl = ax.gridlines(crs=ccrs.PlateCarree(), linewidth = lw_ax, color = 'k')
@@ -348,11 +348,13 @@ def ax_setgrd(ax, projection_type='PlateCarree', xlim = [0., 359.9], ylim = [-90
             # lonfmt=LongitudeFormatter(zero_direction_label=True)
             lonfmt=LongitudeFormatter()
             ax.xaxis.set_major_formatter(lonfmt)
+            ax.tick_params(axis="x", pad=xpad)                    
                     
     if cformy:
         ax.set_yticks(yticks,crs=ccrs.PlateCarree())
         latfmt=LatitudeFormatter()
         ax.yaxis.set_major_formatter(latfmt)
+        ax.tick_params(axis="y", pad=ypad)        
         # gl.yformatter = LATITUDE_FORMATTER
         # gl.ylabels_left = True
 

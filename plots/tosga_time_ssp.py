@@ -38,9 +38,9 @@ ybgn = 1960; yend = 2100
 
 dpi = None
 # dpi = 900
-nf = 15
+nf = 12
 
-def main(ybgn, yend, dpi = None, nf = 15):
+def main(ybgn, yend, dpi = None, nf = 12):
 
     figdir = ff.figdir(dpi = dpi)
 

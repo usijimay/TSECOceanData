@@ -4,7 +4,9 @@ def date():
 
     # date = '20260108'
     # date = '20260225'
-    date = '20260311'       
+    # date = '20260311'
+    # date = '20260718'
+    date = '20260721'               
     
     return date
 

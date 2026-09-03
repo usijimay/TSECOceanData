@@ -37,9 +37,9 @@ from cartopy.mpl.ticker import LatitudeFormatter,LongitudeFormatter
 
 dpi = None
 dpi = 900
-nf = 16
+nf = 14
 
-def main(dpi = None, nf = 16):
+def main(dpi = None, nf = 14):
 
     figdir = ff.figdir(dpi = dpi)
     

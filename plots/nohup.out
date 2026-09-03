@@ -1,23 +1,3 @@
-/home/d0112/anaconda3/lib/python3.7/site-packages/numpy/ma/core.py:1015: RuntimeWarning: overflow encountered in multiply
-  result = self.f(da, db, *args, **kwargs)
-0 9 ACCESS-CM2
-1 9 CESM2
-2 9 CNRM-CM6-1
-Traceback (most recent call last):
-  File "plots_all.py", line 20, in <module>
-    hist_gmssts.main(dpi = dpi, nf = 1)
-  File "/home/d0112/TSE-C/forcing/plots/hist_gmssts.py", line 73, in main
-    tosgaems, tosgaeofs = data(scenario, model, esms, ybgn = ybgn, yend = yend, ybgnp = ybgnp, yendp = yendp, ycedgp = ycedgp, ifdir = ifdir, ctd = ctd, tdt = tdt, clp = clp, lpt = lpt, order = order, coy = coy)
-  File "/home/d0112/TSE-C/forcing/plots/hist_gmssts.py", line 268, in data
-    tosM = np.average(tosM, axis=1, weights = day)
-  File "<__array_function__ internals>", line 6, in average
-  File "/home/d0112/anaconda3/lib/python3.7/site-packages/numpy/lib/function_base.py", line 412, in average
-    avg = np.multiply(a, wgt, dtype=result_dtype).sum(axis)/scl
-  File "/home/d0112/anaconda3/lib/python3.7/site-packages/numpy/ma/core.py", line 5084, in sum
-    result = self.filled(0).sum(axis, dtype=dtype, **kwargs)
-  File "/home/d0112/anaconda3/lib/python3.7/site-packages/numpy/ma/core.py", line 3794, in filled
-    result = self._data.copy('K')
-KeyboardInterrupt
 0 9 ACCESS-CM2
 1 9 CESM2
 2 9 CNRM-CM6-1
@@ -27,7 +7,7 @@ KeyboardInterrupt
 6 9 MPI-ESM1-2-LR
 7 9 MRI-ESM2-0
 8 9 UKESM1-0-LL
-fig/20260311/ORG/fig1.png
+fig/20260718/ORG/fig1.png
 ACCESS-CM2 ssp126
 CESM2 ssp126
 CNRM-CM6-1 ssp126
@@ -55,7 +35,7 @@ MIROC6 ssp585
 MPI-ESM1-2-LR ssp585
 MRI-ESM2-0 ssp585
 UKESM1-0-LL ssp585
-fig/20260311/ORG/fig2.png
+fig/20260718/ORG/fig2.png
 CESM2
 CNRM-CM6-1
 IPSL-CM6A-LR
@@ -79,8 +59,8 @@ MRI-ESM2-0
 UKESM1-0-LL
 1 -0.27717763945590707 9 -0.7690264677409773
 6 0.227551970843562 11 0.05708244292737237
-fig/20260311/ORG/fig3.png
-fig/20260311/ORG/fig4.png
+fig/20260718/ORG/fig3.png
+fig/20260718/ORG/fig4.png
 /data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.1982.nc
 /data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.1983.nc
 /data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.1984.nc
@@ -116,125 +96,15 @@ fig/20260311/ORG/fig4.png
 /data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.2014.nc
 /data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.2015.nc
 /data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.2016.nc
-fig/20260311/ORG/fig5.png
-fig/20260311/ORG/fig6.png
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/ACCESS-CM2/ssp245/thetao_10ycutoff_1st_butter_LP_5edge_Omon_ACCESS-CM2_ssp245_r001-005i1p1f1_005EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/ACCESS-CM2/ssp245/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_ACCESS-CM2_ssp245_r001-005i1p1f1_005EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/ACCESS-CM2/ssp245/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_ACCESS-CM2_ssp245_r001-005i1p1f1_005EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CESM2/ssp245/thetao_10ycutoff_1st_butter_LP_5edge_Omon_CESM2_ssp245_r001-011i1p1f1_004EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CESM2/ssp245/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CESM2_ssp245_r001-011i1p1f1_004EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CESM2/ssp245/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CESM2_ssp245_r001-011i1p1f1_004EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CNRM-CM6-1/ssp245/thetao_10ycutoff_1st_butter_LP_5edge_Omon_CNRM-CM6-1_ssp245_r001-006i1p1f2_006EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CNRM-CM6-1/ssp245/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CNRM-CM6-1_ssp245_r001-006i1p1f2_006EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CNRM-CM6-1/ssp245/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CNRM-CM6-1_ssp245_r001-006i1p1f2_006EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CanESM5/ssp245/thetao_10ycutoff_1st_butter_LP_5edge_Omon_CanESM5_ssp245_r001-010i1p2f1_010EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CanESM5/ssp245/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CanESM5_ssp245_r001-010i1p2f1_010EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CanESM5/ssp245/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CanESM5_ssp245_r001-010i1p2f1_010EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/IPSL-CM6A-LR/ssp245/thetao_10ycutoff_1st_butter_LP_5edge_Omon_IPSL-CM6A-LR_ssp245_r001-014i1p1f1_006EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/IPSL-CM6A-LR/ssp245/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_IPSL-CM6A-LR_ssp245_r001-014i1p1f1_006EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/IPSL-CM6A-LR/ssp245/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_IPSL-CM6A-LR_ssp245_r001-014i1p1f1_006EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MIROC6/ssp245/thetao_10ycutoff_1st_butter_LP_5edge_Omon_MIROC6_ssp245_r001-030i1p1f1_030EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MIROC6/ssp245/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MIROC6_ssp245_r001-030i1p1f1_030EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MIROC6/ssp245/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MIROC6_ssp245_r001-030i1p1f1_030EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MPI-ESM1-2-LR/ssp245/thetao_10ycutoff_1st_butter_LP_5edge_Omon_MPI-ESM1-2-LR_ssp245_r001-030i1p1f1_030EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MPI-ESM1-2-LR/ssp245/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MPI-ESM1-2-LR_ssp245_r001-030i1p1f1_030EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MPI-ESM1-2-LR/ssp245/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MPI-ESM1-2-LR_ssp245_r001-030i1p1f1_030EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MRI-ESM2-0/ssp245/thetao_10ycutoff_1st_butter_LP_5edge_Omon_MRI-ESM2-0_ssp245_r001-005i1p1f1_005EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MRI-ESM2-0/ssp245/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MRI-ESM2-0_ssp245_r001-005i1p1f1_005EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MRI-ESM2-0/ssp245/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MRI-ESM2-0_ssp245_r001-005i1p1f1_005EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/UKESM1-0-LL/ssp245/thetao_10ycutoff_1st_butter_LP_5edge_Omon_UKESM1-0-LL_ssp245_r001-008i1p1f2_005EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/UKESM1-0-LL/ssp245/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_UKESM1-0-LL_ssp245_r001-008i1p1f2_005EM_1x1_1855-2025.nc/home/d0112/anaconda3/lib/python3.7/site-packages/numpy/ma/core.py:1015: RuntimeWarning: overflow encountered in multiply
-  result = self.f(da, db, *args, **kwargs)
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:245: ShapelyDeprecationWarning: __len__ for multi-part geometries is deprecated and will be removed in Shapely 2.0. Check the length of the `geoms` property instead to get the  number of parts of a multi-part geometry.
-  if len(multi_line_string) > 1:
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:256: ShapelyDeprecationWarning: Iteration over multi-part geometries is deprecated and will be removed in Shapely 2.0. Use the `geoms` property to access the constituent parts of a multi-part geometry.
-  line_strings = list(multi_line_string)
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:256: ShapelyDeprecationWarning: __len__ for multi-part geometries is deprecated and will be removed in Shapely 2.0. Check the length of the `geoms` property instead to get the  number of parts of a multi-part geometry.
-  line_strings = list(multi_line_string)
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:297: ShapelyDeprecationWarning: Iteration over multi-part geometries is deprecated and will be removed in Shapely 2.0. Use the `geoms` property to access the constituent parts of a multi-part geometry.
-  for line in multi_line_string:
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:364: ShapelyDeprecationWarning: __len__ for multi-part geometries is deprecated and will be removed in Shapely 2.0. Check the length of the `geoms` property instead to get the  number of parts of a multi-part geometry.
-  if len(p_mline) > 0:
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:402: ShapelyDeprecationWarning: Iteration over multi-part geometries is deprecated and will be removed in Shapely 2.0. Use the `geoms` property to access the constituent parts of a multi-part geometry.
-  line_strings.extend(multi_line_string)
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:402: ShapelyDeprecationWarning: __len__ for multi-part geometries is deprecated and will be removed in Shapely 2.0. Check the length of the `geoms` property instead to get the  number of parts of a multi-part geometry.
-  line_strings.extend(multi_line_string)
-/home/d0112/TSE-C/forcing/plots/seaice_base.py:240: UserWarning: This figure was using constrained_layout, but that is incompatible with subplots_adjust and/or tight_layout; disabling constrained_layout.
-  fig.subplots_adjust(top=0.96, bottom=0.08, left = 0.08, right=0.95, hspace = 0.5, wspace=0.4)
-/home/d0112/TSE-C/forcing/plots/ProjFORA_jpnsea.py:134: UserWarning: Tight layout not applied. tight_layout cannot make axes width small enough to accommodate all axes decorations
-  plt.tight_layout()
-/home/d0112/TSE-C/forcing/plots/../map/FigureModule.py:362: UserWarning: This figure includes Axes that are not compatible with tight_layout, so results might be incorrect.
-  plt.tight_layout()
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/mpl/geoaxes.py:482: UserWarning: Glyph 9 (	) missing from current font.
-  matplotlib.axes.Axes._update_title_position(self, renderer)
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/mpl/geoaxes.py:479: UserWarning: Glyph 9 (	) missing from current font.
-  return matplotlib.axes.Axes.draw(self, renderer=renderer, **kwargs)
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:245: ShapelyDeprecationWarning: __len__ for multi-part geometries is deprecated and will be removed in Shapely 2.0. Check the length of the `geoms` property instead to get the  number of parts of a multi-part geometry.
-  if len(multi_line_string) > 1:
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:297: ShapelyDeprecationWarning: Iteration over multi-part geometries is deprecated and will be removed in Shapely 2.0. Use the `geoms` property to access the constituent parts of a multi-part geometry.
-  for line in multi_line_string:
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:364: ShapelyDeprecationWarning: __len__ for multi-part geometries is deprecated and will be removed in Shapely 2.0. Check the length of the `geoms` property instead to get the  number of parts of a multi-part geometry.
-  if len(p_mline) > 0:
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:256: ShapelyDeprecationWarning: Iteration over multi-part geometries is deprecated and will be removed in Shapely 2.0. Use the `geoms` property to access the constituent parts of a multi-part geometry.
-  line_strings = list(multi_line_string)
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:256: ShapelyDeprecationWarning: __len__ for multi-part geometries is deprecated and will be removed in Shapely 2.0. Check the length of the `geoms` property instead to get the  number of parts of a multi-part geometry.
-  line_strings = list(multi_line_string)
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:402: ShapelyDeprecationWarning: Iteration over multi-part geometries is deprecated and will be removed in Shapely 2.0. Use the `geoms` property to access the constituent parts of a multi-part geometry.
-  line_strings.extend(multi_line_string)
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:402: ShapelyDeprecationWarning: __len__ for multi-part geometries is deprecated and will be removed in Shapely 2.0. Check the length of the `geoms` property instead to get the  number of parts of a multi-part geometry.
-  line_strings.extend(multi_line_string)
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:245: ShapelyDeprecationWarning: __len__ for multi-part geometries is deprecated and will be removed in Shapely 2.0. Check the length of the `geoms` property instead to get the  number of parts of a multi-part geometry.
-  if len(multi_line_string) > 1:
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:297: ShapelyDeprecationWarning: Iteration over multi-part geometries is deprecated and will be removed in Shapely 2.0. Use the `geoms` property to access the constituent parts of a multi-part geometry.
-  for line in multi_line_string:
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:364: ShapelyDeprecationWarning: __len__ for multi-part geometries is deprecated and will be removed in Shapely 2.0. Check the length of the `geoms` property instead to get the  number of parts of a multi-part geometry.
-  if len(p_mline) > 0:
-/home/d0112/TSE-C/forcing/plots/hist_inv_cmipobs.py:236: UserWarning: This figure was using constrained_layout, but that is incompatible with subplots_adjust and/or tight_layout; disabling constrained_layout.
-  fig.subplots_adjust(top=0.85+0.05*nrows, bottom=0.14, left = 0.08, right=0.95, hspace = 0.2, wspace=0.3)
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:256: ShapelyDeprecationWarning: Iteration over multi-part geometries is deprecated and will be removed in Shapely 2.0. Use the `geoms` property to access the constituent parts of a multi-part geometry.
-  line_strings = list(multi_line_string)
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:256: ShapelyDeprecationWarning: __len__ for multi-part geometries is deprecated and will be removed in Shapely 2.0. Check the length of the `geoms` property instead to get the  number of parts of a multi-part geometry.
-  line_strings = list(multi_line_string)
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:402: ShapelyDeprecationWarning: Iteration over multi-part geometries is deprecated and will be removed in Shapely 2.0. Use the `geoms` property to access the constituent parts of a multi-part geometry.
-  line_strings.extend(multi_line_string)
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:402: ShapelyDeprecationWarning: __len__ for multi-part geometries is deprecated and will be removed in Shapely 2.0. Check the length of the `geoms` property instead to get the  number of parts of a multi-part geometry.
-  line_strings.extend(multi_line_string)
-/home/d0112/anaconda3/lib/python3.7/site-packages/numpy/ma/core.py:1015: RuntimeWarning: overflow encountered in multiply
-  result = self.f(da, db, *args, **kwargs)
-
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/UKESM1-0-LL/ssp245/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_UKESM1-0-LL_ssp245_r001-008i1p1f2_005EM_1x1_1855-2025.nc
-fig/20260311/ORG/fig7.png
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/ACCESS-CM2/ssp245/so_10ycutoff_1st_butter_LP_5edge_Omon_ACCESS-CM2_ssp245_r001-005i1p1f1_005EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/ACCESS-CM2/ssp245/so_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_ACCESS-CM2_ssp245_r001-005i1p1f1_005EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/ACCESS-CM2/ssp245/so_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_ACCESS-CM2_ssp245_r001-005i1p1f1_005EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CESM2/ssp245/so_10ycutoff_1st_butter_LP_5edge_Omon_CESM2_ssp245_r001-011i1p1f1_004EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CESM2/ssp245/so_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CESM2_ssp245_r001-011i1p1f1_004EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CESM2/ssp245/so_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CESM2_ssp245_r001-011i1p1f1_004EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CNRM-CM6-1/ssp245/so_10ycutoff_1st_butter_LP_5edge_Omon_CNRM-CM6-1_ssp245_r001-006i1p1f2_006EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CNRM-CM6-1/ssp245/so_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CNRM-CM6-1_ssp245_r001-006i1p1f2_006EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CNRM-CM6-1/ssp245/so_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CNRM-CM6-1_ssp245_r001-006i1p1f2_006EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CanESM5/ssp245/so_10ycutoff_1st_butter_LP_5edge_Omon_CanESM5_ssp245_r001-010i1p2f1_010EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CanESM5/ssp245/so_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CanESM5_ssp245_r001-010i1p2f1_010EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CanESM5/ssp245/so_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CanESM5_ssp245_r001-010i1p2f1_010EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/IPSL-CM6A-LR/ssp245/so_10ycutoff_1st_butter_LP_5edge_Omon_IPSL-CM6A-LR_ssp245_r001-014i1p1f1_006EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/IPSL-CM6A-LR/ssp245/so_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_IPSL-CM6A-LR_ssp245_r001-014i1p1f1_006EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/IPSL-CM6A-LR/ssp245/so_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_IPSL-CM6A-LR_ssp245_r001-014i1p1f1_006EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MIROC6/ssp245/so_10ycutoff_1st_butter_LP_5edge_Omon_MIROC6_ssp245_r001-030i1p1f1_030EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MIROC6/ssp245/so_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MIROC6_ssp245_r001-030i1p1f1_030EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MIROC6/ssp245/so_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MIROC6_ssp245_r001-030i1p1f1_030EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MPI-ESM1-2-LR/ssp245/so_10ycutoff_1st_butter_LP_5edge_Omon_MPI-ESM1-2-LR_ssp245_r001-030i1p1f1_030EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MPI-ESM1-2-LR/ssp245/so_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MPI-ESM1-2-LR_ssp245_r001-030i1p1f1_030EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MPI-ESM1-2-LR/ssp245/so_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MPI-ESM1-2-LR_ssp245_r001-030i1p1f1_030EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MRI-ESM2-0/ssp245/so_10ycutoff_1st_butter_LP_5edge_Omon_MRI-ESM2-0_ssp245_r001-005i1p1f1_005EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MRI-ESM2-0/ssp245/so_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MRI-ESM2-0_ssp245_r001-005i1p1f1_005EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MRI-ESM2-0/ssp245/so_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MRI-ESM2-0_ssp245_r001-005i1p1f1_005EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/UKESM1-0-LL/ssp245/so_10ycutoff_1st_butter_LP_5edge_Omon_UKESM1-0-LL_ssp245_r001-008i1p1f2_005EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/UKESM1-0-LL/ssp245/so_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_UKESM1-0-LL_ssp245_r001-008i1p1f2_005EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/UKESM1-0-LL/ssp245/so_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_UKESM1-0-LL_ssp245_r001-008i1p1f2_005EM_1x1_1855-2025.nc
-fig/20260311/ORG/fig8.png
-fig/20260311/ORG/fig9.png
-fig/20260311/ORG/fig10.png
-fig/20260311/ORG/fig11.png
+fig/20260718/ORG/fig5.png
+fig/20260718/ORG/fig6.png
+fig/20260718/ORG/fig7.png
+fig/20260718/ORG/fig8.png
+1850
+1851
+1852
+1853
+1854
 1855
 1856
 1857
@@ -406,9 +276,9 @@ fig/20260311/ORG/fig11.png
 2023
 2024
 2025
-fig/20260311/ORG/fig12.png
-fig/20260311/ORG/fig13.png
-fig/20260311/ORG/fig14.png
+fig/20260718/ORG/fig9.png
+fig/20260718/ORG/fig10.png
+fig/20260718/ORG/fig11.png
 CESM2 ssp126 4 2
 /data16/theme-C/usijimay/TSE-C/CMIP_trend/CESM2/ssp126/thetao_10ycutoff_1st_butter_LP_5edge_Omon_CESM2_ssp126_r001-011i1p1f1_004EM_1x1_1995-2095_clm.nc
 /data16/theme-C/usijimay/TSE-C/CMIP_trend/CESM2/ssp126/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CESM2_ssp126_r001-011i1p1f1_004EM_1x1_1995-2095.nc
@@ -493,17 +363,17 @@ UKESM1-0-LL ssp585 5 2
 /data16/theme-C/usijimay/TSE-C/CMIP_trend/UKESM1-0-LL/ssp585/thetao_10ycutoff_1st_butter_LP_5edge_Omon_UKESM1-0-LL_ssp585_r001-008i1p1f2_005EM_1x1_1995-2095_clm.nc
 /data16/theme-C/usijimay/TSE-C/CMIP_trend/UKESM1-0-LL/ssp585/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_UKESM1-0-LL_ssp585_r001-008i1p1f2_005EM_1x1_1995-2095.nc
 /data16/theme-C/usijimay/TSE-C/CMIP_trend/UKESM1-0-LL/ssp585/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_UKESM1-0-LL_ssp585_r001-008i1p1f2_005EM_1x1_1995-2095.nc
-fig/20260311/ORG/fig15.png
+fig/20260718/ORG/fig12.png
 1970
 1990
 2010
-fig/20260311/ORG/fig16.png
+fig/20260718/ORG/fig13.png
 1970
 1990
 2010
-fig/20260311/ORG/fig17.png
-fig/20260311/ORG/fig18.png
-fig/20260311/ORG/fig19.png
+fig/20260718/ORG/fig14.png
+fig/20260718/ORG/fig15.png
+fig/20260718/ORG/fig16.png
 0 9 ACCESS-CM2
 1 9 CESM2
 2 9 CNRM-CM6-1
@@ -513,7 +383,7 @@ fig/20260311/ORG/fig19.png
 6 9 MPI-ESM1-2-LR
 7 9 MRI-ESM2-0
 8 9 UKESM1-0-LL
-fig/20260311/High/fig1.png
+fig/20260718/High/fig1.png
 ACCESS-CM2 ssp126
 CESM2 ssp126
 CNRM-CM6-1 ssp126
@@ -524,401 +394,49 @@ MPI-ESM1-2-LR ssp126
 MRI-ESM2-0 ssp126
 UKESM1-0-LL ssp126
 ACCESS-CM2 ssp245
-CESM2 ssp245
-CNRM-CM6-1 ssp245
-CanESM5 ssp245
-IPSL-CM6A-LR ssp245
-MIROC6 ssp245
-MPI-ESM1-2-LR ssp245
-MRI-ESM2-0 ssp245
-UKESM1-0-LL ssp245
-ACCESS-CM2 ssp585
-CESM2 ssp585
-CNRM-CM6-1 ssp585
-CanESM5 ssp585
-IPSL-CM6A-LR ssp585
-MIROC6 ssp585
-MPI-ESM1-2-LR ssp585
-MRI-ESM2-0 ssp585
-UKESM1-0-LL ssp585
-fig/20260311/High/fig2.png
-CESM2
-CNRM-CM6-1
-IPSL-CM6A-LR
-MIROC6
-MPI-ESM1-2-LR
-MRI-ESM2-0
-CESM2
-CNRM-CM6-1
-IPSL-CM6A-LR
-MIROC6
-MPI-ESM1-2-LR
-MRI-ESM2-0
-ACCESS-CM2
-CESM2
-CNRM-CM6-1
-CanESM5
-IPSL-CM6A-LR
-MIROC6
-MPI-ESM1-2-LR
-MRI-ESM2-0
-UKESM1-0-LL
-1 -0.27717763945590707 9 -0.7690264677409773
-6 0.227551970843562 11 0.05708244292737237
-fig/20260311/High/fig3.png
-fig/20260311/High/fig4.png
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.1982.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.1983.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.1984.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.1985.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.1986.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.1987.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.1988.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.1989.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.1990.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.1991.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.1992.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.1993.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.1994.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.1995.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.1996.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.1997.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.1998.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.1999.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.2000.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.2001.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.2002.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.2003.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.2004.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.2005.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.2006.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.2007.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.2008.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.2009.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.2010.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.2011.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.2012.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.2013.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.2014.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.2015.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.2016.nc
-fig/20260311/High/fig5.png
-fig/20260311/High/fig6.png
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/ACCESS-CM2/ssp245/thetao_10ycutoff_1st_butter_LP_5edge_Omon_ACCESS-CM2_ssp245_r001-005i1p1f1_005EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/ACCESS-CM2/ssp245/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_ACCESS-CM2_ssp245_r001-005i1p1f1_005EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/ACCESS-CM2/ssp245/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_ACCESS-CM2_ssp245_r001-005i1p1f1_005EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CESM2/ssp245/thetao_10ycutoff_1st_butter_LP_5edge_Omon_CESM2_ssp245_r001-011i1p1f1_004EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CESM2/ssp245/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CESM2_ssp245_r001-011i1p1f1_004EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CESM2/ssp245/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CESM2_ssp245_r001-011i1p1f1_004EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CNRM-CM6-1/ssp245/thetao_10ycutoff_1st_butter_LP_5edge_Omon_CNRM-CM6-1_ssp245_r001-006i1p1f2_006EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CNRM-CM6-1/ssp245/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CNRM-CM6-1_ssp245_r001-006i1p1f2_006EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CNRM-CM6-1/ssp245/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CNRM-CM6-1_ssp245_r001-006i1p1f2_006EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CanESM5/ssp245/thetao_10ycutoff_1st_butter_LP_5edge_Omon_CanESM5_ssp245_r001-010i1p2f1_010EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CanESM5/ssp245/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CanESM5_ssp245_r001-010i1p2f1_010EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CanESM5/ssp245/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CanESM5_ssp245_r001-010i1p2f1_010EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/IPSL-CM6A-LR/ssp245/thetao_10ycutoff_1st_butter_LP_5edge_Omon_IPSL-CM6A-LR_ssp245_r001-014i1p1f1_006EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/IPSL-CM6A-LR/ssp245/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_IPSL-CM6A-LR_ssp245_r001-014i1p1f1_006EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/IPSL-CM6A-LR/ssp245/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_IPSL-CM6A-LR_ssp245_r001-014i1p1f1_006EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MIROC6/ssp245/thetao_10ycutoff_1st_butter_LP_5edge_Omon_MIROC6_ssp245_r001-030i1p1f1_030EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MIROC6/ssp245/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MIROC6_ssp245_r001-030i1p1f1_030EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MIROC6/ssp245/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MIROC6_ssp245_r001-030i1p1f1_030EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MPI-ESM1-2-LR/ssp245/thetao_10ycutoff_1st_butter_LP_5edge_Omon_MPI-ESM1-2-LR_ssp245_r001-030i1p1f1_030EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MPI-ESM1-2-LR/ssp245/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MPI-ESM1-2-LR_ssp245_r001-030i1p1f1_030EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MPI-ESM1-2-LR/ssp245/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MPI-ESM1-2-LR_ssp245_r001-030i1p1f1_030EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MRI-ESM2-0/ssp245/thetao_10ycutoff_1st_butter_LP_5edge_Omon_MRI-ESM2-0_ssp245_r001-005i1p1f1_005EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MRI-ESM2-0/ssp245/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MRI-ESM2-0_ssp245_r001-005i1p1f1_005EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MRI-ESM2-0/ssp245/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MRI-ESM2-0_ssp245_r001-005i1p1f1_005EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/UKESM1-0-LL/ssp245/thetao_10ycutoff_1st_butter_LP_5edge_Omon_UKESM1-0-LL_ssp245_r001-008i1p1f2_005EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/UKESM1-0-LL/ssp245/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_UKESM1-0-LL_ssp245_r001-008i1p1f2_005EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/UKESM1-0-LL/ssp245/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_UKESM1-0-LL_ssp245_r001-008i1p1f2_005EM_1x1_1855-2025.nc
-fig/20260311/High/fig7.png
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/ACCESS-CM2/ssp245/so_10ycutoff_1st_butter_LP_5edge_Omon_ACCESS-CM2_ssp245_r001-005i1p1f1_005EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/ACCESS-CM2/ssp245/so_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_ACCESS-CM2_ssp245_r001-005i1p1f1_005EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/ACCESS-CM2/ssp245/so_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_ACCESS-CM2_ssp245_r001-005i1p1f1_005EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CESM2/ssp245/so_10ycutoff_1st_butter_LP_5edge_Omon_CESM2_ssp245_r001-011i1p1f1_004EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CESM2/ssp245/so_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CESM2_ssp245_r001-011i1p1f1_004EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CESM2/ssp245/so_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CESM2_ssp245_r001-011i1p1f1_004EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CNRM-CM6-1/ssp245/so_10ycutoff_1st_butter_LP_5edge_Omon_CNRM-CM6-1_ssp245_r001-006i1p1f2_006EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CNRM-CM6-1/ssp245/so_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CNRM-CM6-1_ssp245_r001-006i1p1f2_006EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CNRM-CM6-1/ssp245/so_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CNRM-CM6-1_ssp245_r001-006i1p1f2_006EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CanESM5/ssp245/so_10ycutoff_1st_butter_LP_5edge_Omon_CanESM5_ssp245_r001-010i1p2f1_010EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CanESM5/ssp245/so_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CanESM5_ssp245_r001-010i1p2f1_010EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CanESM5/ssp245/so_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CanESM5_ssp245_r001-010i1p2f1_010EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/IPSL-CM6A-LR/ssp245/so_10ycutoff_1st_butter_LP_5edge_Omon_IPSL-CM6A-LR_ssp245_r001-014i1p1f1_006EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/IPSL-CM6A-LR/ssp245/so_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_IPSL-CM6A-LR_ssp245_r001-014i1p1f1_006EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/IPSL-CM6A-LR/ssp245/so_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_IPSL-CM6A-LR_ssp245_r001-014i1p1f1_006EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MIROC6/ssp245/so_10ycutoff_1st_butter_LP_5edge_Omon_MIROC6_ssp245_r001-030i1p1f1_030EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MIROC6/ssp245/so_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MIROC6_ssp245_r001-030i1p1f1_030EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MIROC6/ssp245/so_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MIROC6_ssp245_r001-030i1p1f1_030EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MPI-ESM1-2-LR/ssp245/so_10ycutoff_1st_butter_LP_5edge_Omon_MPI-ESM1-2-LR_ssp245_r001-030i1p1f1_030EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MPI-ESM1-2-LR/ssp245/so_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MPI-ESM1-2-LR_ssp245_r001-030i1p1f1_030EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MPI-ESM1-2-LR/ssp245/so_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MPI-ESM1-2-LR_ssp245_r001-030i1p1f1_030EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MRI-ESM2-0/ssp245/so_10ycutoff_1st_butter_LP_5edge_Omon_MRI-ESM2-0_ssp245_r001-005i1p1f1_005EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MRI-ESM2-0/ssp245/so_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MRI-ESM2-0_ssp245_r001-005i1p1f1_005EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MRI-ESM2-0/ssp245/so_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MRI-ESM2-0_ssp245_r001-005i1p1f1_005EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/UKESM1-0-LL/ssp245/so_10ycutoff_1st_butter_LP_5edge_Omon_UKESM1-0-LL_ssp245_r001-008i1p1f2_005EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/UKESM1-0-LL/ssp245/so_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_UKESM1-0-LL_ssp245_r001-008i1p1f2_005EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/UKESM1-0-LL/ssp245/so_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_UKESM1-0-LL_ssp245_r001-008i1p1f2_005EM_1x1_1855-2025.nc
-fig/20260311/High/fig8.png
-fig/20260311/High/fig9.png
-fig/20260311/High/fig10.png
-fig/20260311/High/fig11.png
-1855
-1856
-1857
-1858
-1859
-1860
-1861
-1862
-1863
-1864
-1865
-1866
-1867
-1868
-1869
-1870
-1871
-1872
-1873
-1874
-1875
-1876
-1877
-1878
-1879
-1880
-1881
-1882
-1883
-1884
-1885
-1886
-1887
-1888
-1889
-1890
-1891
-1892
-1893
-1894
-1895
-1896
-1897
-1898
-1899
-1900
-1901
-1902
-1903
-1904
-1905
-1906
-1907
-1908
-1909
-1910
-1911
-1912
-1913
-1914
-1915
-1916
-1917
-1918
-1919
-1920
-1921
-1922
-1923
-1924
-1925
-1926
-1927
-1928
-1929
-1930
-1931
-1932
-1933
-1934
-1935
-1936
-1937
-1938
-1939
-1940
-1941
-1942
-1943
-1944
-1945
-1946
-1947
-1948
-1949
-1950
-1951
-1952
-1953
-1954
-1955
-1956
-1957
-1958
-1959
-1960
-1961
-1962
-1963
-1964
-1965
-1966
-1967
-1968
-1969
-1970
-1971
-1972
-1973
-1974
-1975
-1976
-1977
-1978
-1979
-1980
-1981
-1982
-1983
-1984
-1985
-1986
-1987
-1988
-1989
-1990
-1991
-1992
-1993
-1994
-1995
-1996
-1997
-1998
-1999
-2000
-2001
-2002
-2003
-2004
-2005
-2006
-2007
-2008
-2009
-2010
-2011
-2012
-2013
-2014
-2015
-2016
-2017
-2018
-2019
-2020
-2021
-2022
-2023
-2024
-2025
-fig/20260311/High/fig12.png
-fig/20260311/High/fig13.png
-fig/20260311/High/fig14.png
-CESM2 ssp126 4 2
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CESM2/ssp126/thetao_10ycutoff_1st_butter_LP_5edge_Omon_CESM2_ssp126_r001-011i1p1f1_004EM_1x1_1995-2095_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CESM2/ssp126/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CESM2_ssp126_r001-011i1p1f1_004EM_1x1_1995-2095.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CESM2/ssp126/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CESM2_ssp126_r001-011i1p1f1_004EM_1x1_1995-2095.nc
-CNRM-CM6-1 ssp126 6 2
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CNRM-CM6-1/ssp126/thetao_10ycutoff_1st_butter_LP_5edge_Omon_CNRM-CM6-1_ssp126_r001-006i1p1f2_006EM_1x1_1995-2095_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CNRM-CM6-1/ssp126/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CNRM-CM6-1_ssp126_r001-006i1p1f2_006EM_1x1_1995-2095.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CNRM-CM6-1/ssp126/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CNRM-CM6-1_ssp126_r001-006i1p1f2_006EM_1x1_1995-2095.nc
-IPSL-CM6A-LR ssp126 6 2
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/IPSL-CM6A-LR/ssp126/thetao_10ycutoff_1st_butter_LP_5edge_Omon_IPSL-CM6A-LR_ssp126_r001-014i1p1f1_006EM_1x1_1995-2095_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/IPSL-CM6A-LR/ssp126/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_IPSL-CM6A-LR_ssp126_r001-014i1p1f1_006EM_1x1_1995-2095.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/IPSL-CM6A-LR/ssp126/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_IPSL-CM6A-LR_ssp126_r001-014i1p1f1_006EM_1x1_1995-2095.nc
-MIROC6 ssp126 30 2
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MIROC6/ssp126/thetao_10ycutoff_1st_butter_LP_5edge_Omon_MIROC6_ssp126_r001-030i1p1f1_030EM_1x1_1995-2095_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MIROC6/ssp126/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MIROC6_ssp126_r001-030i1p1f1_030EM_1x1_1995-2095.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MIROC6/ssp126/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MIROC6_ssp126_r001-030i1p1f1_030EM_1x1_1995-2095.nc
-MPI-ESM1-2-LR ssp126 30 2
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MPI-ESM1-2-LR/ssp126/thetao_10ycutoff_1st_butter_LP_5edge_Omon_MPI-ESM1-2-LR_ssp126_r001-030i1p1f1_030EM_1x1_1995-2095_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MPI-ESM1-2-LR/ssp126/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MPI-ESM1-2-LR_ssp126_r001-030i1p1f1_030EM_1x1_1995-2095.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MPI-ESM1-2-LR/ssp126/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MPI-ESM1-2-LR_ssp126_r001-030i1p1f1_030EM_1x1_1995-2095.nc
-MRI-ESM2-0 ssp126 5 2
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MRI-ESM2-0/ssp126/thetao_10ycutoff_1st_butter_LP_5edge_Omon_MRI-ESM2-0_ssp126_r001-005i1p1f1_005EM_1x1_1995-2095_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MRI-ESM2-0/ssp126/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MRI-ESM2-0_ssp126_r001-005i1p1f1_005EM_1x1_1995-2095.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MRI-ESM2-0/ssp126/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MRI-ESM2-0_ssp126_r001-005i1p1f1_005EM_1x1_1995-2095.nc
-CESM2 ssp245 4 2
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CESM2/ssp245/thetao_10ycutoff_1st_butter_LP_5edge_Omon_CESM2_ssp245_r001-011i1p1f1_004EM_1x1_1995-2095_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CESM2/ssp245/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CESM2_ssp245_r001-011i1p1f1_004EM_1x1_1995-2095.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CESM2/ssp245/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CESM2_ssp245_r001-011i1p1f1_004EM_1x1_1995-2095.nc
-CNRM-CM6-1 ssp245 6 2
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CNRM-CM6-1/ssp245/thetao_10ycutoff_1st_butter_LP_5edge_Omon_CNRM-CM6-1_ssp245_r001-006i1p1f2_006EM_1x1_1995-2095_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CNRM-CM6-1/ssp245/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CNRM-CM6-1_ssp245_r001-006i1p1f2_006EM_1x1_1995-2095.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CNRM-CM6-1/ssp245/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CNRM-CM6-1_ssp245_r001-006i1p1f2_006EM_1x1_1995-2095.nc
-IPSL-CM6A-LR ssp245 6 2
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/IPSL-CM6A-LR/ssp245/thetao_10ycutoff_1st_butter_LP_5edge_Omon_IPSL-CM6A-LR_ssp245_r001-014i1p1f1_006EM_1x1_1995-2095_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/IPSL-CM6A-LR/ssp245/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_IPSL-CM6A-LR_ssp245_r001-014i1p1f1_006EM_1x1_1995-2095.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/IPSL-CM6A-LR/ssp245/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_IPSL-CM6A-LR_ssp245_r001-014i1p1f1_006EM_1x1_1995-2095.nc
-MIROC6 ssp245 30 2
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MIROC6/ssp245/thetao_10ycutoff_1st_butter_LP_5edge_Omon_MIROC6_ssp245_r001-030i1p1f1_030EM_1x1_1995-2095_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MIROC6/ssp245/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MIROC6_ssp245_r001-030i1p1f1_030EM_1x1_1995-2095.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MIROC6/ssp245/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MIROC6_ssp245_r001-030i1p1f1_030EM_1x1_1995-2095.nc
-MPI-ESM1-2-LR ssp245 30 2
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MPI-ESM1-2-LR/ssp245/thetao_10ycutoff_1st_butter_LP_5edge_Omon_MPI-ESM1-2-LR_ssp245_r001-030i1p1f1_030EM_1x1_1995-2095_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MPI-ESM1-2-LR/ssp245/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MPI-ESM1-2-LR_ssp245_r001-030i1p1f1_030EM_1x1_1995-2095.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MPI-ESM1-2-LR/ssp245/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MPI-ESM1-2-LR_ssp245_r001-030i1p1f1_030EM_1x1_1995-2095.nc
-MRI-ESM2-0 ssp245 5 2
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MRI-ESM2-0/ssp245/thetao_10ycutoff_1st_butter_LP_5edge_Omon_MRI-ESM2-0_ssp245_r001-005i1p1f1_005EM_1x1_1995-2095_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MRI-ESM2-0/ssp245/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MRI-ESM2-0_ssp245_r001-005i1p1f1_005EM_1x1_1995-2095.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MRI-ESM2-0/ssp245/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MRI-ESM2-0_ssp245_r001-005i1p1f1_005EM_1x1_1995-2095.nc
-ACCESS-CM2 ssp585 5 2
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/ACCESS-CM2/ssp585/thetao_10ycutoff_1st_butter_LP_5edge_Omon_ACCESS-CM2_ssp585_r001-005i1p1f1_005EM_1x1_1995-2095_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/ACCESS-CM2/ssp585/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_ACCESS-CM2_ssp585_r001-005i1p1f1_005EM_1x1_1995-2095.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/ACCESS-CM2/ssp585/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_ACCESS-CM2_ssp585_r001-005i1p1f1_005EM_1x1_1995-2095.nc
-CESM2 ssp585 4 2
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CESM2/ssp585/thetao_10ycutoff_1st_butter_LP_5edge_Omon_CESM2_ssp585_r001-011i1p1f1_004EM_1x1_1995-2095_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CESM2/ssp585/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CESM2_ssp585_r001-011i1p1f1_004EM_1x1_1995-2095.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CESM2/ssp585/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CESM2_ssp585_r001-011i1p1f1_004EM_1x1_1995-2095.nc
-CNRM-CM6-1 ssp585 6 2
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CNRM-CM6-1/ssp585/thetao_10ycutoff_1st_butter_LP_5edge_Omon_CNRM-CM6-1_ssp585_r001-006i1p1f2_006EM_1x1_1995-2095_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CNRM-CM6-1/ssp585/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CNRM-CM6-1_ssp585_r001-006i1p1f2_006EM_1x1_1995-2095.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CNRM-CM6-1/ssp585/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CNRM-CM6-1_ssp585_r001-006i1p1f2_006EM_1x1_1995-2095.nc
-CanESM5 ssp585 10 2
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CanESM5/ssp585/thetao_10ycutoff_1st_butter_LP_5edge_Omon_CanESM5_ssp585_r001-010i1p2f1_010EM_1x1_1995-2095_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CanESM5/ssp585/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CanESM5_ssp585_r001-010i1p2f1_010EM_1x1_1995-2095.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CanESM5/ssp585/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CanESM5_ssp585_r001-010i1p2f1_010EM_1x1_1995-2095.nc
-IPSL-CM6A-LR ssp585 6 2
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/IPSL-CM6A-LR/ssp585/thetao_10ycutoff_1st_butter_LP_5edge_Omon_IPSL-CM6A-LR_ssp585_r001-014i1p1f1_006EM_1x1_1995-2095_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/IPSL-CM6A-LR/ssp585/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_IPSL-CM6A-LR_ssp585_r001-014i1p1f1_006EM_1x1_1995-2095.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/IPSL-CM6A-LR/ssp585/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_IPSL-CM6A-LR_ssp585_r001-014i1p1f1_006EM_1x1_1995-2095.nc
-MIROC6 ssp585 30 2
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MIROC6/ssp585/thetao_10ycutoff_1st_butter_LP_5edge_Omon_MIROC6_ssp585_r001-030i1p1f1_030EM_1x1_1995-2095_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MIROC6/ssp585/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MIROC6_ssp585_r001-030i1p1f1_030EM_1x1_1995-2095.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MIROC6/ssp585/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MIROC6_ssp585_r001-030i1p1f1_030EM_1x1_1995-2095.nc
-MPI-ESM1-2-LR ssp585 30 2
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MPI-ESM1-2-LR/ssp585/thetao_10ycutoff_1st_butter_LP_5edge_Omon_MPI-ESM1-2-LR_ssp585_r001-030i1p1f1_030EM_1x1_1995-2095_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MPI-ESM1-2-LR/ssp585/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MPI-ESM1-2-LR_ssp585_r001-030i1p1f1_030EM_1x1_1995-2095.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MPI-ESM1-2-LR/ssp585/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MPI-ESM1-2-LR_ssp585_r001-030i1p1f1_030EM_1x1_1995-2095.nc
-MRI-ESM2-0 ssp585 5 2
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MRI-ESM2-0/ssp585/thetao_10ycutoff_1st_butter_LP_5edge_Omon_MRI-ESM2-0_ssp585_r001-005i1p1f1_005EM_1x1_1995-2095_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MRI-ESM2-0/ssp585/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MRI-ESM2-0_ssp585_r001-005i1p1f1_005EM_1x1_1995-2095.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MRI-ESM2-0/ssp585/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MRI-ESM2-0_ssp585_r001-005i1p1f1_005EM_1x1_1995-2095.nc/home/d0112/TSE-C/forcing/plots/../map/FigureModule.py:362: UserWarning: This figure includes Axes that are not compatible with tight_layout, so results might be incorrect.
+CESM2 ssp245/home/d0112/anaconda3/envs/ai-mode/lib/python3.7/site-packages/numpy/ma/core.py:1015: RuntimeWarning: overflow encountered in multiply
+  result = self.f(da, db, *args, **kwargs)
+/home/d0112/anaconda3/envs/ai-mode/lib/python3.7/site-packages/cartopy/crs.py:245: ShapelyDeprecationWarning: __len__ for multi-part geometries is deprecated and will be removed in Shapely 2.0. Check the length of the `geoms` property instead to get the  number of parts of a multi-part geometry.
+  if len(multi_line_string) > 1:
+/home/d0112/anaconda3/envs/ai-mode/lib/python3.7/site-packages/cartopy/crs.py:256: ShapelyDeprecationWarning: Iteration over multi-part geometries is deprecated and will be removed in Shapely 2.0. Use the `geoms` property to access the constituent parts of a multi-part geometry.
+  line_strings = list(multi_line_string)
+/home/d0112/anaconda3/envs/ai-mode/lib/python3.7/site-packages/cartopy/crs.py:256: ShapelyDeprecationWarning: __len__ for multi-part geometries is deprecated and will be removed in Shapely 2.0. Check the length of the `geoms` property instead to get the  number of parts of a multi-part geometry.
+  line_strings = list(multi_line_string)
+/home/d0112/anaconda3/envs/ai-mode/lib/python3.7/site-packages/cartopy/crs.py:297: ShapelyDeprecationWarning: Iteration over multi-part geometries is deprecated and will be removed in Shapely 2.0. Use the `geoms` property to access the constituent parts of a multi-part geometry.
+  for line in multi_line_string:
+/home/d0112/anaconda3/envs/ai-mode/lib/python3.7/site-packages/cartopy/crs.py:364: ShapelyDeprecationWarning: __len__ for multi-part geometries is deprecated and will be removed in Shapely 2.0. Check the length of the `geoms` property instead to get the  number of parts of a multi-part geometry.
+  if len(p_mline) > 0:
+/home/d0112/anaconda3/envs/ai-mode/lib/python3.7/site-packages/cartopy/crs.py:402: ShapelyDeprecationWarning: Iteration over multi-part geometries is deprecated and will be removed in Shapely 2.0. Use the `geoms` property to access the constituent parts of a multi-part geometry.
+  line_strings.extend(multi_line_string)
+/home/d0112/anaconda3/envs/ai-mode/lib/python3.7/site-packages/cartopy/crs.py:402: ShapelyDeprecationWarning: __len__ for multi-part geometries is deprecated and will be removed in Shapely 2.0. Check the length of the `geoms` property instead to get the  number of parts of a multi-part geometry.
+  line_strings.extend(multi_line_string)
+/home/d0112/TSE-C/forcing/plots/seaice_base.py:240: UserWarning: This figure was using constrained_layout, but that is incompatible with subplots_adjust and/or tight_layout; disabling constrained_layout.
+  fig.subplots_adjust(top=0.96, bottom=0.08, left = 0.08, right=0.95, hspace = 0.5, wspace=0.4)
+/home/d0112/TSE-C/forcing/plots/ProjFORA_jpnsea.py:134: UserWarning: Tight layout not applied. tight_layout cannot make axes width small enough to accommodate all axes decorations
   plt.tight_layout()
-/home/d0112/TSE-C/forcing/plots/tosga_time_ssp.py:168: UserWarning: This figure was using constrained_layout, but that is incompatible with subplots_adjust and/or tight_layout; disabling constrained_layout.
+/home/d0112/TSE-C/forcing/plots/../map/FigureModule.py:364: UserWarning: This figure includes Axes that are not compatible with tight_layout, so results might be incorrect.
+  plt.tight_layout()
+/home/d0112/anaconda3/envs/ai-mode/lib/python3.7/site-packages/cartopy/crs.py:245: ShapelyDeprecationWarning: __len__ for multi-part geometries is deprecated and will be removed in Shapely 2.0. Check the length of the `geoms` property instead to get the  number of parts of a multi-part geometry.
+  if len(multi_line_string) > 1:
+/home/d0112/anaconda3/envs/ai-mode/lib/python3.7/site-packages/cartopy/crs.py:297: ShapelyDeprecationWarning: Iteration over multi-part geometries is deprecated and will be removed in Shapely 2.0. Use the `geoms` property to access the constituent parts of a multi-part geometry.
+  for line in multi_line_string:
+/home/d0112/anaconda3/envs/ai-mode/lib/python3.7/site-packages/cartopy/crs.py:364: ShapelyDeprecationWarning: __len__ for multi-part geometries is deprecated and will be removed in Shapely 2.0. Check the length of the `geoms` property instead to get the  number of parts of a multi-part geometry.
+  if len(p_mline) > 0:
+/home/d0112/TSE-C/forcing/plots/hist_inv_cmipobs.py:237: UserWarning: This figure was using constrained_layout, but that is incompatible with subplots_adjust and/or tight_layout; disabling constrained_layout.
+  fig.subplots_adjust(top=0.98, bottom=0.06, left = 0.08, right=0.95, hspace = 0.3, wspace=0.15)
+/home/d0112/anaconda3/envs/ai-mode/lib/python3.7/site-packages/cartopy/crs.py:256: ShapelyDeprecationWarning: Iteration over multi-part geometries is deprecated and will be removed in Shapely 2.0. Use the `geoms` property to access the constituent parts of a multi-part geometry.
+  line_strings = list(multi_line_string)
+/home/d0112/anaconda3/envs/ai-mode/lib/python3.7/site-packages/cartopy/crs.py:256: ShapelyDeprecationWarning: __len__ for multi-part geometries is deprecated and will be removed in Shapely 2.0. Check the length of the `geoms` property instead to get the  number of parts of a multi-part geometry.
+  line_strings = list(multi_line_string)
+/home/d0112/anaconda3/envs/ai-mode/lib/python3.7/site-packages/cartopy/crs.py:402: ShapelyDeprecationWarning: Iteration over multi-part geometries is deprecated and will be removed in Shapely 2.0. Use the `geoms` property to access the constituent parts of a multi-part geometry.
+  line_strings.extend(multi_line_string)
+/home/d0112/anaconda3/envs/ai-mode/lib/python3.7/site-packages/cartopy/crs.py:402: ShapelyDeprecationWarning: __len__ for multi-part geometries is deprecated and will be removed in Shapely 2.0. Check the length of the `geoms` property instead to get the  number of parts of a multi-part geometry.
+  line_strings.extend(multi_line_string)
+/home/d0112/anaconda3/envs/ai-mode/lib/python3.7/site-packages/numpy/ma/core.py:1015: RuntimeWarning: overflow encountered in multiply
+  result = self.f(da, db, *args, **kwargs)
+/home/d0112/TSE-C/forcing/plots/../map/FigureModule.py:364: UserWarning: This figure includes Axes that are not compatible with tight_layout, so results might be incorrect.
+  plt.tight_layout()
+/home/d0112/TSE-C/forcing/plots/tosga_time_ssp.py:170: UserWarning: This figure was using constrained_layout, but that is incompatible with subplots_adjust and/or tight_layout; disabling constrained_layout.
   plt.tight_layout()
 /home/d0112/TSE-C/forcing/plots/seaice_ant_nwm.py:136: UserWarning: This figure was using constrained_layout, but that is incompatible with subplots_adjust and/or tight_layout; disabling constrained_layout.
   fig.subplots_adjust(top=0.9, bottom=0.1, left = 0.05, right=0.95, hspace = 0.1, wspace=0.1)
@@ -932,91 +450,9 @@ MRI-ESM2-0 ssp585 5 2
   fig.subplots_adjust(top=0.96, bottom=0.08, left = 0.08, right=0.95, hspace = 0.5, wspace=0.4)
 /home/d0112/TSE-C/forcing/plots/ProjFORA_jpnsea.py:134: UserWarning: Tight layout not applied. tight_layout cannot make axes width small enough to accommodate all axes decorations
   plt.tight_layout()
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/mpl/geoaxes.py:482: UserWarning: Glyph 9 (	) missing from current font.
-  matplotlib.axes.Axes._update_title_position(self, renderer)
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/mpl/geoaxes.py:479: UserWarning: Glyph 9 (	) missing from current font.
-  return matplotlib.axes.Axes.draw(self, renderer=renderer, **kwargs)
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:245: ShapelyDeprecationWarning: __len__ for multi-part geometries is deprecated and will be removed in Shapely 2.0. Check the length of the `geoms` property instead to get the  number of parts of a multi-part geometry.
+/home/d0112/anaconda3/envs/ai-mode/lib/python3.7/site-packages/cartopy/crs.py:245: ShapelyDeprecationWarning: __len__ for multi-part geometries is deprecated and will be removed in Shapely 2.0. Check the length of the `geoms` property instead to get the  number of parts of a multi-part geometry.
   if len(multi_line_string) > 1:
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:297: ShapelyDeprecationWarning: Iteration over multi-part geometries is deprecated and will be removed in Shapely 2.0. Use the `geoms` property to access the constituent parts of a multi-part geometry.
-  for line in multi_line_string:
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:364: ShapelyDeprecationWarning: __len__ for multi-part geometries is deprecated and will be removed in Shapely 2.0. Check the length of the `geoms` property instead to get the  number of parts of a multi-part geometry.
-  if len(p_mline) > 0:
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:256: ShapelyDeprecationWarning: Iteration over multi-part geometries is deprecated and will be removed in Shapely 2.0. Use the `geoms` property to access the constituent parts of a multi-part geometry.
-  line_strings = list(multi_line_string)
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:256: ShapelyDeprecationWarning: __len__ for multi-part geometries is deprecated and will be removed in Shapely 2.0. Check the length of the `geoms` property instead to get the  number of parts of a multi-part geometry.
-  line_strings = list(multi_line_string)
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:402: ShapelyDeprecationWarning: Iteration over multi-part geometries is deprecated and will be removed in Shapely 2.0. Use the `geoms` property to access the constituent parts of a multi-part geometry.
-  line_strings.extend(multi_line_string)
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:402: ShapelyDeprecationWarning: __len__ for multi-part geometries is deprecated and will be removed in Shapely 2.0. Check the length of the `geoms` property instead to get the  number of parts of a multi-part geometry.
-  line_strings.extend(multi_line_string)
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:245: ShapelyDeprecationWarning: __len__ for multi-part geometries is deprecated and will be removed in Shapely 2.0. Check the length of the `geoms` property instead to get the  number of parts of a multi-part geometry.
-  if len(multi_line_string) > 1:
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:297: ShapelyDeprecationWarning: Iteration over multi-part geometries is deprecated and will be removed in Shapely 2.0. Use the `geoms` property to access the constituent parts of a multi-part geometry.
-  for line in multi_line_string:
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:364: ShapelyDeprecationWarning: __len__ for multi-part geometries is deprecated and will be removed in Shapely 2.0. Check the length of the `geoms` property instead to get the  number of parts of a multi-part geometry.
-  if len(p_mline) > 0:
-/home/d0112/TSE-C/forcing/plots/hist_inv_cmipobs.py:236: UserWarning: This figure was using constrained_layout, but that is incompatible with subplots_adjust and/or tight_layout; disabling constrained_layout.
-  fig.subplots_adjust(top=0.85+0.05*nrows, bottom=0.14, left = 0.08, right=0.95, hspace = 0.2, wspace=0.3)
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:256: ShapelyDeprecationWarning: Iteration over multi-part geometries is deprecated and will be removed in Shapely 2.0. Use the `geoms` property to access the constituent parts of a multi-part geometry.
-  line_strings = list(multi_line_string)
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:256: ShapelyDeprecationWarning: __len__ for multi-part geometries is deprecated and will be removed in Shapely 2.0. Check the length of the `geoms` property instead to get the  number of parts of a multi-part geometry.
-  line_strings = list(multi_line_string)
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:402: ShapelyDeprecationWarning: Iteration over multi-part geometries is deprecated and will be removed in Shapely 2.0. Use the `geoms` property to access the constituent parts of a multi-part geometry.
-  line_strings.extend(multi_line_string)
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:402: ShapelyDeprecationWarning: __len__ for multi-part geometries is deprecated and will be removed in Shapely 2.0. Check the length of the `geoms` property instead to get the  number of parts of a multi-part geometry.
-  line_strings.extend(multi_line_string)
-/home/d0112/anaconda3/lib/python3.7/site-packages/numpy/ma/core.py:1015: RuntimeWarning: overflow encountered in multiply
-  result = self.f(da, db, *args, **kwargs)
-/home/d0112/TSE-C/forcing/plots/../map/FigureModule.py:362: UserWarning: This figure includes Axes that are not compatible with tight_layout, so results might be incorrect.
-  plt.tight_layout()
-/home/d0112/TSE-C/forcing/plots/tosga_time_ssp.py:168: UserWarning: This figure was using constrained_layout, but that is incompatible with subplots_adjust and/or tight_layout; disabling constrained_layout.
-  plt.tight_layout()
-/home/d0112/TSE-C/forcing/plots/seaice_ant_nwm.py:136: UserWarning: This figure was using constrained_layout, but that is incompatible with subplots_adjust and/or tight_layout; disabling constrained_layout.
-  fig.subplots_adjust(top=0.9, bottom=0.1, left = 0.05, right=0.95, hspace = 0.1, wspace=0.1)
-/home/d0112/TSE-C/forcing/plots/seaice_arc_nwm.py:134: UserWarning: This figure was using constrained_layout, but that is incompatible with subplots_adjust and/or tight_layout; disabling constrained_layout.
-  fig.subplots_adjust(top=0.9, bottom=0.1, left = 0.05, right=0.95, hspace = 0.1, wspace=0.1)
-/home/d0112/TSE-C/forcing/plots/seaice_arc_ssp.py:114: UserWarning: This figure was using constrained_layout, but that is incompatible with subplots_adjust and/or tight_layout; disabling constrained_layout.
-  fig.subplots_adjust(top=0.95, bottom=0.1, left = 0.05, right=0.95, hspace = 0.1, wspace=0.1)
-/home/d0112/TSE-C/forcing/plots/seaice_arc_ssp.py:144: UserWarning: This figure was using constrained_layout, but that is incompatible with subplots_adjust and/or tight_layout; disabling constrained_layout.
-  fig.subplots_adjust(top=0.95, bottom=0.1, left = 0.05, right=0.95, hspace = 0.1, wspace=0.1)
 
-UKESM1-0-LL ssp585 5 2
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/UKESM1-0-LL/ssp585/thetao_10ycutoff_1st_butter_LP_5edge_Omon_UKESM1-0-LL_ssp585_r001-008i1p1f2_005EM_1x1_1995-2095_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/UKESM1-0-LL/ssp585/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_UKESM1-0-LL_ssp585_r001-008i1p1f2_005EM_1x1_1995-2095.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/UKESM1-0-LL/ssp585/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_UKESM1-0-LL_ssp585_r001-008i1p1f2_005EM_1x1_1995-2095.nc
-fig/20260311/High/fig15.png
-1970
-1990
-2010
-fig/20260311/High/fig16.png
-1970
-1990
-2010
-fig/20260311/High/fig17.png
-fig/20260311/High/fig18.png
-fig/20260311/High/fig19.png
-0 9 ACCESS-CM2
-1 9 CESM2
-2 9 CNRM-CM6-1
-3 9 CanESM5
-4 9 IPSL-CM6A-LR
-5 9 MIROC6
-6 9 MPI-ESM1-2-LR
-7 9 MRI-ESM2-0
-8 9 UKESM1-0-LL
-fig/20260311/ORG/fig1.png
-ACCESS-CM2 ssp126
-CESM2 ssp126
-CNRM-CM6-1 ssp126
-CanESM5 ssp126
-IPSL-CM6A-LR ssp126
-MIROC6 ssp126
-MPI-ESM1-2-LR ssp126
-MRI-ESM2-0 ssp126
-UKESM1-0-LL ssp126
-ACCESS-CM2 ssp245
-CESM2 ssp245
 CNRM-CM6-1 ssp245
 CanESM5 ssp245
 IPSL-CM6A-LR ssp245
@@ -1033,7 +469,7 @@ MIROC6 ssp585
 MPI-ESM1-2-LR ssp585
 MRI-ESM2-0 ssp585
 UKESM1-0-LL ssp585
-fig/20260311/ORG/fig2.png
+fig/20260718/High/fig2.png
 CESM2
 CNRM-CM6-1
 IPSL-CM6A-LR
@@ -1057,8 +493,8 @@ MRI-ESM2-0
 UKESM1-0-LL
 1 -0.27717763945590707 9 -0.7690264677409773
 6 0.227551970843562 11 0.05708244292737237
-fig/20260311/ORG/fig3.png
-fig/20260311/ORG/fig4.png
+fig/20260718/High/fig3.png
+fig/20260718/High/fig4.png
 /data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.1982.nc
 /data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.1983.nc
 /data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.1984.nc
@@ -1094,67 +530,15 @@ fig/20260311/ORG/fig4.png
 /data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.2014.nc
 /data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.2015.nc
 /data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.2016.nc
-fig/20260311/ORG/fig5.png
-fig/20260311/ORG/fig6.png
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/ACCESS-CM2/ssp245/thetao_10ycutoff_1st_butter_LP_5edge_Omon_ACCESS-CM2_ssp245_r001-005i1p1f1_005EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/ACCESS-CM2/ssp245/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_ACCESS-CM2_ssp245_r001-005i1p1f1_005EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/ACCESS-CM2/ssp245/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_ACCESS-CM2_ssp245_r001-005i1p1f1_005EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CESM2/ssp245/thetao_10ycutoff_1st_butter_LP_5edge_Omon_CESM2_ssp245_r001-011i1p1f1_004EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CESM2/ssp245/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CESM2_ssp245_r001-011i1p1f1_004EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CESM2/ssp245/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CESM2_ssp245_r001-011i1p1f1_004EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CNRM-CM6-1/ssp245/thetao_10ycutoff_1st_butter_LP_5edge_Omon_CNRM-CM6-1_ssp245_r001-006i1p1f2_006EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CNRM-CM6-1/ssp245/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CNRM-CM6-1_ssp245_r001-006i1p1f2_006EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CNRM-CM6-1/ssp245/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CNRM-CM6-1_ssp245_r001-006i1p1f2_006EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CanESM5/ssp245/thetao_10ycutoff_1st_butter_LP_5edge_Omon_CanESM5_ssp245_r001-010i1p2f1_010EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CanESM5/ssp245/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CanESM5_ssp245_r001-010i1p2f1_010EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CanESM5/ssp245/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CanESM5_ssp245_r001-010i1p2f1_010EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/IPSL-CM6A-LR/ssp245/thetao_10ycutoff_1st_butter_LP_5edge_Omon_IPSL-CM6A-LR_ssp245_r001-014i1p1f1_006EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/IPSL-CM6A-LR/ssp245/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_IPSL-CM6A-LR_ssp245_r001-014i1p1f1_006EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/IPSL-CM6A-LR/ssp245/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_IPSL-CM6A-LR_ssp245_r001-014i1p1f1_006EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MIROC6/ssp245/thetao_10ycutoff_1st_butter_LP_5edge_Omon_MIROC6_ssp245_r001-030i1p1f1_030EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MIROC6/ssp245/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MIROC6_ssp245_r001-030i1p1f1_030EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MIROC6/ssp245/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MIROC6_ssp245_r001-030i1p1f1_030EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MPI-ESM1-2-LR/ssp245/thetao_10ycutoff_1st_butter_LP_5edge_Omon_MPI-ESM1-2-LR_ssp245_r001-030i1p1f1_030EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MPI-ESM1-2-LR/ssp245/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MPI-ESM1-2-LR_ssp245_r001-030i1p1f1_030EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MPI-ESM1-2-LR/ssp245/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MPI-ESM1-2-LR_ssp245_r001-030i1p1f1_030EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MRI-ESM2-0/ssp245/thetao_10ycutoff_1st_butter_LP_5edge_Omon_MRI-ESM2-0_ssp245_r001-005i1p1f1_005EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MRI-ESM2-0/ssp245/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MRI-ESM2-0_ssp245_r001-005i1p1f1_005EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MRI-ESM2-0/ssp245/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MRI-ESM2-0_ssp245_r001-005i1p1f1_005EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/UKESM1-0-LL/ssp245/thetao_10ycutoff_1st_butter_LP_5edge_Omon_UKESM1-0-LL_ssp245_r001-008i1p1f2_005EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/UKESM1-0-LL/ssp245/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_UKESM1-0-LL_ssp245_r001-008i1p1f2_005EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/UKESM1-0-LL/ssp245/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_UKESM1-0-LL_ssp245_r001-008i1p1f2_005EM_1x1_1855-2025.nc
-fig/20260311/ORG/fig7.png
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/ACCESS-CM2/ssp245/so_10ycutoff_1st_butter_LP_5edge_Omon_ACCESS-CM2_ssp245_r001-005i1p1f1_005EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/ACCESS-CM2/ssp245/so_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_ACCESS-CM2_ssp245_r001-005i1p1f1_005EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/ACCESS-CM2/ssp245/so_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_ACCESS-CM2_ssp245_r001-005i1p1f1_005EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CESM2/ssp245/so_10ycutoff_1st_butter_LP_5edge_Omon_CESM2_ssp245_r001-011i1p1f1_004EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CESM2/ssp245/so_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CESM2_ssp245_r001-011i1p1f1_004EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CESM2/ssp245/so_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CESM2_ssp245_r001-011i1p1f1_004EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CNRM-CM6-1/ssp245/so_10ycutoff_1st_butter_LP_5edge_Omon_CNRM-CM6-1_ssp245_r001-006i1p1f2_006EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CNRM-CM6-1/ssp245/so_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CNRM-CM6-1_ssp245_r001-006i1p1f2_006EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CNRM-CM6-1/ssp245/so_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CNRM-CM6-1_ssp245_r001-006i1p1f2_006EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CanESM5/ssp245/so_10ycutoff_1st_butter_LP_5edge_Omon_CanESM5_ssp245_r001-010i1p2f1_010EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CanESM5/ssp245/so_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CanESM5_ssp245_r001-010i1p2f1_010EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CanESM5/ssp245/so_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CanESM5_ssp245_r001-010i1p2f1_010EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/IPSL-CM6A-LR/ssp245/so_10ycutoff_1st_butter_LP_5edge_Omon_IPSL-CM6A-LR_ssp245_r001-014i1p1f1_006EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/IPSL-CM6A-LR/ssp245/so_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_IPSL-CM6A-LR_ssp245_r001-014i1p1f1_006EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/IPSL-CM6A-LR/ssp245/so_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_IPSL-CM6A-LR_ssp245_r001-014i1p1f1_006EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MIROC6/ssp245/so_10ycutoff_1st_butter_LP_5edge_Omon_MIROC6_ssp245_r001-030i1p1f1_030EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MIROC6/ssp245/so_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MIROC6_ssp245_r001-030i1p1f1_030EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MIROC6/ssp245/so_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MIROC6_ssp245_r001-030i1p1f1_030EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MPI-ESM1-2-LR/ssp245/so_10ycutoff_1st_butter_LP_5edge_Omon_MPI-ESM1-2-LR_ssp245_r001-030i1p1f1_030EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MPI-ESM1-2-LR/ssp245/so_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MPI-ESM1-2-LR_ssp245_r001-030i1p1f1_030EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MPI-ESM1-2-LR/ssp245/so_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MPI-ESM1-2-LR_ssp245_r001-030i1p1f1_030EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MRI-ESM2-0/ssp245/so_10ycutoff_1st_butter_LP_5edge_Omon_MRI-ESM2-0_ssp245_r001-005i1p1f1_005EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MRI-ESM2-0/ssp245/so_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MRI-ESM2-0_ssp245_r001-005i1p1f1_005EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MRI-ESM2-0/ssp245/so_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MRI-ESM2-0_ssp245_r001-005i1p1f1_005EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/UKESM1-0-LL/ssp245/so_10ycutoff_1st_butter_LP_5edge_Omon_UKESM1-0-LL_ssp245_r001-008i1p1f2_005EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/UKESM1-0-LL/ssp245/so_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_UKESM1-0-LL_ssp245_r001-008i1p1f2_005EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/UKESM1-0-LL/ssp245/so_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_UKESM1-0-LL_ssp245_r001-008i1p1f2_005EM_1x1_1855-2025.nc
-fig/20260311/ORG/fig8.png
-fig/20260311/ORG/fig9.png
-fig/20260311/ORG/fig10.png
-fig/20260311/ORG/fig11.png
+fig/20260718/High/fig5.png
+fig/20260718/High/fig6.png
+fig/20260718/High/fig7.png
+fig/20260718/High/fig8.png
+1850
+1851
+1852
+1853
+1854
 1855
 1856
 1857
@@ -1326,9 +710,9 @@ fig/20260311/ORG/fig11.png
 2023
 2024
 2025
-fig/20260311/ORG/fig12.png
-fig/20260311/ORG/fig13.png
-fig/20260311/ORG/fig14.png
+fig/20260718/High/fig9.png
+fig/20260718/High/fig10.png
+fig/20260718/High/fig11.png
 CESM2 ssp126 4 2
 /data16/theme-C/usijimay/TSE-C/CMIP_trend/CESM2/ssp126/thetao_10ycutoff_1st_butter_LP_5edge_Omon_CESM2_ssp126_r001-011i1p1f1_004EM_1x1_1995-2095_clm.nc
 /data16/theme-C/usijimay/TSE-C/CMIP_trend/CESM2/ssp126/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CESM2_ssp126_r001-011i1p1f1_004EM_1x1_1995-2095.nc
@@ -1356,7 +740,35 @@ MRI-ESM2-0 ssp126 5 2
 CESM2 ssp245 4 2
 /data16/theme-C/usijimay/TSE-C/CMIP_trend/CESM2/ssp245/thetao_10ycutoff_1st_butter_LP_5edge_Omon_CESM2_ssp245_r001-011i1p1f1_004EM_1x1_1995-2095_clm.nc
 /data16/theme-C/usijimay/TSE-C/CMIP_trend/CESM2/ssp245/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CESM2_ssp245_r001-011i1p1f1_004EM_1x1_1995-2095.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CESM2/ssp245/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CESM2_ssp245_r001-011i1p1f1_004EM_1x1_1995-2095.nc
+/data16/theme-C/usijimay/TSE-C/CMIP_trend/CESM2/ssp245/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CESM2_ssp245_r001-011i1p1f1_004EM_1x1_1995-2095.nc/home/d0112/anaconda3/envs/ai-mode/lib/python3.7/site-packages/cartopy/crs.py:297: ShapelyDeprecationWarning: Iteration over multi-part geometries is deprecated and will be removed in Shapely 2.0. Use the `geoms` property to access the constituent parts of a multi-part geometry.
+  for line in multi_line_string:
+/home/d0112/anaconda3/envs/ai-mode/lib/python3.7/site-packages/cartopy/crs.py:364: ShapelyDeprecationWarning: __len__ for multi-part geometries is deprecated and will be removed in Shapely 2.0. Check the length of the `geoms` property instead to get the  number of parts of a multi-part geometry.
+  if len(p_mline) > 0:
+/home/d0112/TSE-C/forcing/plots/hist_inv_cmipobs.py:237: UserWarning: This figure was using constrained_layout, but that is incompatible with subplots_adjust and/or tight_layout; disabling constrained_layout.
+  fig.subplots_adjust(top=0.98, bottom=0.06, left = 0.08, right=0.95, hspace = 0.3, wspace=0.15)
+/home/d0112/anaconda3/envs/ai-mode/lib/python3.7/site-packages/cartopy/crs.py:256: ShapelyDeprecationWarning: Iteration over multi-part geometries is deprecated and will be removed in Shapely 2.0. Use the `geoms` property to access the constituent parts of a multi-part geometry.
+  line_strings = list(multi_line_string)
+/home/d0112/anaconda3/envs/ai-mode/lib/python3.7/site-packages/cartopy/crs.py:256: ShapelyDeprecationWarning: __len__ for multi-part geometries is deprecated and will be removed in Shapely 2.0. Check the length of the `geoms` property instead to get the  number of parts of a multi-part geometry.
+  line_strings = list(multi_line_string)
+/home/d0112/anaconda3/envs/ai-mode/lib/python3.7/site-packages/cartopy/crs.py:402: ShapelyDeprecationWarning: Iteration over multi-part geometries is deprecated and will be removed in Shapely 2.0. Use the `geoms` property to access the constituent parts of a multi-part geometry.
+  line_strings.extend(multi_line_string)
+/home/d0112/anaconda3/envs/ai-mode/lib/python3.7/site-packages/cartopy/crs.py:402: ShapelyDeprecationWarning: __len__ for multi-part geometries is deprecated and will be removed in Shapely 2.0. Check the length of the `geoms` property instead to get the  number of parts of a multi-part geometry.
+  line_strings.extend(multi_line_string)
+/home/d0112/anaconda3/envs/ai-mode/lib/python3.7/site-packages/numpy/ma/core.py:1015: RuntimeWarning: overflow encountered in multiply
+  result = self.f(da, db, *args, **kwargs)
+/home/d0112/TSE-C/forcing/plots/../map/FigureModule.py:364: UserWarning: This figure includes Axes that are not compatible with tight_layout, so results might be incorrect.
+  plt.tight_layout()
+/home/d0112/TSE-C/forcing/plots/tosga_time_ssp.py:170: UserWarning: This figure was using constrained_layout, but that is incompatible with subplots_adjust and/or tight_layout; disabling constrained_layout.
+  plt.tight_layout()
+/home/d0112/TSE-C/forcing/plots/seaice_ant_nwm.py:136: UserWarning: This figure was using constrained_layout, but that is incompatible with subplots_adjust and/or tight_layout; disabling constrained_layout.
+  fig.subplots_adjust(top=0.9, bottom=0.1, left = 0.05, right=0.95, hspace = 0.1, wspace=0.1)
+/home/d0112/TSE-C/forcing/plots/seaice_arc_nwm.py:134: UserWarning: This figure was using constrained_layout, but that is incompatible with subplots_adjust and/or tight_layout; disabling constrained_layout.
+  fig.subplots_adjust(top=0.9, bottom=0.1, left = 0.05, right=0.95, hspace = 0.1, wspace=0.1)
+/home/d0112/TSE-C/forcing/plots/seaice_arc_ssp.py:114: UserWarning: This figure was using constrained_layout, but that is incompatible with subplots_adjust and/or tight_layout; disabling constrained_layout.
+  fig.subplots_adjust(top=0.95, bottom=0.1, left = 0.05, right=0.95, hspace = 0.1, wspace=0.1)
+/home/d0112/TSE-C/forcing/plots/seaice_arc_ssp.py:144: UserWarning: This figure was using constrained_layout, but that is incompatible with subplots_adjust and/or tight_layout; disabling constrained_layout.
+  fig.subplots_adjust(top=0.95, bottom=0.1, left = 0.05, right=0.95, hspace = 0.1, wspace=0.1)
+
 CNRM-CM6-1 ssp245 6 2
 /data16/theme-C/usijimay/TSE-C/CMIP_trend/CNRM-CM6-1/ssp245/thetao_10ycutoff_1st_butter_LP_5edge_Omon_CNRM-CM6-1_ssp245_r001-006i1p1f2_006EM_1x1_1995-2095_clm.nc
 /data16/theme-C/usijimay/TSE-C/CMIP_trend/CNRM-CM6-1/ssp245/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CNRM-CM6-1_ssp245_r001-006i1p1f2_006EM_1x1_1995-2095.nc
@@ -1411,558 +823,16 @@ MRI-ESM2-0 ssp585 5 2
 /data16/theme-C/usijimay/TSE-C/CMIP_trend/MRI-ESM2-0/ssp585/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MRI-ESM2-0_ssp585_r001-005i1p1f1_005EM_1x1_1995-2095.nc
 UKESM1-0-LL ssp585 5 2
 /data16/theme-C/usijimay/TSE-C/CMIP_trend/UKESM1-0-LL/ssp585/thetao_10ycutoff_1st_butter_LP_5edge_Omon_UKESM1-0-LL_ssp585_r001-008i1p1f2_005EM_1x1_1995-2095_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/UKESM1-0-LL/ssp585/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_UKESM1-0-LL_ssp585_r001-008i1p1f2_005EM_1x1_1995-2095.nc/home/d0112/anaconda3/lib/python3.7/site-packages/numpy/ma/core.py:1015: RuntimeWarning: overflow encountered in multiply
-  result = self.f(da, db, *args, **kwargs)
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:245: ShapelyDeprecationWarning: __len__ for multi-part geometries is deprecated and will be removed in Shapely 2.0. Check the length of the `geoms` property instead to get the  number of parts of a multi-part geometry.
-  if len(multi_line_string) > 1:
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:256: ShapelyDeprecationWarning: Iteration over multi-part geometries is deprecated and will be removed in Shapely 2.0. Use the `geoms` property to access the constituent parts of a multi-part geometry.
-  line_strings = list(multi_line_string)
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:256: ShapelyDeprecationWarning: __len__ for multi-part geometries is deprecated and will be removed in Shapely 2.0. Check the length of the `geoms` property instead to get the  number of parts of a multi-part geometry.
-  line_strings = list(multi_line_string)
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:297: ShapelyDeprecationWarning: Iteration over multi-part geometries is deprecated and will be removed in Shapely 2.0. Use the `geoms` property to access the constituent parts of a multi-part geometry.
-  for line in multi_line_string:
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:364: ShapelyDeprecationWarning: __len__ for multi-part geometries is deprecated and will be removed in Shapely 2.0. Check the length of the `geoms` property instead to get the  number of parts of a multi-part geometry.
-  if len(p_mline) > 0:
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:402: ShapelyDeprecationWarning: Iteration over multi-part geometries is deprecated and will be removed in Shapely 2.0. Use the `geoms` property to access the constituent parts of a multi-part geometry.
-  line_strings.extend(multi_line_string)
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:402: ShapelyDeprecationWarning: __len__ for multi-part geometries is deprecated and will be removed in Shapely 2.0. Check the length of the `geoms` property instead to get the  number of parts of a multi-part geometry.
-  line_strings.extend(multi_line_string)
-/home/d0112/TSE-C/forcing/plots/seaice_base.py:240: UserWarning: This figure was using constrained_layout, but that is incompatible with subplots_adjust and/or tight_layout; disabling constrained_layout.
-  fig.subplots_adjust(top=0.96, bottom=0.08, left = 0.08, right=0.95, hspace = 0.5, wspace=0.4)
-/home/d0112/TSE-C/forcing/plots/ProjFORA_jpnsea.py:134: UserWarning: Tight layout not applied. tight_layout cannot make axes width small enough to accommodate all axes decorations
-  plt.tight_layout()
-/home/d0112/TSE-C/forcing/plots/../map/FigureModule.py:364: UserWarning: This figure includes Axes that are not compatible with tight_layout, so results might be incorrect.
-  plt.tight_layout()
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:245: ShapelyDeprecationWarning: __len__ for multi-part geometries is deprecated and will be removed in Shapely 2.0. Check the length of the `geoms` property instead to get the  number of parts of a multi-part geometry.
-  if len(multi_line_string) > 1:
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:297: ShapelyDeprecationWarning: Iteration over multi-part geometries is deprecated and will be removed in Shapely 2.0. Use the `geoms` property to access the constituent parts of a multi-part geometry.
-  for line in multi_line_string:
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:364: ShapelyDeprecationWarning: __len__ for multi-part geometries is deprecated and will be removed in Shapely 2.0. Check the length of the `geoms` property instead to get the  number of parts of a multi-part geometry.
-  if len(p_mline) > 0:
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:256: ShapelyDeprecationWarning: Iteration over multi-part geometries is deprecated and will be removed in Shapely 2.0. Use the `geoms` property to access the constituent parts of a multi-part geometry.
-  line_strings = list(multi_line_string)
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:256: ShapelyDeprecationWarning: __len__ for multi-part geometries is deprecated and will be removed in Shapely 2.0. Check the length of the `geoms` property instead to get the  number of parts of a multi-part geometry.
-  line_strings = list(multi_line_string)
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:402: ShapelyDeprecationWarning: Iteration over multi-part geometries is deprecated and will be removed in Shapely 2.0. Use the `geoms` property to access the constituent parts of a multi-part geometry.
-  line_strings.extend(multi_line_string)
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:402: ShapelyDeprecationWarning: __len__ for multi-part geometries is deprecated and will be removed in Shapely 2.0. Check the length of the `geoms` property instead to get the  number of parts of a multi-part geometry.
-  line_strings.extend(multi_line_string)
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:245: ShapelyDeprecationWarning: __len__ for multi-part geometries is deprecated and will be removed in Shapely 2.0. Check the length of the `geoms` property instead to get the  number of parts of a multi-part geometry.
-  if len(multi_line_string) > 1:
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:297: ShapelyDeprecationWarning: Iteration over multi-part geometries is deprecated and will be removed in Shapely 2.0. Use the `geoms` property to access the constituent parts of a multi-part geometry.
-  for line in multi_line_string:
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:364: ShapelyDeprecationWarning: __len__ for multi-part geometries is deprecated and will be removed in Shapely 2.0. Check the length of the `geoms` property instead to get the  number of parts of a multi-part geometry.
-  if len(p_mline) > 0:
-/home/d0112/TSE-C/forcing/plots/hist_inv_cmipobs.py:248: UserWarning: This figure was using constrained_layout, but that is incompatible with subplots_adjust and/or tight_layout; disabling constrained_layout.
-  fig.subplots_adjust(top=0.85+0.05*nrows, bottom=0.14, left = 0.08, right=0.95, hspace = 0.2, wspace=0.3)
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:256: ShapelyDeprecationWarning: Iteration over multi-part geometries is deprecated and will be removed in Shapely 2.0. Use the `geoms` property to access the constituent parts of a multi-part geometry.
-  line_strings = list(multi_line_string)
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:256: ShapelyDeprecationWarning: __len__ for multi-part geometries is deprecated and will be removed in Shapely 2.0. Check the length of the `geoms` property instead to get the  number of parts of a multi-part geometry.
-  line_strings = list(multi_line_string)
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:402: ShapelyDeprecationWarning: Iteration over multi-part geometries is deprecated and will be removed in Shapely 2.0. Use the `geoms` property to access the constituent parts of a multi-part geometry.
-  line_strings.extend(multi_line_string)
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:402: ShapelyDeprecationWarning: __len__ for multi-part geometries is deprecated and will be removed in Shapely 2.0. Check the length of the `geoms` property instead to get the  number of parts of a multi-part geometry.
-  line_strings.extend(multi_line_string)
-/home/d0112/anaconda3/lib/python3.7/site-packages/numpy/ma/core.py:1015: RuntimeWarning: overflow encountered in multiply
-  result = self.f(da, db, *args, **kwargs)
-/home/d0112/TSE-C/forcing/plots/../map/FigureModule.py:364: UserWarning: This figure includes Axes that are not compatible with tight_layout, so results might be incorrect.
-  plt.tight_layout()
-/home/d0112/TSE-C/forcing/plots/tosga_time_ssp.py:170: UserWarning: This figure was using constrained_layout, but that is incompatible with subplots_adjust and/or tight_layout; disabling constrained_layout.
-  plt.tight_layout()
-
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/UKESM1-0-LL/ssp585/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_UKESM1-0-LL_ssp585_r001-008i1p1f2_005EM_1x1_1995-2095.nc
-fig/20260311/ORG/fig15.png
-1970
-1990
-2010
-fig/20260311/ORG/fig16.png
-1970
-1990
-2010
-fig/20260311/ORG/fig17.png
-fig/20260311/ORG/fig18.png
-fig/20260311/ORG/fig19.png
-0 9 ACCESS-CM2
-1 9 CESM2
-2 9 CNRM-CM6-1
-3 9 CanESM5
-4 9 IPSL-CM6A-LR
-5 9 MIROC6
-6 9 MPI-ESM1-2-LR
-7 9 MRI-ESM2-0
-8 9 UKESM1-0-LL
-fig/20260311/High/fig1.png
-ACCESS-CM2 ssp126
-CESM2 ssp126
-CNRM-CM6-1 ssp126
-CanESM5 ssp126
-IPSL-CM6A-LR ssp126
-MIROC6 ssp126
-MPI-ESM1-2-LR ssp126
-MRI-ESM2-0 ssp126
-UKESM1-0-LL ssp126
-ACCESS-CM2 ssp245
-CESM2 ssp245
-CNRM-CM6-1 ssp245
-CanESM5 ssp245
-IPSL-CM6A-LR ssp245
-MIROC6 ssp245
-MPI-ESM1-2-LR ssp245
-MRI-ESM2-0 ssp245
-UKESM1-0-LL ssp245
-ACCESS-CM2 ssp585
-CESM2 ssp585
-CNRM-CM6-1 ssp585
-CanESM5 ssp585
-IPSL-CM6A-LR ssp585
-MIROC6 ssp585
-MPI-ESM1-2-LR ssp585
-MRI-ESM2-0 ssp585
-UKESM1-0-LL ssp585
-fig/20260311/High/fig2.png
-CESM2
-CNRM-CM6-1
-IPSL-CM6A-LR
-MIROC6
-MPI-ESM1-2-LR
-MRI-ESM2-0
-CESM2
-CNRM-CM6-1
-IPSL-CM6A-LR
-MIROC6
-MPI-ESM1-2-LR
-MRI-ESM2-0
-ACCESS-CM2
-CESM2
-CNRM-CM6-1
-CanESM5
-IPSL-CM6A-LR
-MIROC6
-MPI-ESM1-2-LR
-MRI-ESM2-0
-UKESM1-0-LL
-1 -0.27717763945590707 9 -0.7690264677409773
-6 0.227551970843562 11 0.05708244292737237
-fig/20260311/High/fig3.png
-fig/20260311/High/fig4.png
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.1982.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.1983.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.1984.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.1985.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.1986.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.1987.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.1988.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.1989.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.1990.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.1991.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.1992.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.1993.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.1994.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.1995.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.1996.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.1997.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.1998.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.1999.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.2000.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.2001.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.2002.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.2003.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.2004.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.2005.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.2006.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.2007.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.2008.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.2009.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.2010.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.2011.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.2012.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.2013.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.2014.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.2015.nc
-/data16/theme-C/usijimay/obs/Temperature/ProjDv7.3.1_CLIMSRV/netCDF/temp.2016.nc
-fig/20260311/High/fig5.png
-fig/20260311/High/fig6.png
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/ACCESS-CM2/ssp245/thetao_10ycutoff_1st_butter_LP_5edge_Omon_ACCESS-CM2_ssp245_r001-005i1p1f1_005EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/ACCESS-CM2/ssp245/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_ACCESS-CM2_ssp245_r001-005i1p1f1_005EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/ACCESS-CM2/ssp245/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_ACCESS-CM2_ssp245_r001-005i1p1f1_005EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CESM2/ssp245/thetao_10ycutoff_1st_butter_LP_5edge_Omon_CESM2_ssp245_r001-011i1p1f1_004EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CESM2/ssp245/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CESM2_ssp245_r001-011i1p1f1_004EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CESM2/ssp245/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CESM2_ssp245_r001-011i1p1f1_004EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CNRM-CM6-1/ssp245/thetao_10ycutoff_1st_butter_LP_5edge_Omon_CNRM-CM6-1_ssp245_r001-006i1p1f2_006EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CNRM-CM6-1/ssp245/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CNRM-CM6-1_ssp245_r001-006i1p1f2_006EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CNRM-CM6-1/ssp245/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CNRM-CM6-1_ssp245_r001-006i1p1f2_006EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CanESM5/ssp245/thetao_10ycutoff_1st_butter_LP_5edge_Omon_CanESM5_ssp245_r001-010i1p2f1_010EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CanESM5/ssp245/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CanESM5_ssp245_r001-010i1p2f1_010EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CanESM5/ssp245/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CanESM5_ssp245_r001-010i1p2f1_010EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/IPSL-CM6A-LR/ssp245/thetao_10ycutoff_1st_butter_LP_5edge_Omon_IPSL-CM6A-LR_ssp245_r001-014i1p1f1_006EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/IPSL-CM6A-LR/ssp245/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_IPSL-CM6A-LR_ssp245_r001-014i1p1f1_006EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/IPSL-CM6A-LR/ssp245/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_IPSL-CM6A-LR_ssp245_r001-014i1p1f1_006EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MIROC6/ssp245/thetao_10ycutoff_1st_butter_LP_5edge_Omon_MIROC6_ssp245_r001-030i1p1f1_030EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MIROC6/ssp245/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MIROC6_ssp245_r001-030i1p1f1_030EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MIROC6/ssp245/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MIROC6_ssp245_r001-030i1p1f1_030EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MPI-ESM1-2-LR/ssp245/thetao_10ycutoff_1st_butter_LP_5edge_Omon_MPI-ESM1-2-LR_ssp245_r001-030i1p1f1_030EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MPI-ESM1-2-LR/ssp245/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MPI-ESM1-2-LR_ssp245_r001-030i1p1f1_030EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MPI-ESM1-2-LR/ssp245/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MPI-ESM1-2-LR_ssp245_r001-030i1p1f1_030EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MRI-ESM2-0/ssp245/thetao_10ycutoff_1st_butter_LP_5edge_Omon_MRI-ESM2-0_ssp245_r001-005i1p1f1_005EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MRI-ESM2-0/ssp245/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MRI-ESM2-0_ssp245_r001-005i1p1f1_005EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MRI-ESM2-0/ssp245/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MRI-ESM2-0_ssp245_r001-005i1p1f1_005EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/UKESM1-0-LL/ssp245/thetao_10ycutoff_1st_butter_LP_5edge_Omon_UKESM1-0-LL_ssp245_r001-008i1p1f2_005EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/UKESM1-0-LL/ssp245/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_UKESM1-0-LL_ssp245_r001-008i1p1f2_005EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/UKESM1-0-LL/ssp245/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_UKESM1-0-LL_ssp245_r001-008i1p1f2_005EM_1x1_1855-2025.nc
-fig/20260311/High/fig7.png
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/ACCESS-CM2/ssp245/so_10ycutoff_1st_butter_LP_5edge_Omon_ACCESS-CM2_ssp245_r001-005i1p1f1_005EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/ACCESS-CM2/ssp245/so_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_ACCESS-CM2_ssp245_r001-005i1p1f1_005EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/ACCESS-CM2/ssp245/so_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_ACCESS-CM2_ssp245_r001-005i1p1f1_005EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CESM2/ssp245/so_10ycutoff_1st_butter_LP_5edge_Omon_CESM2_ssp245_r001-011i1p1f1_004EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CESM2/ssp245/so_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CESM2_ssp245_r001-011i1p1f1_004EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CESM2/ssp245/so_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CESM2_ssp245_r001-011i1p1f1_004EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CNRM-CM6-1/ssp245/so_10ycutoff_1st_butter_LP_5edge_Omon_CNRM-CM6-1_ssp245_r001-006i1p1f2_006EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CNRM-CM6-1/ssp245/so_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CNRM-CM6-1_ssp245_r001-006i1p1f2_006EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CNRM-CM6-1/ssp245/so_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CNRM-CM6-1_ssp245_r001-006i1p1f2_006EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CanESM5/ssp245/so_10ycutoff_1st_butter_LP_5edge_Omon_CanESM5_ssp245_r001-010i1p2f1_010EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CanESM5/ssp245/so_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CanESM5_ssp245_r001-010i1p2f1_010EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CanESM5/ssp245/so_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CanESM5_ssp245_r001-010i1p2f1_010EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/IPSL-CM6A-LR/ssp245/so_10ycutoff_1st_butter_LP_5edge_Omon_IPSL-CM6A-LR_ssp245_r001-014i1p1f1_006EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/IPSL-CM6A-LR/ssp245/so_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_IPSL-CM6A-LR_ssp245_r001-014i1p1f1_006EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/IPSL-CM6A-LR/ssp245/so_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_IPSL-CM6A-LR_ssp245_r001-014i1p1f1_006EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MIROC6/ssp245/so_10ycutoff_1st_butter_LP_5edge_Omon_MIROC6_ssp245_r001-030i1p1f1_030EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MIROC6/ssp245/so_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MIROC6_ssp245_r001-030i1p1f1_030EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MIROC6/ssp245/so_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MIROC6_ssp245_r001-030i1p1f1_030EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MPI-ESM1-2-LR/ssp245/so_10ycutoff_1st_butter_LP_5edge_Omon_MPI-ESM1-2-LR_ssp245_r001-030i1p1f1_030EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MPI-ESM1-2-LR/ssp245/so_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MPI-ESM1-2-LR_ssp245_r001-030i1p1f1_030EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MPI-ESM1-2-LR/ssp245/so_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MPI-ESM1-2-LR_ssp245_r001-030i1p1f1_030EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MRI-ESM2-0/ssp245/so_10ycutoff_1st_butter_LP_5edge_Omon_MRI-ESM2-0_ssp245_r001-005i1p1f1_005EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MRI-ESM2-0/ssp245/so_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MRI-ESM2-0_ssp245_r001-005i1p1f1_005EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MRI-ESM2-0/ssp245/so_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MRI-ESM2-0_ssp245_r001-005i1p1f1_005EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/UKESM1-0-LL/ssp245/so_10ycutoff_1st_butter_LP_5edge_Omon_UKESM1-0-LL_ssp245_r001-008i1p1f2_005EM_1x1_1855-2025_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/UKESM1-0-LL/ssp245/so_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_UKESM1-0-LL_ssp245_r001-008i1p1f2_005EM_1x1_1855-2025.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/UKESM1-0-LL/ssp245/so_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_UKESM1-0-LL_ssp245_r001-008i1p1f2_005EM_1x1_1855-2025.nc
-fig/20260311/High/fig8.png
-fig/20260311/High/fig9.png
-fig/20260311/High/fig10.png
-fig/20260311/High/fig11.png
-1855
-1856
-1857
-1858
-1859
-1860
-1861
-1862
-1863
-1864
-1865
-1866
-1867
-1868
-1869
-1870
-1871
-1872
-1873
-1874
-1875
-1876
-1877
-1878
-1879
-1880
-1881
-1882
-1883
-1884
-1885
-1886
-1887
-1888
-1889
-1890
-1891
-1892
-1893
-1894
-1895
-1896
-1897
-1898
-1899
-1900
-1901
-1902
-1903
-1904
-1905
-1906
-1907
-1908
-1909
-1910
-1911
-1912
-1913
-1914
-1915
-1916
-1917
-1918
-1919
-1920
-1921
-1922
-1923
-1924
-1925
-1926
-1927
-1928
-1929
-1930
-1931
-1932
-1933
-1934
-1935
-1936
-1937
-1938
-1939
-1940
-1941
-1942
-1943
-1944
-1945
-1946
-1947
-1948
-1949
-1950
-1951
-1952
-1953
-1954
-1955
-1956
-1957
-1958
-1959
-1960
-1961
-1962
-1963
-1964
-1965
-1966
-1967
-1968
-1969
-1970
-1971
-1972
-1973
-1974
-1975
-1976
-1977
-1978
-1979
-1980
-1981
-1982
-1983
-1984
-1985
-1986
-1987
-1988
-1989
-1990
-1991
-1992
-1993
-1994
-1995
-1996
-1997
-1998
-1999
-2000
-2001
-2002
-2003
-2004
-2005
-2006
-2007
-2008
-2009
-2010
-2011
-2012
-2013
-2014
-2015
-2016
-2017
-2018
-2019
-2020
-2021
-2022
-2023
-2024
-2025
-fig/20260311/High/fig12.png
-fig/20260311/High/fig13.png
-fig/20260311/High/fig14.png
-CESM2 ssp126 4 2
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CESM2/ssp126/thetao_10ycutoff_1st_butter_LP_5edge_Omon_CESM2_ssp126_r001-011i1p1f1_004EM_1x1_1995-2095_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CESM2/ssp126/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CESM2_ssp126_r001-011i1p1f1_004EM_1x1_1995-2095.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CESM2/ssp126/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CESM2_ssp126_r001-011i1p1f1_004EM_1x1_1995-2095.nc
-CNRM-CM6-1 ssp126 6 2
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CNRM-CM6-1/ssp126/thetao_10ycutoff_1st_butter_LP_5edge_Omon_CNRM-CM6-1_ssp126_r001-006i1p1f2_006EM_1x1_1995-2095_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CNRM-CM6-1/ssp126/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CNRM-CM6-1_ssp126_r001-006i1p1f2_006EM_1x1_1995-2095.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CNRM-CM6-1/ssp126/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CNRM-CM6-1_ssp126_r001-006i1p1f2_006EM_1x1_1995-2095.nc
-IPSL-CM6A-LR ssp126 6 2
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/IPSL-CM6A-LR/ssp126/thetao_10ycutoff_1st_butter_LP_5edge_Omon_IPSL-CM6A-LR_ssp126_r001-014i1p1f1_006EM_1x1_1995-2095_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/IPSL-CM6A-LR/ssp126/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_IPSL-CM6A-LR_ssp126_r001-014i1p1f1_006EM_1x1_1995-2095.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/IPSL-CM6A-LR/ssp126/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_IPSL-CM6A-LR_ssp126_r001-014i1p1f1_006EM_1x1_1995-2095.nc
-MIROC6 ssp126 30 2
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MIROC6/ssp126/thetao_10ycutoff_1st_butter_LP_5edge_Omon_MIROC6_ssp126_r001-030i1p1f1_030EM_1x1_1995-2095_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MIROC6/ssp126/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MIROC6_ssp126_r001-030i1p1f1_030EM_1x1_1995-2095.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MIROC6/ssp126/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MIROC6_ssp126_r001-030i1p1f1_030EM_1x1_1995-2095.nc
-MPI-ESM1-2-LR ssp126 30 2
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MPI-ESM1-2-LR/ssp126/thetao_10ycutoff_1st_butter_LP_5edge_Omon_MPI-ESM1-2-LR_ssp126_r001-030i1p1f1_030EM_1x1_1995-2095_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MPI-ESM1-2-LR/ssp126/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MPI-ESM1-2-LR_ssp126_r001-030i1p1f1_030EM_1x1_1995-2095.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MPI-ESM1-2-LR/ssp126/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MPI-ESM1-2-LR_ssp126_r001-030i1p1f1_030EM_1x1_1995-2095.nc
-MRI-ESM2-0 ssp126 5 2
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MRI-ESM2-0/ssp126/thetao_10ycutoff_1st_butter_LP_5edge_Omon_MRI-ESM2-0_ssp126_r001-005i1p1f1_005EM_1x1_1995-2095_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MRI-ESM2-0/ssp126/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MRI-ESM2-0_ssp126_r001-005i1p1f1_005EM_1x1_1995-2095.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MRI-ESM2-0/ssp126/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MRI-ESM2-0_ssp126_r001-005i1p1f1_005EM_1x1_1995-2095.nc
-CESM2 ssp245 4 2
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CESM2/ssp245/thetao_10ycutoff_1st_butter_LP_5edge_Omon_CESM2_ssp245_r001-011i1p1f1_004EM_1x1_1995-2095_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CESM2/ssp245/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CESM2_ssp245_r001-011i1p1f1_004EM_1x1_1995-2095.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CESM2/ssp245/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CESM2_ssp245_r001-011i1p1f1_004EM_1x1_1995-2095.nc
-CNRM-CM6-1 ssp245 6 2
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CNRM-CM6-1/ssp245/thetao_10ycutoff_1st_butter_LP_5edge_Omon_CNRM-CM6-1_ssp245_r001-006i1p1f2_006EM_1x1_1995-2095_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CNRM-CM6-1/ssp245/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CNRM-CM6-1_ssp245_r001-006i1p1f2_006EM_1x1_1995-2095.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CNRM-CM6-1/ssp245/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CNRM-CM6-1_ssp245_r001-006i1p1f2_006EM_1x1_1995-2095.nc
-IPSL-CM6A-LR ssp245 6 2
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/IPSL-CM6A-LR/ssp245/thetao_10ycutoff_1st_butter_LP_5edge_Omon_IPSL-CM6A-LR_ssp245_r001-014i1p1f1_006EM_1x1_1995-2095_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/IPSL-CM6A-LR/ssp245/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_IPSL-CM6A-LR_ssp245_r001-014i1p1f1_006EM_1x1_1995-2095.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/IPSL-CM6A-LR/ssp245/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_IPSL-CM6A-LR_ssp245_r001-014i1p1f1_006EM_1x1_1995-2095.nc
-MIROC6 ssp245 30 2
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MIROC6/ssp245/thetao_10ycutoff_1st_butter_LP_5edge_Omon_MIROC6_ssp245_r001-030i1p1f1_030EM_1x1_1995-2095_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MIROC6/ssp245/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MIROC6_ssp245_r001-030i1p1f1_030EM_1x1_1995-2095.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MIROC6/ssp245/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MIROC6_ssp245_r001-030i1p1f1_030EM_1x1_1995-2095.nc
-MPI-ESM1-2-LR ssp245 30 2
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MPI-ESM1-2-LR/ssp245/thetao_10ycutoff_1st_butter_LP_5edge_Omon_MPI-ESM1-2-LR_ssp245_r001-030i1p1f1_030EM_1x1_1995-2095_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MPI-ESM1-2-LR/ssp245/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MPI-ESM1-2-LR_ssp245_r001-030i1p1f1_030EM_1x1_1995-2095.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MPI-ESM1-2-LR/ssp245/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MPI-ESM1-2-LR_ssp245_r001-030i1p1f1_030EM_1x1_1995-2095.nc
-MRI-ESM2-0 ssp245 5 2
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MRI-ESM2-0/ssp245/thetao_10ycutoff_1st_butter_LP_5edge_Omon_MRI-ESM2-0_ssp245_r001-005i1p1f1_005EM_1x1_1995-2095_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MRI-ESM2-0/ssp245/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MRI-ESM2-0_ssp245_r001-005i1p1f1_005EM_1x1_1995-2095.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MRI-ESM2-0/ssp245/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MRI-ESM2-0_ssp245_r001-005i1p1f1_005EM_1x1_1995-2095.nc
-ACCESS-CM2 ssp585 5 2
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/ACCESS-CM2/ssp585/thetao_10ycutoff_1st_butter_LP_5edge_Omon_ACCESS-CM2_ssp585_r001-005i1p1f1_005EM_1x1_1995-2095_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/ACCESS-CM2/ssp585/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_ACCESS-CM2_ssp585_r001-005i1p1f1_005EM_1x1_1995-2095.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/ACCESS-CM2/ssp585/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_ACCESS-CM2_ssp585_r001-005i1p1f1_005EM_1x1_1995-2095.nc
-CESM2 ssp585 4 2
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CESM2/ssp585/thetao_10ycutoff_1st_butter_LP_5edge_Omon_CESM2_ssp585_r001-011i1p1f1_004EM_1x1_1995-2095_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CESM2/ssp585/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CESM2_ssp585_r001-011i1p1f1_004EM_1x1_1995-2095.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CESM2/ssp585/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CESM2_ssp585_r001-011i1p1f1_004EM_1x1_1995-2095.nc
-CNRM-CM6-1 ssp585 6 2
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CNRM-CM6-1/ssp585/thetao_10ycutoff_1st_butter_LP_5edge_Omon_CNRM-CM6-1_ssp585_r001-006i1p1f2_006EM_1x1_1995-2095_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CNRM-CM6-1/ssp585/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CNRM-CM6-1_ssp585_r001-006i1p1f2_006EM_1x1_1995-2095.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CNRM-CM6-1/ssp585/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CNRM-CM6-1_ssp585_r001-006i1p1f2_006EM_1x1_1995-2095.nc
-CanESM5 ssp585 10 2
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CanESM5/ssp585/thetao_10ycutoff_1st_butter_LP_5edge_Omon_CanESM5_ssp585_r001-010i1p2f1_010EM_1x1_1995-2095_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CanESM5/ssp585/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CanESM5_ssp585_r001-010i1p2f1_010EM_1x1_1995-2095.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/CanESM5/ssp585/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_CanESM5_ssp585_r001-010i1p2f1_010EM_1x1_1995-2095.nc
-IPSL-CM6A-LR ssp585 6 2
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/IPSL-CM6A-LR/ssp585/thetao_10ycutoff_1st_butter_LP_5edge_Omon_IPSL-CM6A-LR_ssp585_r001-014i1p1f1_006EM_1x1_1995-2095_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/IPSL-CM6A-LR/ssp585/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_IPSL-CM6A-LR_ssp585_r001-014i1p1f1_006EM_1x1_1995-2095.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/IPSL-CM6A-LR/ssp585/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_IPSL-CM6A-LR_ssp585_r001-014i1p1f1_006EM_1x1_1995-2095.nc
-MIROC6 ssp585 30 2
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MIROC6/ssp585/thetao_10ycutoff_1st_butter_LP_5edge_Omon_MIROC6_ssp585_r001-030i1p1f1_030EM_1x1_1995-2095_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MIROC6/ssp585/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MIROC6_ssp585_r001-030i1p1f1_030EM_1x1_1995-2095.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MIROC6/ssp585/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MIROC6_ssp585_r001-030i1p1f1_030EM_1x1_1995-2095.nc
-MPI-ESM1-2-LR ssp585 30 2
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MPI-ESM1-2-LR/ssp585/thetao_10ycutoff_1st_butter_LP_5edge_Omon_MPI-ESM1-2-LR_ssp585_r001-030i1p1f1_030EM_1x1_1995-2095_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MPI-ESM1-2-LR/ssp585/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MPI-ESM1-2-LR_ssp585_r001-030i1p1f1_030EM_1x1_1995-2095.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MPI-ESM1-2-LR/ssp585/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MPI-ESM1-2-LR_ssp585_r001-030i1p1f1_030EM_1x1_1995-2095.nc
-MRI-ESM2-0 ssp585 5 2
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MRI-ESM2-0/ssp585/thetao_10ycutoff_1st_butter_LP_5edge_Omon_MRI-ESM2-0_ssp585_r001-005i1p1f1_005EM_1x1_1995-2095_clm.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MRI-ESM2-0/ssp585/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MRI-ESM2-0_ssp585_r001-005i1p1f1_005EM_1x1_1995-2095.nc
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/MRI-ESM2-0/ssp585/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_MRI-ESM2-0_ssp585_r001-005i1p1f1_005EM_1x1_1995-2095.nc/home/d0112/TSE-C/forcing/plots/seaice_ant_nwm.py:136: UserWarning: This figure was using constrained_layout, but that is incompatible with subplots_adjust and/or tight_layout; disabling constrained_layout.
-  fig.subplots_adjust(top=0.9, bottom=0.1, left = 0.05, right=0.95, hspace = 0.1, wspace=0.1)
-/home/d0112/TSE-C/forcing/plots/seaice_arc_nwm.py:134: UserWarning: This figure was using constrained_layout, but that is incompatible with subplots_adjust and/or tight_layout; disabling constrained_layout.
-  fig.subplots_adjust(top=0.9, bottom=0.1, left = 0.05, right=0.95, hspace = 0.1, wspace=0.1)
-/home/d0112/TSE-C/forcing/plots/seaice_arc_ssp.py:114: UserWarning: This figure was using constrained_layout, but that is incompatible with subplots_adjust and/or tight_layout; disabling constrained_layout.
-  fig.subplots_adjust(top=0.95, bottom=0.1, left = 0.05, right=0.95, hspace = 0.1, wspace=0.1)
-/home/d0112/TSE-C/forcing/plots/seaice_arc_ssp.py:144: UserWarning: This figure was using constrained_layout, but that is incompatible with subplots_adjust and/or tight_layout; disabling constrained_layout.
-  fig.subplots_adjust(top=0.95, bottom=0.1, left = 0.05, right=0.95, hspace = 0.1, wspace=0.1)
-/home/d0112/TSE-C/forcing/plots/seaice_base.py:240: UserWarning: This figure was using constrained_layout, but that is incompatible with subplots_adjust and/or tight_layout; disabling constrained_layout.
-  fig.subplots_adjust(top=0.96, bottom=0.08, left = 0.08, right=0.95, hspace = 0.5, wspace=0.4)
-/home/d0112/TSE-C/forcing/plots/ProjFORA_jpnsea.py:134: UserWarning: Tight layout not applied. tight_layout cannot make axes width small enough to accommodate all axes decorations
-  plt.tight_layout()
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:245: ShapelyDeprecationWarning: __len__ for multi-part geometries is deprecated and will be removed in Shapely 2.0. Check the length of the `geoms` property instead to get the  number of parts of a multi-part geometry.
-  if len(multi_line_string) > 1:
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:297: ShapelyDeprecationWarning: Iteration over multi-part geometries is deprecated and will be removed in Shapely 2.0. Use the `geoms` property to access the constituent parts of a multi-part geometry.
-  for line in multi_line_string:
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:364: ShapelyDeprecationWarning: __len__ for multi-part geometries is deprecated and will be removed in Shapely 2.0. Check the length of the `geoms` property instead to get the  number of parts of a multi-part geometry.
-  if len(p_mline) > 0:
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:256: ShapelyDeprecationWarning: Iteration over multi-part geometries is deprecated and will be removed in Shapely 2.0. Use the `geoms` property to access the constituent parts of a multi-part geometry.
-  line_strings = list(multi_line_string)
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:256: ShapelyDeprecationWarning: __len__ for multi-part geometries is deprecated and will be removed in Shapely 2.0. Check the length of the `geoms` property instead to get the  number of parts of a multi-part geometry.
-  line_strings = list(multi_line_string)
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:402: ShapelyDeprecationWarning: Iteration over multi-part geometries is deprecated and will be removed in Shapely 2.0. Use the `geoms` property to access the constituent parts of a multi-part geometry.
-  line_strings.extend(multi_line_string)
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:402: ShapelyDeprecationWarning: __len__ for multi-part geometries is deprecated and will be removed in Shapely 2.0. Check the length of the `geoms` property instead to get the  number of parts of a multi-part geometry.
-  line_strings.extend(multi_line_string)
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:245: ShapelyDeprecationWarning: __len__ for multi-part geometries is deprecated and will be removed in Shapely 2.0. Check the length of the `geoms` property instead to get the  number of parts of a multi-part geometry.
-  if len(multi_line_string) > 1:
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:297: ShapelyDeprecationWarning: Iteration over multi-part geometries is deprecated and will be removed in Shapely 2.0. Use the `geoms` property to access the constituent parts of a multi-part geometry.
-  for line in multi_line_string:
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:364: ShapelyDeprecationWarning: __len__ for multi-part geometries is deprecated and will be removed in Shapely 2.0. Check the length of the `geoms` property instead to get the  number of parts of a multi-part geometry.
-  if len(p_mline) > 0:
-/home/d0112/TSE-C/forcing/plots/hist_inv_cmipobs.py:248: UserWarning: This figure was using constrained_layout, but that is incompatible with subplots_adjust and/or tight_layout; disabling constrained_layout.
-  fig.subplots_adjust(top=0.85+0.05*nrows, bottom=0.14, left = 0.08, right=0.95, hspace = 0.2, wspace=0.3)
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:256: ShapelyDeprecationWarning: Iteration over multi-part geometries is deprecated and will be removed in Shapely 2.0. Use the `geoms` property to access the constituent parts of a multi-part geometry.
-  line_strings = list(multi_line_string)
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:256: ShapelyDeprecationWarning: __len__ for multi-part geometries is deprecated and will be removed in Shapely 2.0. Check the length of the `geoms` property instead to get the  number of parts of a multi-part geometry.
-  line_strings = list(multi_line_string)
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:402: ShapelyDeprecationWarning: Iteration over multi-part geometries is deprecated and will be removed in Shapely 2.0. Use the `geoms` property to access the constituent parts of a multi-part geometry.
-  line_strings.extend(multi_line_string)
-/home/d0112/anaconda3/lib/python3.7/site-packages/cartopy/crs.py:402: ShapelyDeprecationWarning: __len__ for multi-part geometries is deprecated and will be removed in Shapely 2.0. Check the length of the `geoms` property instead to get the  number of parts of a multi-part geometry.
-  line_strings.extend(multi_line_string)
-/home/d0112/anaconda3/lib/python3.7/site-packages/numpy/ma/core.py:1015: RuntimeWarning: overflow encountered in multiply
-  result = self.f(da, db, *args, **kwargs)
-/home/d0112/TSE-C/forcing/plots/../map/FigureModule.py:364: UserWarning: This figure includes Axes that are not compatible with tight_layout, so results might be incorrect.
-  plt.tight_layout()
-/home/d0112/TSE-C/forcing/plots/tosga_time_ssp.py:170: UserWarning: This figure was using constrained_layout, but that is incompatible with subplots_adjust and/or tight_layout; disabling constrained_layout.
-  plt.tight_layout()
-/home/d0112/TSE-C/forcing/plots/seaice_ant_nwm.py:136: UserWarning: This figure was using constrained_layout, but that is incompatible with subplots_adjust and/or tight_layout; disabling constrained_layout.
-  fig.subplots_adjust(top=0.9, bottom=0.1, left = 0.05, right=0.95, hspace = 0.1, wspace=0.1)
-/home/d0112/TSE-C/forcing/plots/seaice_arc_nwm.py:134: UserWarning: This figure was using constrained_layout, but that is incompatible with subplots_adjust and/or tight_layout; disabling constrained_layout.
-  fig.subplots_adjust(top=0.9, bottom=0.1, left = 0.05, right=0.95, hspace = 0.1, wspace=0.1)
-/home/d0112/TSE-C/forcing/plots/seaice_arc_ssp.py:114: UserWarning: This figure was using constrained_layout, but that is incompatible with subplots_adjust and/or tight_layout; disabling constrained_layout.
-  fig.subplots_adjust(top=0.95, bottom=0.1, left = 0.05, right=0.95, hspace = 0.1, wspace=0.1)
-/home/d0112/TSE-C/forcing/plots/seaice_arc_ssp.py:144: UserWarning: This figure was using constrained_layout, but that is incompatible with subplots_adjust and/or tight_layout; disabling constrained_layout.
-  fig.subplots_adjust(top=0.95, bottom=0.1, left = 0.05, right=0.95, hspace = 0.1, wspace=0.1)
-
-UKESM1-0-LL ssp585 5 2
-/data16/theme-C/usijimay/TSE-C/CMIP_trend/UKESM1-0-LL/ssp585/thetao_10ycutoff_1st_butter_LP_5edge_Omon_UKESM1-0-LL_ssp585_r001-008i1p1f2_005EM_1x1_1995-2095_clm.nc
 /data16/theme-C/usijimay/TSE-C/CMIP_trend/UKESM1-0-LL/ssp585/thetao_tospc1prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_UKESM1-0-LL_ssp585_r001-008i1p1f2_005EM_1x1_1995-2095.nc
 /data16/theme-C/usijimay/TSE-C/CMIP_trend/UKESM1-0-LL/ssp585/thetao_tospc2prj_10ycutoff_1st_butter_LP_5edge_ptn_Omon_UKESM1-0-LL_ssp585_r001-008i1p1f2_005EM_1x1_1995-2095.nc
-fig/20260311/High/fig15.png
+fig/20260718/High/fig12.png
 1970
 1990
 2010
-fig/20260311/High/fig16.png
+fig/20260718/High/fig13.png
 1970
 1990
 2010
-fig/20260311/High/fig17.png
-fig/20260311/High/fig18.png
-fig/20260311/High/fig19.png
+fig/20260718/High/fig14.png
+fig/20260718/High/fig15.png
+fig/20260718/High/fig16.png

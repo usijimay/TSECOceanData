@@ -89,9 +89,9 @@ import matplotlib.cm as cm
 
 dpi = None
 # dpi = 900
-nf = 12
+nf = 9
 
-def main(dpi = None, nf = 12):
+def main(dpi = None, nf = 9):
 
     figdir = ff.figdir(dpi = dpi)
     
